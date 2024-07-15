@@ -1,0 +1,67 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="row">
+            <div class="col-xl-12 col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h1><strong>Liste des absences des enseignants pour aujourd'hui.</strong></h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
+                <div class="table-responsive full-data">
+                    <table id="datatables"
+                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
+                        <thead class="thead-success">
+                            <tr>
+                                <th style="text-align: center;width:5%;">#</th>
+                                <th style="text-align: center;"><strong>ID d'Enseignant(e)</strong></th>
+                                <th style="text-align: center;"><strong>Nom de l'Enseignant(e)</strong></th>
+                                <th style="text-align: center;"><strong>Nom de Groupe</strong></th>
+                                <th style="text-align: center;"><strong>Matière</strong></th>
+                                <th style="text-align: center;"><strong>Téléphone</strong></th>
+                                <th style="width:5%;"><strong>Action</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of groupes; let i = index">
+                                <td style="text-align: center;color: black;"><strong>{{i+1}}</strong>
+                                </td>
+                                <td style="text-align: center;color: black;"><strong>{{data.teacher_code}}</strong>
+                                </td>
+                                <td style="text-align: center;color: black;"><strong>{{data.teacher_name}}</strong>
+                                </td>
+                                <td style="text-align: center;color: black;"><strong>{{data.groupe_name}}</strong>
+                                </td>
+                                <td style="text-align: center;color: black;"><strong>{{data.matiere_name}}</strong>
+                                </td>
+                                <td style="text-align: center;color: black;"><strong>{{data.teacher_phone}}</strong>
+                                </td>
+                                <td>
+                                    <div class="d-flex" style="width:30px;">
+                                        <button type="button" class="btn btn-danger shadow btn-xs sharp delete-btn"
+                                            (click)="delete(data.id, i)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="card" *ngIf="groupes.length == 0">
+                        <div class="card-body">
+                            <div class="col-md-12" style="text-align: center;">
+                                <p>
+                                    pas de données disponibles
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--**********************************
+    Content body end
+***********************************-->

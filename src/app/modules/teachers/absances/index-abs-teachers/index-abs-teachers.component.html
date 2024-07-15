@@ -1,0 +1,120 @@
+<style>
+    table td.centered-cell {
+        text-align: center;
+        color: black;
+        font-size: 40px;
+    }
+</style>
+<div class="row">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+        <div class="col-xl-12">
+            <div class="row ">
+                <div class="col-xl-12">
+                    <div class="page-titles">
+                        <div>
+                            <h2 class="card-title"><strong>Marquer l'absence des enseignants par classe.</strong></h2>
+                        </div>
+                        <ul class="nav nav-tabs dzm-tabs" id="myTab-1" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <!-- Button trigger modal -->
+                                <a routerLink="/add-abs-teachers" routerLinkActive="active" type="button"
+                                    class="btn btn-dark btn-xs"><i class="fa fa-book"> </i> &ensp;&ensp;&ensp;Rapport
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- row -->
+            <div class="row">
+                <div class="col-xl-6 col-xxl-6 col-lg-6 col-sm-6">
+                    <div class="widget-stat card">
+                        <div class="card-body p-4">
+                            <input type="date" class="form-control form-control-sm" id="date"
+                                placeholder="Entrez la date " formControlName="date" name="date" required [value]="">
+                            <!-- Error -->
+                            <div class="text-danger" *ngIf="submitted && f['date'].errors?.['required']">
+                                Date est obligatoire
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-xxl-6 col-lg-6 col-sm-6">
+                    <div class="widget-stat card">
+                        <div class="card-body  p-1">
+                            <div class="card-body d-flex align-items-center p-4">
+                                <button type="submit" class="btn btn-info" [disabled]="form.invalid">&ensp;&ensp;<i
+                                        class="fa fa-save">
+                                    </i>&ensp;ENREGISTRER&ensp;&ensp;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
+                    <div class="table-responsive full-data">
+                        <table id="datatables"
+                            class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
+                            <thead class="thead-success">
+                                <tr>
+                                    <th style="text-align: center;width:5%;">
+                                        <div class="form-check custom-checkbox checkbox-info">
+                                            <input type="checkbox" class="form-check-input"
+                                                (change)="selectAll($event)">
+                                        </div>
+                                    </th>
+                                    <th style="text-align: center;"><strong>ID d'Enseignant(e)</strong></th>
+                                    <th style="text-align: center;"><strong>Nom de l'Enseignant(e)</strong></th>
+                                    <th style="text-align: center;"><strong>Nom de Groupe</strong></th>
+                                    <th style="text-align: center;"><strong>Matière</strong></th>
+                                    <th style="text-align: center;"><strong>Téléphone</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="text-align: center;" *ngFor="let data of groupes; let i = index">
+                                    <td style="text-align: center;width:5%;">
+                                        <div class="form-check custom-checkbox checkbox-info">
+                                            <input name="groupe_id" (change)="onCheckboxChange($event)"
+                                                [value]="data.id" id="groupe_id{{i}}" type="checkbox"
+                                                class="form-check-input" [checked]="isAllSelected" required="">
+                                            <label class="form-check-label" for="groupe_id{{i}}"></label>
+                                        </div>
+                                    </td>
+
+                                    <td style="text-align: center;color: black;"><strong>{{data.teacher_code}}</strong>
+                                    </td>
+                                    <td style="text-align: center;color: black;"><strong>{{data.teacher_name}}</strong>
+                                    </td>
+                                    <td style="text-align: center;color: black;"><strong>{{data.name}}</strong>
+                                    </td>
+                                    <td style="text-align: center;color: black;"><strong>{{data.matiere_name}}</strong>
+                                    </td>
+                                    <td style="text-align: center;color: black;"><strong>{{data.teacher_phone}}</strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="card" *ngIf="groupes.length == 0">
+                            <div class="card-body">
+                                <div class="col-md-12" style="text-align: center;">
+                                    <p>
+                                        pas de données disponibles
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!--**********************************
+    Content body end
+***********************************-->
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
+    <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>

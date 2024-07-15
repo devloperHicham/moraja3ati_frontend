@@ -1,0 +1,63 @@
+<!--**********************************
+            Content body start
+        ***********************************-->
+<!-- Row -->
+<div class="row">
+    <div class="col-xl-12">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="page-titles">
+                    <div class="d-flex align-items-center">
+                        <h1 class="card-title"><strong>Liste des groupes</strong></h1>
+                    </div>
+                </div>
+            </div>
+            <!--column-->
+            <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
+                <div class="table-responsive full-data">
+                    <table style="text-align: center;" id="datatables"
+                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
+                        <thead class="thead-success">
+                            <tr>
+                                <th style="text-align: center;"><strong>Désignation</strong></th>
+                                <th style="text-align: center;"><strong>Niveau scholaire</strong></th>
+                                <th style="text-align: center;"><strong>Matieres</strong></th>
+                                <th style="text-align: center;"><strong>Ensignant(e)</strong></th>
+                                <th style="width:5%;"><strong>Action</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of groupes; let i = index">
+                                <td style="text-align: center;color: black;"><strong>{{data.name}}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{data.level_name}}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{data.matiere_name}}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{data.teacher_name}}</strong></td>
+                                <td>
+                                    <div class="d-flex" style="width:30px;">
+                                        <a routerLink="/edit-affect-students/{{data.id}}" routerLinkActive="active"
+                                            class="btn btn-dark shadow btn-xs sharp me-1">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="card" *ngIf="groupes.length == 0">
+                        <div class="card-body">
+                            <div class="col-md-12" style="text-align: center;">
+                                <p>
+                                    pas de données disponibles
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/column-->
+        </div>
+    </div>
+</div>
+<!--**********************************
+            Content body end
+        ***********************************-->

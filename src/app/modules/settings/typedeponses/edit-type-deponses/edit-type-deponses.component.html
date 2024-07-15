@@ -1,0 +1,43 @@
+<!--**********************************
+            Content body start
+        ***********************************-->
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="mb-0">Modifier le type de dépense</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <form [formGroup]="form" (ngSubmit)="submit()">
+                                <div class="row">
+                                    <div class="col-md-8 form-group mb-3">
+                                        <label for="name">Désignation <span style="color:red;">*</span></label>
+                                        <input type="text" class="form-control form-control-rounded" id="name"
+                                            placeholder="Entrez votre Désignation" name="name" required
+                                            formControlName="name">
+                                        <!-- error -->
+                                        <div class="text-danger" *ngIf="submitted && f['name'].errors?.['required']">
+                                            Désignation est obligatoire!
+                                        </div>
+                                        <div class="text-danger" *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
+                                            Désignation non valide Example(Eléctricité).
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" style="text-align: center;">
+                                        <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!--**********************************
+            Content body end
+        ***********************************-->
+        <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
+            <p style="font-size: 20px; color: white">Loading...</p>
+        </ngx-spinner>

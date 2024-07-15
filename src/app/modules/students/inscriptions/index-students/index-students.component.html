@@ -1,0 +1,158 @@
+<!--**********************************
+            Content body start
+        ***********************************-->
+<!-- Row -->
+<div class="row">
+    <div class="col-xl-12">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="page-title flex-wrap">
+                    <div>
+                        <h1 class="card-title"><strong>Liste des étudiants</strong></h1>
+                    </div>
+                    <ul class="nav nav-tabs dzm-tabs" id="myTab-1" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <!-- Button trigger modal -->
+                            <a routerLink="/add-students" routerLinkActive="active" type="button"
+                                class="btn btn-primary btn-xs"> + Nouveau </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!--column-->
+            <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
+                <div class="table-responsive full-data">
+                    <table style="text-align: center;" id="datatables"
+                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
+                        <thead class="thead-success">
+                            <tr>
+                                <th style="text-align: center;"><strong>ID d'Etudient(e)</strong></th>
+                                <th style="text-align: center;"><strong>Nom de l'Etudient(e)</strong></th>
+                                <th style="text-align: center;"><strong>Niveau</strong></th>
+                                <th style="text-align: center;"><strong>Téléphone</strong></th>
+                                <th style="text-align: center;"><strong>E-mail</strong></th>
+                                <th style="text-align: center;"><strong>Statut</strong></th>
+                                <th style="width:10%;"><strong>Action</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="text-align: center;" *ngFor="let data of students; let i = index">
+                                <td style="text-align: left;color: black;"><strong>{{ data.code }}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{ data.full_name }}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{ data.level_name }}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{ data.phone }}</strong></td>
+                                <td style="text-align: center;color: black;"><strong>{{ data.email }}</strong></td>
+                                <td style="text-align: center;color: black;">
+                                    <strong>
+                                        <span class="badge light badge-success" *ngIf="data.active == 1">
+                                            <i class="fa fa-circle text-success me-1"></i>
+                                            Actif
+                                        </span>
+                                        <span class="badge light badge-danger" *ngIf="data.active == 0">
+                                            <i class="fa fa-circle text-danger me-1"></i>
+                                            Non actif
+                                        </span>
+                                    </strong>
+                                </td>
+                                <td>
+                                    <div class="d-flex" style="width: 50px;">
+                                        <a routerLink="/edit-students/{{ data.id }}" routerLinkActive="active"
+                                            class="btn btn-success shadow btn-xs sharp me-1">
+                                            <i class="fa fa-pencil"></i>
+                                        </a>
+                                        <a routerLink="/paiement-students/{{ data.id }}" routerLinkActive="active"
+                                            class="btn btn-warning shadow btn-xs sharp me-1">
+                                            <i class="fa fa-dollar"></i>
+                                        </a>
+                                        <button type="button"  class="btn btn-primary shadow btn-xs sharp me-1" data-bs-toggle="modal"
+                                            (click)="showMatiers(data.id)" data-bs-target=".bd-example-modal-lg"><i
+                                                class="fa fa-eye"></i></button>
+                                        <button type="button" class="btn btn-danger shadow btn-xs sharp delete-btn"
+                                            (click)="delete(data.id, i)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="card" *ngIf="students.length == 0">
+                        <div class="card-body">
+                            <div class="col-md-12" style="text-align: center;">
+                                <p>
+                                    pas de données disponibles
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/column-->
+            <!-- start Modal -->
+            <div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title">Liste des matières</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal">
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <!--column-->
+                            <div class="col-xl-12" data-wow-delay="1.5s">
+                                <div class="table-responsive">
+                                    <table id="myTable" class="table table-responsive-sm">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:80px;">#</th>
+                                                <th style="text-align: center;"><strong>Groupe</strong></th>
+                                                <th style="text-align: center;"><strong>matière</strong></th>
+                                                <th style="text-align: center;"><strong>Enseignant(e)</strong></th>
+                                                <th style="text-align: center;"><strong>Montant</strong></th>
+                                                <th style="text-align: center;"><strong>Date</strong></th>
+                                                <th style="text-align: center;"><strong>Status</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- this for display matiers -->
+                                            <tr style="text-align: center;" *ngFor="let data of matiers; let i = index">
+                                                <td style="text-align: left;"><strong>{{ (i+1)}}</strong></td>
+                                                <td style="text-align: center;"><strong>{{ data.groupe_name }}</strong>
+                                                </td>
+                                                <td style="text-align: center;"><strong>{{ data.matiere_name }}</strong>
+                                                </td>
+                                                <td style="text-align: center;"><strong>{{ data.teacher_name }}</strong>
+                                                </td>
+                                                <td style="text-align: center;"><strong>{{ data.price }}</strong></td>
+                                                <td style="text-align: center;"><strong>{{ data.date }}</strong></td>
+                                                <td style="text-align: center;">
+                                                    <strong>
+                                                        <span class="badge light badge-success"
+                                                            *ngIf="data.active == 1">
+                                                            <i class="fa fa-circle text-success me-1"></i>
+                                                            Actif
+                                                        </span>
+                                                        <span class="badge light badge-danger" *ngIf="data.active == 0">
+                                                            <i class="fa fa-circle text-danger me-1"></i>
+                                                            Non actif
+                                                        </span>
+                                                    </strong>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!--/column-->
+                        </div>
+                        <div class="modal-footer"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- fin Modal -->
+        </div>
+    </div>
+</div>
+<!--**********************************
+            Content body end
+        ***********************************-->

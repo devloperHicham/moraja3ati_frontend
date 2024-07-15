@@ -1,0 +1,86 @@
+<!--**********************************
+            Content body start
+        ***********************************-->
+<!-- Row -->
+<div class="row">
+    <div class="col-xl-12">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="page-title flex-wrap">
+                    <div>
+                        <h1 class="card-title"><strong>Liste des groupes</strong></h1>
+                    </div>
+                    <ul class="nav nav-tabs dzm-tabs" id="myTab-1" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <!-- Button trigger modal -->
+                            <a routerLink="/add-groupes" routerLinkActive="active" type="button" class="btn btn-primary btn-xs"> + Nouveau </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!--column-->
+            <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
+                <div class="table-responsive full-data">
+                    <table style="text-align: center;" id="datatables"
+                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
+                        <thead class="thead-success">
+                            <tr>
+                                <th style="text-align: center;"><strong>Désignation</strong></th>
+                                <th style="text-align: center;"><strong>Niveau scholaire</strong></th>
+                                <th style="text-align: center;"><strong>Matieres</strong></th>
+                                <th style="text-align: center;"><strong>Ensignant(e)</strong></th>
+                                <th style="text-align: center;"><strong>Status</strong></th>
+                                <th style="width:5%;"><strong>Action</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of groupes; let i = index">
+                                <td  style="text-align: center;color: black;"><strong>{{data.name}}</strong></td>
+                                <td  style="text-align: center;color: black;"><strong>{{data.level_name}}</strong></td>
+                                <td  style="text-align: center;color: black;"><strong>{{data.matiere_name}}</strong></td>
+                                <td  style="text-align: center;color: black;"><strong>{{data.teacher_name}}</strong></td>
+                                <td style="text-align: center;color: black;">
+                                    <strong>
+                                        <span class="badge light badge-success" *ngIf="data.active == 1">
+                                            <i class="fa fa-circle text-success me-1"></i>
+                                            Actif
+                                        </span>
+                                        <span class="badge light badge-danger" *ngIf="data.active == 0">
+                                            <i class="fa fa-circle text-danger me-1"></i>
+                                            Non actif
+                                        </span>
+                                    </strong>
+                                </td>
+                                <td>
+                                    <div class="d-flex" style="width:30px;">
+                                        <a *ngIf="data.active == 1" routerLink="/edit-groupes/{{data.id}}" routerLinkActive="active"
+                                            class="btn btn-success shadow btn-xs sharp me-1">
+                                            <i class="fa fa-pencil"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-danger shadow btn-xs sharp delete-btn"
+                                            (click)="delete(data.id, i)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="card" *ngIf="groupes.length == 0">
+                        <div class="card-body">
+                            <div class="col-md-12" style="text-align: center;">
+                                <p>
+                                    pas de données disponibles
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/column-->
+        </div>
+    </div>
+</div>
+<!--**********************************
+            Content body end
+        ***********************************-->

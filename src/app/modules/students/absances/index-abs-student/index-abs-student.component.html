@@ -1,0 +1,69 @@
+<!--**********************************
+            Content body start
+        ***********************************-->
+<form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+    <div class="row ">
+        <div class="col-xl-12">
+            <div class="page-titles">
+                <div>
+                    <h2 class="card-title"><strong>Marquer l'absence des étudiants par classe.</strong></h2>
+                </div>
+                <ul class="nav nav-tabs dzm-tabs" id="myTab-1" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <!-- Button trigger modal -->
+                        <a routerLink="/add-abs-students" routerLinkActive="active" type="button"
+                            class="btn btn-dark btn-xs"><i class="fa fa-book"> </i> &ensp;&ensp;&ensp;Rapport </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- row -->
+    <div class="row">
+        <div class="col-xl-4 col-xxl-6 col-lg-6 col-sm-6">
+            <div class="widget-stat card">
+                <div class="card-body p-4">
+                    <input type="date" class="form-control form-control-sm" id="date" placeholder="Entrez la date "
+                        formControlName="date" name="date" required [value]="getTodayDate()">
+                    <!-- Error -->
+                    <div class="text-danger" *ngIf="submitted && f['date'].errors?.['required']">
+                        Date est obligatoire
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-xxl-6 col-lg-6 col-sm-6">
+            <div class="widget-stat card">
+                <div class="card-body p-4">
+                    <select data-live-search="true" name="groupe_id" id="single-select" class="form-control"
+                        formControlName="groupe_id" required>
+                        <option value="">--- Sélectionner ---</option>
+                        <option *ngFor="let group of groupes" [value]="group.id">{{group.name}}
+                        </option>
+                    </select>
+                    <!-- Error -->
+                    <div class="text-danger" *ngIf="submitted && f['groupe_id'].errors?.['required']">
+                        Groupe est obligatoire
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-xxl-6 col-lg-6 col-sm-6">
+            <div class="widget-stat card">
+                <div class="card-body  p-1">
+                    <div class="card-body d-flex align-items-center p-4">
+                        <button type="submit" class="btn btn-info" [disabled]="form.invalid">&ensp;&ensp;<i
+                                class="fa fa-search">
+                            </i>&ensp;Chercher&ensp;&ensp;</button>
+                            <span style="color: white;">.....</span>
+                            <a (click)="downloadExcel()" type="button"
+                        class="btn btn-secondary"><i class="fa fa-download"> </i> &ensp;EXCEL&ensp;&ensp; </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!--**********************************
+                    Content body end
+                ***********************************-->

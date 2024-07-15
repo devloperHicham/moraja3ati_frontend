@@ -1,0 +1,51 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="row">
+            <div class="col-xl-12 col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h1><strong>Liste des paiements des étudiants pour aujourd'hui.</strong></h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12">
+                <div class="table-responsive full-data">
+                    <table id="datatables"
+                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
+                        <thead class="thead-success">
+                            <tr>
+                                <th style="text-align: center;"><strong>Montant à payer</strong></th>
+                                <th style="text-align: center;"><strong>Frais d'inscription</strong></th>
+                                <th style="text-align: center;width:5%;">#</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngIf="sum_paiement > 0">
+                                <td style="text-align: center;color: black;">{{ sum_paiement }} DH</td>
+                                <td style="text-align: center;color: black;">{{ sum_fraisInscription }} DH</td>
+                                <td style="text-align: center;width:5%;">
+                                    <a *ngIf="sum_paiement > 0" routerLink="/add-caisse-students" routerLinkActive="active"
+                                        class="btn btn-warning shadow btn-xs sharp me-1">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="card" *ngIf="sum_paiement == 0">
+                        <div class="card-body">
+                            <div class="col-md-12" style="text-align: center;">
+                                <p style="color: black;">
+                                    Pas de paiement aujourd'hui.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--**********************************
+    Content body end
+***********************************-->
