@@ -1,0 +1,101 @@
+<!--**********************************
+    Content body start
+***********************************-->
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="mb-0">Modifier l'Utilisateur</h1>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <form [formGroup]="form" (ngSubmit)="submit()">
+                        <div class="row">
+                            <!-- Name -->
+                            <div class="col-md-6 form-group mb-3">
+                                <label for="name">Nom Complet <span style="color:red;">*</span></label>
+                                <input type="text" class="form-control form-control-rounded" id="name"
+                                    placeholder="Entrez votre Nom Complet" name="name" required formControlName="name">
+                                <!-- error -->
+                                <div class="text-danger" *ngIf="submitted && f['name'].errors?.['required']">
+                                    Nom Complet est obligatoire!
+                                </div>
+                                <div class="text-danger" *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
+                                    Nom Complet non valide Example(Amir Soultane).
+                                </div>
+                            </div>
+                            <!-- Role -->
+                            <div class="col-md-6 form-group mb-3">
+                                <label for="role_id">Role <span style="color:red;">*</span></label>
+                                <select (change)="getDataRole($event)" name="role_id" id="role_id"
+                                    class="form-control form-control-rounded" formControlName="role_id" required>
+                                    <option value="">--- Sélectionner ---</option>
+                                    <option value="1">Administrateur</option>
+                                    <option value="2">Utilisateur</option>
+                                </select>
+                                <!-- error -->
+                                <div class="text-danger" *ngIf="submitted && f['role_id'].errors?.['required']">
+                                    Type de Paiement est obligatoire?
+                                </div>
+                            </div>
+                                                       
+                            <!-- Email -->
+                            <div class="col-md-6 form-group mb-3">
+                                <label for="email">Email <span style="color:red;">*</span></label>
+                                <input type="email" class="form-control form-control-rounded" id="email"
+                                    placeholder="Entrez l'email" name="email" formControlName="email">
+                                <!-- error -->
+                                <div class="text-danger" *ngIf="submitted && f['email'].errors?.['required']">
+                                    Email est obligatoire!
+                                </div>
+                                <div class="text-danger" *ngIf="f['email'].invalid && f['email'].errors?.['pattern']">
+                                    Email non valide Example("example&#64;gmail.com").
+                                </div>
+                            </div>
+
+                            <!-- Centre de Cours de Soutien -->
+                            <div class="col-md-6 form-group mb-3">
+                                <label for="school_id">Centre de Cours de Soutien <span style="color:red;">*</span></label>
+                                <select (change)="getDataSchool($event)" name="school_id" id="school_id"
+                                    class="form-control form-control-rounded" formControlName="school_id" required>
+                                    <option value="">--- Sélectionner ---</option>
+                                    <option *ngFor="let data of schools" [value]="data.id">{{data.name}}</option>
+                                </select>
+                                <!-- error -->
+                                <div class="text-danger" *ngIf="submitted && f['school_id'].errors?.['required']">
+                                    Centre de Cours de Soutien est obligatoire?
+                                </div>
+                            </div>
+
+                             <!-- Role -->
+                             <div class="col-md-6 form-group mb-3">
+                                <label for="active">Status de Compte <span style="color:red;">*</span></label>
+                                <select (change)="getDataActive($event)" name="active" id="active"
+                                    class="form-control form-control-rounded" formControlName="active" required>
+                                    <option value="">--- Sélectionner ---</option>
+                                    <option value="1">Active</option>
+                                    <option value="0">No active</option>
+                                </select>
+                                <!-- error -->
+                                <div class="text-danger" *ngIf="submitted && f['active'].errors?.['required']">
+                                    Type de Paiement est obligatoire?
+                                </div>
+                            </div>
+
+                            <div class="col-md-12" style="text-align: center;">
+                                <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--**********************************
+    Content body end
+***********************************-->
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
+    <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>

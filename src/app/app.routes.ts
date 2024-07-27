@@ -53,14 +53,28 @@ import { EditCreditsComponent } from './modules/deponses/credits/edit-credits/ed
 import { IndexRappelsComponent } from './modules/students/rappels/index-rappels/index-rappels.component';
 import { AddRappelsComponent } from './modules/students/rappels/add-rappels/add-rappels.component';
 import { EditRappelsComponent } from './modules/students/rappels/edit-rappels/edit-rappels.component';
+import { RetardPaiementComponent } from './components/alert/retard-paiement/retard-paiement.component';
+import { IncompletPaiementComponent } from './components/alert/incomplet-paiement/incomplet-paiement.component';
+import { IndexUsersComponent } from './modules/admin/users/index-users/index-users.component';
+import { AddUsersComponent } from './modules/admin/users/add-users/add-users.component';
+import { EditUsersComponent } from './modules/admin/users/edit-users/edit-users.component';
+import { EditPasswordComponent } from './components/login/edit-password/edit-password.component';
 
 
 export const routes: Routes = [
     { path: '', title: 'Accuiel', pathMatch: 'full', redirectTo: 'home'},
     { path: 'home', title: 'Accuiel', component: HomeComponent, canActivate: [authGuard]},
+    //********************** * to `alert` * *********************** 
+    { path: 'retard-paiements', title: 'retard de paiement', component: RetardPaiementComponent, canActivate: [authGuard]},
+    { path: 'incomplet-paiements', title: 'incomplet paiement', component: IncompletPaiementComponent, canActivate: [authGuard]},
     //********************** * to `Login` * *********************** 
     { path: 'login', title: 'Authentification', component: SigninComponent, canActivate: [accountGuard]},
     { path: 'signup', title: 'Register', component: SignupComponent, canActivate: [authGuard]},
+    { path: 'edit-password', title: 'Modifier mot de passe', component: EditPasswordComponent, canActivate: [authGuard]},
+    //********************** * users` * *********************** 
+    { path: 'users', title: 'Utilisateurs', component: IndexUsersComponent, canActivate: [authGuard]},
+    { path: 'add-users', title: 'Ajouter Utilisateur', component: AddUsersComponent, canActivate: [authGuard]},
+    { path: 'edit-users/:id', title: 'Afficher Utilisateur', component: EditUsersComponent, canActivate: [authGuard]},
     //********************** * rappels` * *********************** 
     { path: 'rappels', title: 'Rappels', component: IndexRappelsComponent, canActivate: [authGuard]},
     { path: 'add-rappels', title: 'Ajouter Rappels', component: AddRappelsComponent, canActivate: [authGuard]},

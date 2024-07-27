@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { IndexUsersComponent } from './index-users.component';
+import { RetardPaiementComponent } from './retard-paiement.component';
 
-describe('IndexUsersComponent', () => {
-  let component: IndexUsersComponent;
-  let fixture: ComponentFixture<IndexUsersComponent>;
+describe('RetardPaiementComponent', () => {
+  let component: RetardPaiementComponent;
+  let fixture: ComponentFixture<RetardPaiementComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IndexUsersComponent]
+      imports: [RetardPaiementComponent]
     })
     .compileComponents();
-    
-    fixture = TestBed.createComponent(IndexUsersComponent);
+
+    fixture = TestBed.createComponent(RetardPaiementComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
