@@ -33,7 +33,7 @@ export class EditGroupesComponent {
     this.getData(); //this for display data
     this.form = this.fb.group({
       name: new FormControl('', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9\ ]{4,45})$")]),
-      price: ['', [Validators.required, Validators.pattern("^([1-9]{1}[0-9]{1,3})$")]],
+      price: ['', [Validators.required, Validators.pattern("^[0-9]+(\.[0-9]{1,2})?$")]],
       nbr_seance: ['', [Validators.required, Validators.pattern("^([1-9]{1}[0-9]{0,1})$")]],
       cycle_id: ['', [Validators.required]],
       level_id: ['', [Validators.required]],
@@ -52,7 +52,7 @@ export class EditGroupesComponent {
       this.form.setValue({
         name: data.data['name'],
         price: data.data['price'],
-        nbr_class: data.data['nbr_class'],
+        nbr_seance: data.data['nbr_seance'],
         cycle_id: data.data['cycle_id'],
         level_id: data.data['level_id'],
         matiere_id: data.data['matiere_id'],
@@ -61,7 +61,6 @@ export class EditGroupesComponent {
       });
       this.getDataLevelEdits(data.data['cycle_id']);// Load levels based on the selected cycle
       this.getDataTeacherEdits(data.data['matiere_id']);// Load teachers based on the selected matiere
-
     });
   }
   //set data to insert in database

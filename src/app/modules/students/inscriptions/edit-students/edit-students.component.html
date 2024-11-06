@@ -1,280 +1,286 @@
-<p>edit-students works!</p>
-<!--**********************************
-    Content body start
-***********************************-->
-<div class="row">
-    <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
-        <div class="col-xl-12">
-            <div class="card">
-                <div class="card-header">
-                    <h1 class="mb-0">Modifier un étudiant(e)</h1>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="full_name">Nom complet <span style="color:red;">*</span></label>
-                            <input type="text" class="form-control form-control-rounded" id="full_name"
-                                placeholder="Entrez le nom complet" name="full_name" formControlName="full_name">
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['full_name'].errors?.['required']">
-                                Nom complet est obligatoire!
-                            </div>
-                            <div class="text-danger"
-                                *ngIf="f['full_name'].invalid && f['full_name'].errors?.['pattern']">
-                                Nom complet non valide Example(Hicham Amir).
-                            </div>
+<!-- BEGIN : Main Content-->
+<div class="main-content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="row">
+            <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+                <div class="col-xl-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title" style="color:blue"><u>Modifier un étudiant(e)</u></h4>
                         </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="email">Email</label>
-                            <input type="email" class="form-control form-control-rounded" id="email"
-                                placeholder="Entrez l'email" name="email" formControlName="email">
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="f['email'].invalid && f['email'].errors?.['pattern']">
-                                Email non valide Example("example&#64;gmail.com").
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="sexe">Sexe <span style="color:red;">*</span></label>
-                            <select class="form-control form-control-rounded" id="sexe" name="sexe"
-                                formControlName="sexe" required>
-                                <option value="">--- Sélectionner ---</option>
-                                <option value="1">Masculin</option>
-                                <option value="2">Féminin</option>
-                            </select>
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['sexe'].errors?.['required']">
-                                Sexe est obligatoire!
-                            </div>
-                        </div>
-
-                        <!-- Cycle ID -->
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="cycle_id">Cycle <span style="color:red;">*</span></label>
-                            <select (change)="getDataCycles($event)" name="cycle_id" id="cycle_id"
-                                class="form-control form-control-rounded" formControlName="cycle_id" required>
-                                <option value="">--- Sélectionner ---</option>
-                                <option *ngFor="let data of cycles; let i = index" [value]="data.id">{{data.name}}
-                                </option>
-                            </select>
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['cycle_id'].errors?.['required']">
-                                Cycle est obligatoire?
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="phone">Téléphone <span style="color:red;">*</span></label>
-                            <input type="text" class="form-control form-control-rounded" id="phone"
-                                placeholder="Entrez le téléphone" name="phone" formControlName="phone">
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['phone'].errors?.['required']">
-                                Téléphone est obligatoire!
-                            </div>
-                            <div class="text-danger" *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']">
-                                Téléphone non valide Example(0650607080).
-                            </div>
-                        </div>
-
-                        <!-- Level ID -->
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="level_id">Niveau <span style="color:red;">*</span></label>
-                            <select name="level_id" id="level_id" class="form-control form-control-rounded"
-                                formControlName="level_id" required>
-                                <option value="">--- Sélectionner ---</option>
-                                <option *ngFor="let data of levels" [value]="data.id">{{data.name}}
-                                </option>
-                            </select>
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['level_id'].errors?.['required']">
-                                Niveau est obligatoire?
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="price">Frais d'inscription<span style="color:red;"></span></label>
-                            <input type="number" class="form-control form-control-rounded" id="price"
-                                placeholder="Entrez Frais d'inscription" name="price" formControlName="price">
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['price'].errors?.['required']">
-                                Frais d'inscription est obligatoire!
-                            </div>
-                            <div class="text-danger"
-                                *ngIf="f['full_name'].invalid && f['full_name'].errors?.['pattern']">
-                                Frais d'inscription non valide Example(0 ou 150).
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="active">Status <span style="color:red;">*</span></label>
-                            <select class="form-control form-control-rounded" id="active" name="active"
-                                formControlName="active" required>
-                                <option value="">--- Sélectionner ---</option>
-                                <option value="1" selected>Actif</option>
-                                <option value="0">Non actif</option>
-                            </select>
-
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['active'].errors?.['required']">
-                                active est obligatoire!
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="address">Adresse <span style="color:red;">*</span></label>
-                            <textarea placeholder="Entrez l'adresse" class="form-control form-control-rounded"
-                                id="address" name="address" formControlName="address" rows="5"></textarea>
-                            <!-- error -->
-                            <div class="text-danger" *ngIf="submitted && f['address'].errors?.['required']">
-                                Adresse est obligatoire!
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 form-group mb-3">
-                            <label class="form-label text-primary">Photo<span class="required"></span></label>
-                            <div class="avatar-upload">
-                                <div class="avatar-preview">
-                                    <div id="imagePreview"
-                                        [style.background-image]="imageData ? 'url(' + imageData + ')' : 'url(assets/template/images/no-img-avatar.png)'">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="full_name">Nom complet <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control form-control-rounded" id="full_name"
+                                        placeholder="Entrez le nom complet" name="full_name"
+                                        formControlName="full_name">
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['full_name'].errors?.['required']">
+                                        Nom complet est obligatoire!
+                                    </div>
+                                    <div class="text-danger"
+                                        *ngIf="f['full_name'].invalid && f['full_name'].errors?.['pattern']">
+                                        Nom complet non valide Example(Hicham Amir).
                                     </div>
                                 </div>
-                                <div class="change-btn mt-1">
-                                    <input (change)="onFileChange($event)" formControlName="image" type='file'
-                                        class="form-control d-none" id="imageUpload" accept="image/*">
-                                    <label for="imageUpload" class="dlab-upload mb-0 btn btn-primary btn-sm">Choisir
-                                        un fichier</label>
-                                    <a href="javascript:void(0);"
-                                        class="btn btn-danger light remove-img ms-2 btn-sm">Supprimer</a>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="email">Email</label>
+                                    <input type="email" class="form-control form-control-rounded" id="email"
+                                        placeholder="Entrez l'email" name="email" formControlName="email">
+                                    <!-- error -->
+                                    <div class="text-danger"
+                                        *ngIf="f['email'].invalid && f['email'].errors?.['pattern']">
+                                        Email non valide Example("example&#64;gmail.com").
+                                    </div>
                                 </div>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="sexe">Sexe <span style="color:red;">*</span></label>
+                                    <select class="form-control form-control-rounded" id="sexe" name="sexe"
+                                        formControlName="sexe" required>
+                                        <option value="">--- Sélectionner ---</option>
+                                        <option value="1">Masculin</option>
+                                        <option value="2">Féminin</option>
+                                    </select>
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['sexe'].errors?.['required']">
+                                        Sexe est obligatoire!
+                                    </div>
+                                </div>
+
+                                <!-- Cycle ID -->
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="cycle_id">Cycle <span style="color:red;">*</span></label>
+                                    <select (change)="getDataCycles($event)" name="cycle_id" id="cycle_id"
+                                        class="form-control form-control-rounded" formControlName="cycle_id" required>
+                                        <option value="">--- Sélectionner ---</option>
+                                        <option *ngFor="let data of cycles; let i = index" [value]="data.id">
+                                            {{data.name}}
+                                        </option>
+                                    </select>
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['cycle_id'].errors?.['required']">
+                                        Cycle est obligatoire?
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="phone">Téléphone <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control form-control-rounded" id="phone"
+                                        placeholder="Entrez le téléphone" name="phone" formControlName="phone">
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['phone'].errors?.['required']">
+                                        Téléphone est obligatoire!
+                                    </div>
+                                    <div class="text-danger"
+                                        *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']">
+                                        Téléphone non valide Example(0650607080).
+                                    </div>
+                                </div>
+
+                                <!-- Level ID -->
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="level_id">Niveau <span style="color:red;">*</span></label>
+                                    <select name="level_id" id="level_id" class="form-control form-control-rounded"
+                                        formControlName="level_id" required>
+                                        <option value="">--- Sélectionner ---</option>
+                                        <option *ngFor="let data of levels" [value]="data.id">{{data.name}}
+                                        </option>
+                                    </select>
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['level_id'].errors?.['required']">
+                                        Niveau est obligatoire?
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="price">Frais d'inscription<span style="color:red;"></span></label>
+                                    <input type="number" class="form-control form-control-rounded" id="price"
+                                        placeholder="Entrez Frais d'inscription" name="price" formControlName="price">
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['price'].errors?.['required']">
+                                        Frais d'inscription est obligatoire!
+                                    </div>
+                                    <div class="text-danger"
+                                        *ngIf="f['full_name'].invalid && f['full_name'].errors?.['pattern']">
+                                        Frais d'inscription non valide Example(0 ou 150).
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="active">Status <span style="color:red;">*</span></label>
+                                    <select class="form-control form-control-rounded" id="active" name="active"
+                                        formControlName="active" required>
+                                        <option value="">--- Sélectionner ---</option>
+                                        <option value="1" selected>Actif</option>
+                                        <option value="0">Non actif</option>
+                                    </select>
+
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['active'].errors?.['required']">
+                                        active est obligatoire!
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label for="address">Adresse <span style="color:red;">*</span></label>
+                                    <textarea placeholder="Entrez l'adresse" class="form-control form-control-rounded"
+                                        id="address" name="address" formControlName="address" rows="5"></textarea>
+                                    <!-- error -->
+                                    <div class="text-danger" *ngIf="submitted && f['address'].errors?.['required']">
+                                        Adresse est obligatoire!
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 form-group mb-3">
+                                    <label class="form-label text-primary">Photo<span class="required"></span></label>
+                                    <div class="avatar-upload">
+                                        <div class="avatar-preview">
+                                            <div id="imagePreview"
+                                                [style.background-image]="imageData ? 'url(' + imageData + ')' : 'url(assets/template/images/no-img-avatar.png)'">
+                                            </div>
+                                        </div>
+                                        <div class="change-btn mt-1">
+                                            <input (change)="onFileChange($event)" formControlName="image" type='file'
+                                                class="form-control d-none" id="imageUpload" accept="image/*">
+                                            <label for="imageUpload"
+                                                class="dlab-upload mb-0 btn btn-primary btn-sm">Choisir
+                                                un fichier</label>
+                                            <a href="javascript:void(0);"
+                                                class="btn btn-danger light remove-img ms-2 btn-sm">Supprimer</a>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
-
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-xl-12 col-lg-12">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="mb-0">Ajouter des matières</h2>
-                </div>
-                <div class="card-body">
-                    <!--column-->
-                    <div class="col-xl-12" data-wow-delay="1.5s">
-                        <div class="table-responsive">
-                            <table id="myTable" class="table table-responsive-sm">
-                                <thead>
-                                    <tr>
-                                        <th style="width:80px;">#</th>
-                                        <th style="text-align: center;"><strong>Groupe</strong></th>
-                                        <th style="text-align: center;"><strong>matière</strong></th>
-                                        <th style="text-align: center;"><strong>Enseignant(e)</strong></th>
-                                        <th style="text-align: center;"><strong>Montant</strong></th>
-                                        <th style="text-align: center;"><strong>Date</strong></th>
-                                        <th style="text-align: center;"><strong>Status</strong></th>
-                                        <th style="width:5%;"><strong>Action</strong></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <!-- this for display matiers -->
-                                    <tr style="text-align: center;" *ngFor="let data of classes; let i = index">
-                                        <td style="text-align: left;"><strong>{{ (i+1)}}</strong></td>
-                                        <td style="text-align: center;"><strong>{{ data.groupe_name }}</strong></td>
-                                        <td style="text-align: center;"><strong>{{ data.matiere_name }}</strong></td>
-                                        <td style="text-align: center;"><strong>{{ data.teacher_name }}</strong></td>
-                                        <td style="text-align: center;"><strong>{{ data.price }}</strong></td>
-                                        <td style="text-align: center;"><strong>{{ data.date }}</strong></td>
-                                        <td style="text-align: center;">
-                                            <strong>
-                                                <span class="badge light badge-success" *ngIf="data.active == 1">
-                                                    <i class="fa fa-circle text-success me-1"></i>
-                                                    Actif
-                                                </span>
-                                                <span class="badge light badge-danger" *ngIf="data.active == 0">
-                                                    <i class="fa fa-circle text-danger me-1"></i>
-                                                    Non actif
-                                                </span>
-                                            </strong>
-                                        </td>
-                                        <td>
-                                            <div *ngIf="data.active == 1" class="d-flex" style="width: 30px;">
-                                                <button type="button"
-                                                    class="btn btn-danger shadow btn-xs sharp delete-btn"
-                                                    (click)="delete(data.id, i)">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </div>
-                                            <span *ngIf="data.active == 0">
-                                                <strong>{{ data.updated_at.slice(0, 10) }}</strong>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    <!-- this for new row matiers -->
-                                    <tr *ngFor="let row of subjectData; let i = index">
-
-                                        <td style="text-align: left;"><strong>..</strong></td>
-                                        <td style="width:20%;">
-                                            <select data-live-search="true" (change)="getDataGroupes($event, i)"
-                                                name="groupe_id" id="groupe_id{{i}}"
-                                                class="form-control form-control-sm" required>
-                                                <option value="">- Sélectionner -</option>
-                                                <option *ngFor="let group of groupes" [value]="group.id">{{group.name}}
-                                                </option>
-                                            </select>
-                                        </td>
-                                        <td style="width:20%;">
-                                            <select name="matiere_id" id="matiere_id{{i}}"
-                                                class="form-control form-control-sm" required>
-                                                <option *ngFor="let matiere of matiers[i]" [value]="matiere.id">
-                                                    {{matiere.name}}
-                                                </option>
-                                            </select>
-                                        </td>
-                                        <td style="width:20%;">
-                                            <select name="teacher_id" id="teacher_id{{i}}"
-                                                class="form-control form-control-sm" required>
-                                                <option *ngFor="let teacher of teachers[i]" [value]="teacher.id">
-                                                    {{teacher.full_name}}</option>
-                                            </select>
-                                        </td>
-                                        <td style="width:20%;">
-                                            <input (change)="getDataPrices($event, i)" type="number" min="2" max="3"
-                                                class="form-control form-control-sm" id="price_classe{{i}}"
-                                                placeholder="Entrez le Montant" name="price_classe" required>
-                                        </td>
-                                        <td style="width:20%;">
-                                            <input (change)="getDataDates($event, i)" type="date"
-                                                class="form-control form-control-sm" id="date{{i}}"
-                                                placeholder="Entrez la date " name="date" required
-                                                [value]="getTodayDate()">
-                                        </td>
-                                        <td style="text-align: left;"><strong>..</strong></td>
-                                        <td>
-                                            <button (click)="removeRow(i)" type="button"
-                                                class="btn btn-danger shadow btn-xs sharp delete-btn"><i
-                                                    class="fa fa-trash"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                <div class="col-xl-12 col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title" style="color:blue"><u>Ajouter des matières</u></h4>
                         </div>
-                        <div class="">
-                            <a style="width:160px" (click)="addRow()" class="btn btn-primary btn-xxs" title="Nouveau"> +
-                                Nouveau</a>
+                        <div class="card-body">
+                            <!--column-->
+                            <div class="col-xl-12" data-wow-delay="1.5s">
+                                <div class="table-responsive">
+                                    <table id="myTable" class="table table-sm table-hover m-0">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th style="width:80px;">#</th>
+                                                <th>Groupe</th>
+                                                <th>matière</th>
+                                                <th>Enseignant(e)</th>
+                                                <th>Montant</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- this for display matiers -->
+                                            <tr *ngFor="let data of classes; let i = index">
+                                                <td>{{ (i+1)}}</td>
+                                                <td>{{ data.groupe_name }}</td>
+                                                <td>{{ data.matiere_name }}</td>
+                                                <td>{{ data.teacher_name }}</td>
+                                                <td>{{ data.price }}</td>
+                                                <td>{{ data.date }}</td>
+                                                <td>
+                                                    <span class="btn btn-success btn-sm mr-2" *ngIf="data.active == 1">
+                                                        <b>Actif</b>
+                                                    </span>
+                                                    <span class="btn btn-danger btn-sm mr-2" *ngIf="data.active == 0">
+                                                        <b>Non actif</b>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div *ngIf="data.active == 1" class="d-flex" style="width: 30px;">
+                                                        <button type="button"
+                                                            class="btn btn-danger btn-sm  mr-2"
+                                                            (click)="delete(data.id, i)">
+                                                            <i class="fa fa-times"></i>
+                                                        </button>
+                                                    </div>
+                                                    <span *ngIf="data.active == 0">
+                                                        {{ data.updated_at.slice(0, 10) }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <!-- this for new row matiers -->
+                                            <tr *ngFor="let row of subjectData; let i = index">
+
+                                                <td style="text-align: left;">..</td>
+                                                <td style="width:20%;">
+                                                    <select data-live-search="true" (change)="getDataGroupes($event, i)"
+                                                        name="groupe_id" id="groupe_id{{i}}"
+                                                        class="form-control form-control-sm" required>
+                                                        <option value="">- Sélectionner -</option>
+                                                        <option *ngFor="let group of groupes" [value]="group.id">
+                                                            {{group.name}}
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td style="width:20%;">
+                                                    <select name="matiere_id" id="matiere_id{{i}}"
+                                                        class="form-control form-control-sm" required>
+                                                        <option *ngFor="let matiere of matiers[i]" [value]="matiere.id">
+                                                            {{matiere.name}}
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td style="width:20%;">
+                                                    <select name="teacher_id" id="teacher_id{{i}}"
+                                                        class="form-control form-control-sm" required>
+                                                        <option *ngFor="let teacher of teachers[i]"
+                                                            [value]="teacher.id">
+                                                            {{teacher.full_name}}</option>
+                                                    </select>
+                                                </td>
+                                                <td style="width:20%;">
+                                                    <input (change)="getDataPrices($event, i)" type="number" min="2"
+                                                        max="3" class="form-control form-control-sm"
+                                                        id="price_classe{{i}}" placeholder="Entrez le Montant"
+                                                        name="price_classe" required>
+                                                </td>
+                                                <td style="width:20%;">
+                                                    <input (change)="getDataDates($event, i)" type="date"
+                                                        class="form-control form-control-sm" id="date{{i}}"
+                                                        placeholder="Entrez la date " name="date" required
+                                                        [value]="getTodayDate()">
+                                                </td>
+                                                <td style="text-align: left;">..</td>
+                                                <td>
+                                                    <button (click)="removeRow(i)" type="button"
+                                                        class="btn btn-danger btn-sm  mr-2"><i
+                                                            class="fa fa-times"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class=""><br>
+                                    <a style="width:160px" (click)="addRow()" class="btn btn-primary btn-sm"
+                                        title="Nouveau"> +
+                                        Nouveau</a>
+                                </div>
+                            </div>
+                            <!--/column-->
+                            <div style="text-align: center;" class="col-md-12">
+                                <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
+                            </div>
                         </div>
                     </div>
-                    <!--/column-->
-                    <div class="col-md-12" style="text-align: center;">
-                        <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
-                    </div>
                 </div>
-            </div>
+            </form>
         </div>
-    </form>
+    </div>
 </div>
-
 <!--**********************************
     Content body end
 ***********************************-->

@@ -1,14 +1,14 @@
-<!--**********************************
-            Content body start
-        ***********************************-->
+<div class="main-content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
         <div class="row">
-            <div class="col-xl-12">
+            <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h1 class="mb-0">Ajouter le Niveau</h1>
+                        <h4 class="card-title" style="color:blue"><u>Ajouter le niveau</u></h4>
                     </div>
-                    <div class="card-body">
-                        <div class="row">
+                    <div class="card-content">
+                        <div class="card-body">
                             <form [formGroup]="form" (ngSubmit)="submit()">
                                 <div class="row">
                                     <div class="col-md-8 form-group mb-3">
@@ -20,19 +20,22 @@
                                         <div class="text-danger" *ngIf="submitted && f['name'].errors?.['required']">
                                             Désignation est obligatoire!
                                         </div>
-                                        <div class="text-danger" *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
+                                        <div class="text-danger"
+                                            *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
                                             Désignation non valide Example(la Créche).
                                         </div>
                                     </div>
                                     <div class="col-md-8 form-group mb-3">
                                         <label for="cycle_id">Cycle <span style="color:red;">*</span></label>
                                         <select (change)="system($event)" name="cycle_id" id="cycle_id"
-                                            class="form-control form-control-rounded" formControlName="cycle_id" required>
+                                            class="form-control form-control-rounded" formControlName="cycle_id"
+                                            required>
                                             <option value="">--- Sélectionner ---</option>
                                             <option *ngFor="let data of cycles" [value]="data.id">{{data.name}}</option>
                                         </select>
                                         <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['cycle_id'].errors?.['required']">
+                                        <div class="text-danger"
+                                            *ngIf="submitted && f['cycle_id'].errors?.['required']">
                                             Cycle est obligatoire?
                                         </div>
                                     </div>
@@ -45,11 +48,12 @@
                     </div>
                 </div>
             </div>
+
         </div>
-        
-        <!--**********************************
-            Content body end
-        ***********************************-->
-        <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-            <p style="font-size: 20px; color: white">Loading...</p>
-        </ngx-spinner>
+    </div>
+    <!--**********************************
+                Content body end
+            ***********************************-->
+    <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
+        <p style="font-size: 20px; color: white">Loading...</p>
+    </ngx-spinner>

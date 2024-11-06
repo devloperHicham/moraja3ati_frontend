@@ -1,134 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School POS Receipt</title>
-  <style>
-    @page {
-      size: A5 landscape; /* Adjust for A5 format if needed */
-      margin: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-
-    .container {
-      overflow: auto;
-      padding: 20px;
-    }
-
-    .receipt-container {
-      width: 48%;
-      border: 2px dashed #000;
-      padding: 5px;
-      box-sizing: border-box;
-      background-image: ''; /* Add background image URL here */
-      background-color: #fff;
-      margin-bottom: 20px;
-      float: left; /* Float left for first receipt */
-    }
-
-    .receipt-container:nth-child(2) {
-      float: right; /* Float right for second receipt */
-    }
-
-    .details,
-    .items,
-    .totals,
-    .footer {
-      margin-bottom: 5px;
-    }
-
-    .details div,
-    .items div,
-    .totals div {
-      margin-bottom: 5px;
-    }
-
-    .totals {
-      text-align: right;
-    }
-
-    .totals div {
-      font-weight: bold;
-    }
-
-    .footer {
-      width: 100%;
-      text-align: center;
-      font-size: 10px;
-      margin-top: 15px;
-    }
-
-    .dashed-line {
-      border-top: 2px dashed #000;
-      margin: 10px 0;
-    }
-
-    .right-align {
-      text-align: right;
-    }
-  </style>
-</head>
-<body>
-<div class="container">
-    <!-- First Receipt -->
-     <div class="receipt-container">
-        <div class="details">
-            <div class="right-align">Reçu N°:  data->code; </div><br><br><br><br>
-            <div>Nom et prénom:  data->first_name. " ".ticket_students->last_name; </div>
-            <div>Niveau scolaire: levels->name; </div>
-            <div>Code d'étudiant:  data->student_code; </div>
-            <div>Date de paiement:  data->date_payment; </div>
-        </div>
-        <div class="dashed-line"></div>
-        <div class="items">
-            <div>Matieres: str; </div>
-            <div>Observation:  data->comment." ".commantarie; </div>
-        </div>
-        <div class="dashed-line"></div>
-        <div class="totals">
-            <div>Montant Total: ticket_students->price_net  DH</div>
-            <div>Montant à payer: ticket_students->price_get + ticket_students->price_registration  DH</div>
-            <div>Montant reste: ticket_students->price_rest  DH</div>
-        </div><br><br><br><br>
-        <div class="footer">
-            <div>  data->center_adress; </div>
-            <div>Email:   data->center_email; </div>
-            <div>Téléphone:   data->center_phone; </div>
-        </div>
+<!-- BEGIN : Main Content-->
+<div class="main-content">
+  <div class="content-overlay"></div>
+  <div class="content-wrapper">
+    <!-- Media object starts -->
+    <div class="row">
+      <div class="col-12 col-sm-7">
+        <h4><u><span>Nom Etudient : </span><span style="color: blue;">{{ students ? students.full_name : ''
+              }}</span></u></h4>
+      </div>
     </div>
-     <!-- second Receipt -->
-     <div class="receipt-container">
-        <div class="details">
-            <div class="right-align">Reçu N°:  data->code; </div>
-            <div>Nom et prénom:  data->first_name. " ".ticket_students->last_name; </div>
-            <div>Niveau scolaire: levels->name; </div>
-            <div>Code d'étudiant:  data->student_code; </div>
-            <div>Date de paiement:  data->date_payment; </div>
+    <!-- Media object ends -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-content">
+            <div class="card-body">
+              <div class="col-md-6">
+                <h4 style="color: #21618c;" class="card-title"><strong>Liste des reçus de paiements</strong></h4>
+              </div><br>
+              <div class="table-responsive">
+                <table id="datatables" class="table table-sm table-hover m-0">
+                  <thead>
+                    <tr class="table-info">
+                      <th>Date</th>
+                      <th>Montant Total</th>
+                      <th>Montant réçu</th>
+                      <th>Reste à payer</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of paiements; let i = index">
+                      <td>{{data.date}}</td>
+                      <td>{{data.price_net}}</td>
+                      <td>{{data.price_get}}</td>
+                      <td>{{data.price_reste}}</td>
+                      <td>
+                        <span *ngIf="(data.price_net === data.price_get) && (data.active === 1)">
+                          <i class="fa fa-circle text-success me-1"></i>
+                          Payé
+                        </span>
+                        <span
+                          *ngIf="(data.price_net != data.price_reste) && (data.price_reste != 0) && (data.active === 1)">
+                          <i class="fa fa-circle text-warning me-1"></i>
+                          Partiellement payé.
+                        </span>
+                      </td>
+                      <td>
+                        <div class="d-flex" style="width:30px;">
+                          <button type="button" class="btn btn-info btn-sm mr-2" (click)="downloadRecu(data.id)"><i
+                              class="fa fa-download"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="card" *ngIf="paiements.length == 0">
+                  <div class="card-body">
+                    <div class="col-md-12">
+                      <p>
+                        pas de données disponibles
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="dashed-line"></div>
-        <div class="items">
-            <div>Matieres: str; </div>
-            <div>Observation:  data->comment." ".commantarie; </div>
-        </div>
-        <div class="dashed-line"></div>
-        <div class="totals">
-            <div>Montant Total: ticket_students->price_net  DH</div>
-            <div>Montant à payer: ticket_students->price_get + ticket_students->price_registration  DH</div>
-            <div>Montant reste: ticket_students->price_rest  DH</div>
-        </div>
-        <div class="footer">
-            <div>  data->center_adress; </div>
-            <div>Email:   data->center_email; </div>
-            <div>Téléphone:   data->center_phone; </div>
-        </div>
+      </div>
     </div>
+  </div>
 </div>
-
-</body>
-</html>

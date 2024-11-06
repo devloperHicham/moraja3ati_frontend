@@ -83,9 +83,9 @@ export class HomeComponent {
       this.chartOptionStudents = {
         animationEnabled: true,
         exportEnabled: true,
-        title: {
+       /* title: {
           text: "Statistiques mensuelles  des inscriptions pour les étudiants"
-        },
+        },*/
         data: [{
           type: "pie",
           startAngle: 45,
@@ -123,9 +123,9 @@ export class HomeComponent {
       this.chartOptionPaiements = {
         animationEnabled: true,
         exportEnabled: true,
-        title: {
+       /* title: {
           text: "Statistiques Mensuelles des Paiements pour les étudiants"
-        },
+        },*/
         axisY: {
           title: ""
         },

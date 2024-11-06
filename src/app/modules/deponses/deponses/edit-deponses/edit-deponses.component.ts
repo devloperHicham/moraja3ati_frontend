@@ -104,6 +104,7 @@ export class EditDeponsesComponent {
     if (!this.form.valid) {
       return false;
     } else {
+      let id = this.actRoute.snapshot.paramMap.get('id');
       this.spinner.show();/** spinner starts on init */
       const formData = new FormData();
 
@@ -119,7 +120,7 @@ export class EditDeponsesComponent {
       if (this.selectedImage) {
         formData.append('image', this.selectedImage);
       }
-      return this.deponseService.create(formData).subscribe((res: any) => {
+      return this.deponseService.update(id, formData).subscribe((res: any) => {
         if (res == 500) {
           this.configService.showErrorAlert('Erreur Les données ne sont pas enregistrées');
         }

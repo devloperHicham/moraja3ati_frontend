@@ -2,63 +2,72 @@
             Content body start
         ***********************************-->
 <!-- Row -->
-<div class="row">
-    <div class="col-xl-12">
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
         <div class="row">
-            <div class="col-xl-12">
-                <div class="page-title flex-wrap">
-                    <div>
-                        <h1 class="card-title"><strong>Liste des paiements incomplets</strong></h1>
-                    </div>
-                </div>
+            <div class="col-md-9">
+                <h3 class="card-title"><strong>Liste des paiements incomplets</strong></h3>
             </div>
-            <!--column-->
-            <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
-                <div class="table-responsive full-data">
-                    <table style="text-align: center;" id="datatables"
-                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
-                        <thead class="thead-success">
-                            <tr>
-                                <th style="text-align: center;"><strong>Mois</strong></th>
-                                <th style="text-align: center;"><strong>Nom et Prénom</strong></th>
-                                <th style="text-align: center;"><strong>Niveau</strong></th>
-                                <th style="text-align: center;"><strong>Montant Net</strong></th>
-                                <th style="text-align: center;"><strong>Montant reçu</strong></th>
-                                <th style="text-align: center;"><strong>Reste à payer</strong></th>
-                                <th style="width:5%;"><strong>Action</strong></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let data of paiement; let i = index">
-                                <td  style="text-align: center;color: black;"><strong>{{data.month_name}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.student_name}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.level_name}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.price_net}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.price_get}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.price_reste}}</strong></td>
-                                <td>
-                                    <div class="d-flex" style="width:30px;">
-                                        <a routerLink="/paiement-students/{{ data.student_id }}" routerLinkActive="active"
-                                            class="btn btn-info shadow btn-xs sharp me-1">
-                                            <i class="fa fa-eye"></i>
-                                        </a>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card ui-data-table">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="datatables" class="datatable table table-stripped">
+                                <thead>
+                                    <tr class="table-info">
+                                        <th style="text-align: center;"><strong>Mois</strong></th>
+                                        <th style="text-align: center;"><strong>Nom et Prénom</strong></th>
+                                        <th style="text-align: center;"><strong>Niveau</strong></th>
+                                        <th style="text-align: center;"><strong>Montant Net</strong></th>
+                                        <th style="text-align: center;"><strong>Montant reçu</strong></th>
+                                        <th style="text-align: center;"><strong>Reste à payer</strong></th>
+                                        <th style="width:5%;"><strong>Action</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of paiement; let i = index">
+                                        <td style="text-align: center;color: black;">
+                                            <strong>{{data.month_name}}</strong></td>
+                                        <td style="text-align: center;color: black;">
+                                            <strong>{{data.student_name}}</strong></td>
+                                        <td style="text-align: center;color: black;">
+                                            <strong>{{data.level_name}}</strong></td>
+                                        <td style="text-align: center;color: black;"><strong>{{data.price_net}}</strong>
+                                        </td>
+                                        <td style="text-align: center;color: black;"><strong>{{data.price_get}}</strong>
+                                        </td>
+                                        <td style="text-align: center;color: black;">
+                                            <strong>{{data.price_reste}}</strong></td>
+                                        <td>
+                                            <div class="d-flex" style="width:30px;">
+                                                <a routerLink="/paiement-students/{{ data.student_id }}"
+                                                    routerLinkActive="active"
+                                                    class="btn btn-info shadow btn-sm sharp me-1">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="card" *ngIf="paiement.length == 0">
+                                <div class="card-body">
+                                    <div class="col-md-12" style="text-align: center;">
+                                        <p>
+                                            pas de données disponibles
+                                        </p>
                                     </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="card" *ngIf="paiement.length == 0">
-                        <div class="card-body">
-                            <div class="col-md-12" style="text-align: center;">
-                                <p>
-                                    pas de données disponibles
-                                </p>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    <!--/column-->
                 </div>
             </div>
-            <!--/column-->
         </div>
     </div>
 </div>

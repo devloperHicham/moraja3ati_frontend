@@ -46,8 +46,9 @@ export class EditMatiersComponent {
     if (!this.form.valid) {
       return false;
     } else {
+      let id = this.actRoute.snapshot.paramMap.get('id');
       this.spinner.show();/** spinner starts on init */
-      return this.matiereService.create(this.form.value).subscribe((res: any) => {
+      return this.matiereService.update(id, this.form.value).subscribe((res: any) => {
         if (res == 500) {
           this.configService.showErrorAlert('Erreur Les données ne sont pas enregistrées');
         }

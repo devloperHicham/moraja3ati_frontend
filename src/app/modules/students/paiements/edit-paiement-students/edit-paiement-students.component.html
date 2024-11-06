@@ -1,1 +1,88 @@
-<p>edit-paiement-students works!</p>
+<div class="main-content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title" style="color:blue"><u>Nouveau paiement partiel</u></h4>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <form [formGroup]="form" (ngSubmit)="submit()">
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <!-- Name -->
+                                            <div class="controls">
+                                                <label for="name">Montant à Rester &nbsp;<span
+                                                        style="color:red;">*</span></label>
+                                                <input type="text" class="form-control form-control-rounded" id="name"
+                                                    placeholder="Entrez votre Nom Complet" disabled
+                                                    value="{{priceReste}}DH">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div class="controls">
+                                                <label for="name"><u>Montant à Payer &nbsp; </u><span
+                                                        style="color:red;">*</span></label>
+                                                <input type="text" class="form-control form-control-rounded"
+                                                    formControlName="price_get">
+                                                <!-- error -->
+                                                <div class="text-danger"
+                                                    *ngIf="submitted && d['price_get'].errors?.['required']">
+                                                    Montant à Payer est obligatoire!
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf="d['price_get'].invalid && d['price_get'].errors?.['pattern']">
+                                                    Montant à Payer non valide Example(10 or 100).
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="controls">
+                                                <label for="date"><u>Date</u> <span style="color:red;">*</span></label>
+                                                <input (change)="getDataDates($event)" type="date"
+                                                    class="form-control form-control-rounded" id="date"
+                                                    placeholder="Entrez la date " name="date" formControlName="date"
+                                                    [value]="getTodayDate()" required>
+                                                <!-- error -->
+                                                <div class="text-danger"
+                                                    *ngIf="submitted && d['date'].errors?.['required']">
+                                                    Date est obligatoire?
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="controls">
+                                                <div class="form-group">
+                                                    <div class="controls">
+                                                        <label for="name"><u>Observation &nbsp; </u></label>
+                                                        <textarea class="form-control form-control-rounded"
+                                                            formControlName="obs"
+                                                            placeholder="Votre Remarque..."></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-12 d-flex justify-content-center flex-sm-row flex-column mt-3 mt-sm-0">
+                                            <br><button class="btn btn-info"
+                                                [disabled]="form.invalid">Enregistrer</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--**********************************  spinner   ***********************************-->
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
+    <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>

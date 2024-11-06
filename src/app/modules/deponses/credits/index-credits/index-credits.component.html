@@ -2,70 +2,69 @@
             Content body start
         ***********************************-->
 <!-- Row -->
-<div class="row">
-    <div class="col-xl-12">
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
         <div class="row">
-            <div class="col-xl-12">
-                <div class="page-title flex-wrap">
-                    <div>
-                        <h1 class="card-title"><strong>Liste des Crédits</strong></h1>
-                    </div>
-                    <ul class="nav nav-tabs dzm-tabs" id="myTab-1" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <!-- Button trigger modal -->
-                            <a routerLink="/add-credits" routerLinkActive="active" type="button" class="btn btn-primary btn-xs"> + Nouveau </a>
-                        </li>
-                    </ul>
-                </div>
+            <div class="col-md-9">
+                <h3 class="card-title"><strong>Liste des Crédits</strong></h3>
             </div>
-            <!--column-->
-            <div class="col-xl-12 wow fadeInUp" data-wow-delay="1.5s">
-                <div class="table-responsive full-data">
-                    <table style="text-align: center;" id="datatables"
-                        class="table-responsive-lg table display dataTablesCard student-tab dataTable no-footer">
-                        <thead class="thead-success">
-                            <tr>
-                                <th style="text-align: center;"><strong>Date</strong></th>
-                                <th style="text-align: center;"><strong>Bénéficiaire</strong></th>
-                                <th style="text-align: center;"><strong>Montant</strong></th>
-                                <th style="width:5%;"><strong>Action</strong></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let data of credits; let i = index">
-                                <td  style="text-align: center;color: black;"><strong>{{data.date}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.benefit}}</strong></td>
-                                <td  style="text-align: center;color: black;"><strong>{{data.price}}</strong></td>
-                                <td>
-                                    <div class="d-flex" style="width:30px;">
-                                        <a routerLink="/edit-credits/{{data.id}}" routerLinkActive="active"
-                                            class="btn btn-success shadow btn-xs sharp me-1">
-                                            <i class="fa fa-pencil"></i>
-                                        </a>
-                                        <button type="button" class="btn btn-danger shadow btn-xs sharp delete-btn"
-                                            (click)="delete(data.id, i)">
-                                            <i class="fa fa-trash"></i>
-                                        </button>
+            <div class="col-md-3 text-md-end">
+                <a routerLink="/add-credits" routerLinkActive="active" class="btn btn-primary btn-blog mb-3"><i
+                        class="feather-plus-circle me-1"></i>
+                    Nouveau</a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card ui-data-table">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="datatables" class="datatable table table-stripped">
+                                <thead>
+                                    <tr class="table-info">
+                                        <th><strong>Date</strong></th>
+                                        <th><strong>Bénéficiaire</strong></th>
+                                        <th><strong>Montant</strong></th>
+                                        <th><strong>Action</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of credits; let i = index">
+                                        <td>{{data.date}}</td>
+                                        <td>{{data.benefit}}</td>
+                                        <td>{{data.price}}</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                <a routerLink="/edit-credits/{{data.id}}" routerLinkActive="active"
+                                                    class="btn btn-success shadow btn-sm sharp me-1">
+                                                    <i class="fa fa-pencil"></i>
+                                                </a>
+                                                <button type="button"
+                                                    class="btn btn-danger shadow btn-sm sharp delete-btn"
+                                                    (click)="delete(data.id, i)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="card" *ngIf="credits.length == 0">
+                                <div class="card-body">
+                                    <div class="col-md-12">
+                                        <p>
+                                            pas de données disponibles
+                                        </p>
                                     </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="card" *ngIf="credits.length == 0">
-                        <div class="card-body">
-                            <div class="col-md-12" style="text-align: center;">
-                                <p>
-                                    pas de données disponibles
-                                </p>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    <!--/column-->
                 </div>
             </div>
-            <!--/column-->
         </div>
-    </div>
-</div>
-<!--**********************************
+        <!--**********************************
             Content body end
         ***********************************-->

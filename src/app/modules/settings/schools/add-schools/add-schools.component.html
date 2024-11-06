@@ -1,124 +1,133 @@
-<!--**********************************
-            Content body start
-        ***********************************-->
-<div class="row">
-    <div class="col-xl-12">
-        <div class="card">
-            <div class="card-header">
-                <h1 class="mb-0">Ajouter de Centre de Cours de Soutien</h1>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <form [formGroup]="form" (ngSubmit)="submit()">
-                        <div class="row">
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="name">Nom de Centre <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control form-control-rounded" id="name"
-                                    placeholder="Entrez votre nom de centre" name="name" required
-                                    formControlName="name">
-                                <!-- error -->
-                                <div class="text-danger" *ngIf="submitted && f['name'].errors?.['required']">
-                                    Nom de Centre est obligatoire!
-                                </div>
-                                <div class="text-danger" *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
-                                    Nom de Centre non valide Example(Taalim salé).
-                                </div>
-                            </div>
+<div class="main-content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title" style="color:blue"><u>Ajouter de Centre de Cours de Soutien</u></h4>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <form [formGroup]="form" (ngSubmit)="submit()">
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="name">Nom de Centre <span style="color:red;">*</span></label>
+                                        <input type="text" class="form-control form-control-rounded" id="name"
+                                            placeholder="Entrez votre nom de centre" name="name" required
+                                            formControlName="name">
+                                        <!-- error -->
+                                        <div class="text-danger" *ngIf="submitted && f['name'].errors?.['required']">
+                                            Nom de Centre est obligatoire!
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
+                                            Nom de Centre non valide Example(Taalim salé).
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="name">Abréviation Nom de Centre <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control form-control-rounded" id="abr_name"
-                                    placeholder="Entrez votre Abréviation Nom de Centre" name="abr_name"
-                                    formControlName="abr_name" required>
-                                <!-- error -->
-                                <div class="text-danger" *ngIf="submitted && f['abr_name'].errors?.['required']">
-                                    Abréviation Nom de Centre est obligatoire?
-                                </div>
-                                <div class="text-danger"
-                                    *ngIf="f['abr_name'].invalid && f['abr_name'].errors?.['pattern']">
-                                    Abréviation non valide Max 4 lettre Example(TS).
-                                </div>
-                            </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="name">Abréviation Nom de Centre <span
+                                                style="color:red;">*</span></label>
+                                        <input type="text" class="form-control form-control-rounded" id="abr_name"
+                                            placeholder="Entrez votre Abréviation Nom de Centre" name="abr_name"
+                                            formControlName="abr_name" required>
+                                        <!-- error -->
+                                        <div class="text-danger"
+                                            *ngIf="submitted && f['abr_name'].errors?.['required']">
+                                            Abréviation Nom de Centre est obligatoire?
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="f['abr_name'].invalid && f['abr_name'].errors?.['pattern']">
+                                            Abréviation non valide Max 4 lettre Example(TS).
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="phone">Télephone <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control form-control-rounded" id="phone"
-                                    placeholder="Entrez votre Télephone" name="phone" formControlName="phone" required>
-                                <!-- error -->
-                                <div class="text-danger" *ngIf="submitted && f['phone'].errors?.['required']">
-                                    Télephone est obligatoire?
-                                </div>
-                                <div class="text-danger" *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']">
-                                    Télephone non valide Example(0650607080).
-                                </div>
-                            </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="phone">Télephone <span style="color:red;">*</span></label>
+                                        <input type="text" class="form-control form-control-rounded" id="phone"
+                                            placeholder="Entrez votre Télephone" name="phone" formControlName="phone"
+                                            required>
+                                        <!-- error -->
+                                        <div class="text-danger" *ngIf="submitted && f['phone'].errors?.['required']">
+                                            Télephone est obligatoire?
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']">
+                                            Télephone non valide Example(0650607080).
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="email">E-mail <span style="color:red;">*</span></label>
-                                <input type="email" class="form-control form-control-rounded" id="email"
-                                    placeholder="Entrez votre E-mail" name="email" formControlName="email" required>
-                                <!-- error -->
-                                <div class="text-danger" *ngIf="submitted && f['email'].errors?.['required']">
-                                    E-mail est obligatoire?
-                                </div>
-                                <div class="text-danger" *ngIf="f['email'].invalid && f['email'].errors?.['pattern']">
-                                    E-mail non valide Example("example&#64;gmail.com").
-                                </div>
-                            </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="email">E-mail <span style="color:red;">*</span></label>
+                                        <input type="email" class="form-control form-control-rounded" id="email"
+                                            placeholder="Entrez votre E-mail" name="email" formControlName="email"
+                                            required>
+                                        <!-- error -->
+                                        <div class="text-danger" *ngIf="submitted && f['email'].errors?.['required']">
+                                            E-mail est obligatoire?
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="f['email'].invalid && f['email'].errors?.['pattern']">
+                                            E-mail non valide Example("example&#64;gmail.com").
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="system">System de Paiement <span style="color:red;">*</span></label>
-                                <select (change)="system($event)" name="system" id="system"
-                                    class="form-control form-control-rounded" formControlName="system" required>
-                                    <option value="">--- Sélectionner ---</option>
-                                    <option value="1">prélèvement mensuel</option>
-                                    <option value="2">paiement flexible</option>
-                                    <option value="3">formations</option>
-                                </select>
-                                <!-- error -->
-                                <div class="text-danger" *ngIf="submitted && f['system'].errors?.['required']">
-                                    System de Paiement est obligatoire?
-                                </div>
-                            </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="system">System de Paiement <span style="color:red;">*</span></label>
+                                        <select (change)="system($event)" name="system" id="system"
+                                            class="form-control form-control-rounded" formControlName="system" required>
+                                            <option value="">--- Sélectionner ---</option>
+                                            <option value="1">prélèvement mensuel</option>
+                                            <option value="2">paiement flexible</option>
+                                            <option value="3">formations</option>
+                                        </select>
+                                        <!-- error -->
+                                        <div class="text-danger" *ngIf="submitted && f['system'].errors?.['required']">
+                                            System de Paiement est obligatoire?
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="website">Website</label>
-                                <input type="text" class="form-control form-control-rounded" id="website"
-                                    placeholder="Entrez votre Website" name="website" formControlName="website">
-                                <!-- error -->
-                                <div class="text-danger"
-                                    *ngIf="f['website'].invalid && f['website'].errors?.['pattern']">
-                                    Website non valide Example(www.website.com).
-                                </div>
-                            </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="website">Website</label>
+                                        <input type="text" class="form-control form-control-rounded" id="website"
+                                            placeholder="Entrez votre Website" name="website" formControlName="website">
+                                        <!-- error -->
+                                        <div class="text-danger"
+                                            *ngIf="f['website'].invalid && f['website'].errors?.['pattern']">
+                                            Website non valide Example(www.website.com).
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-6 form-group mb-3">
-                                <label for="address">address <span style="color:red;">*</span></label>
-                                <textarea placeholder="Entrez votre address" class="form-control form-control-rounded"
-                                    id="address" name="address" formControlName="address" required></textarea>
-                                <!-- error -->
-                                <div class="text-danger" *ngIf="submitted && f['address'].errors?.['required']">
-                                    addresse est obligatoire?
-                                </div>
-                                <div class="text-danger" *ngIf="f['address'].invalid && f['address'].errors?.['pattern']">
-                                    address non valide Example(N 15 rue atlass agdal rabat).
-                                </div>
-                            </div>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label for="address">address <span style="color:red;">*</span></label>
+                                        <textarea placeholder="Entrez votre address"
+                                            class="form-control form-control-rounded" id="address" name="address"
+                                            formControlName="address" required></textarea>
+                                        <!-- error -->
+                                        <div class="text-danger" *ngIf="submitted && f['address'].errors?.['required']">
+                                            addresse est obligatoire?
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="f['address'].invalid && f['address'].errors?.['pattern']">
+                                            address non valide Example(N 15 rue atlass agdal rabat).
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-12" style="text-align: center;">
-                                <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
-                            </div>
+                                    <div class="col-md-12" style="text-align: center;">
+                                        <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!--**********************************
-    Content body end
-***********************************-->
+<!--**********************************  spinner   ***********************************-->
 <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
     <p style="font-size: 20px; color: white">Loading...</p>
 </ngx-spinner>

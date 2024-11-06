@@ -24,7 +24,7 @@ export class DeponseService {
     return this.http.post(this.configService.URL_API + 'deponses', data);
   }
 
-  update(id:any, data: Deponse): Observable<any> {
+  update(id:any, data: FormData): Observable<any> {
     return this.http.put(this.configService.URL_API + 'deponses/' + id, data, this.configService.httpOptions);
   }
 

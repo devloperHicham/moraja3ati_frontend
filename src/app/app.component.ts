@@ -4,11 +4,12 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header.component';
 import { NavComponent } from './components/nav/nav.component';
 import { AuthService } from './auth/auth.service';
+import { FooterComponent } from "./components/footer/footer.component";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, HeaderComponent, NavComponent],
+  imports: [CommonModule, RouterOutlet, HeaderComponent, NavComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -17,6 +18,7 @@ export class AppComponent {
 
   private timeout: any;
   private currentRoute!: string;
+  currentYear: number = new Date().getFullYear();
 
   constructor(private authService: AuthService, private router: Router) {
     this.router.events.subscribe(event => {

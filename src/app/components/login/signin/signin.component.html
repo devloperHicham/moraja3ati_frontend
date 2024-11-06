@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" class="h-100">
+<html class="loading" lang="en">
+<!-- BEGIN : Head-->
 
 <head>
     <meta charset="utf-8">
@@ -7,64 +8,72 @@
     <meta name="author" content="DexignLab">
     <meta name="robots" content="">
     <!-- Mobile Specific -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Page Title Here -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <title>Moraja3ati : Application de Gestion Scolaire et de l'Éducation</title>
+    <!-- Add any required stylesheets or external libraries here -->
 </head>
 
-<body class="body  h-100">
-    <div class="authincation d-flex flex-column flex-lg-row flex-column-fluid">
-        <div class="login-aside text-center  d-flex flex-column flex-row-auto">
-            <div class="d-flex flex-column-auto flex-column pt-lg-40 pt-15">
-                <h1 class="mb-2 text-white">Moraja3ati </h1>
-                <p class="mb-4">Application de Gestion des centres <br> des cours soutien et de l'Éducation</p>
-            </div>
-            <div class="aside-image position-relative"
-                style="background-image:url(assets/template/images/background/pic-2.png);">
-                <img class="img1 move-1" src="assets/template/images/background/pic3.png" alt="">
-                <img class="img2 move-2" src="assets/template/images/background/pic4.png" alt="">
-                <img class="img3 move-3" src="assets/template/images/background/pic5.png" alt="">
+<body class="vertical-layout vertical-menu 1-column auth-page navbar-sticky blank-page" data-menu="vertical-menu"
+    data-col="1-column">
+    <!-- ////////////////////////////////////////////////////////////////////////////-->
+    <div class="wrapper">
+        <div class="main-panel">
+            <!-- BEGIN : Main Content-->
+            <div class="main-content">
+                <div class="content-overlay"></div>
+                <div class="content-wrapper">
+                    <!--Login Page Starts-->
 
-            </div>
-        </div>
-        <div
-            class="container flex-row-fluid d-flex flex-column justify-content-center position-relative overflow-hidden p-7 mx-auto">
-            <div class="d-flex justify-content-center h-100 align-items-center">
-                <div class="authincation-content style-2">
-                    <div class="row no-gutters">
-                        <div class="col-xl-12 tab-content">
-                            <div id="sign-up" class="auth-form tab-pane fade show active  form-validation">
-                                <form [formGroup]="loginForm" (ngSubmit)="submit()">
-                                    <div class="text-center mb-4">
-                                        <h1 class="text-center mb-2 text-black">Authentification</h1>
+                    <form [formGroup]="form" (ngSubmit)="submit()">
+                        <section id="login" class="auth-height">
+                            <div class="row full-height-vh m-0">
+                                <div class="col-12 d-flex align-items-center justify-content-center">
+                                    <div class="card overflow-hidden">
+                                        <div class="card-content">
+                                            <div class="card-body auth-img">
+                                                <div class="row m-0">
+                                                    <div
+                                                        class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center auth-img-bg p-3">
+                                                        <img src="assets/img/gallery/login.png" alt="" class="img-fluid"
+                                                            width="300" height="230">
+                                                    </div>
+                                                    <div class="col-lg-6 col-12 px-4 py-3">
+                                                        <h4 class="mb-2 card-title">CONNECTION</h4>
+                                                        <p>Bienvenue à nouveau, veuillez vous connecter à votre compte.
+                                                        </p>
+                                                        <input autocomplete="off" id="email" type="text" name="email"
+                                                            class="form-control mb-3" formControlName="email"
+                                                            placeholder="E-mail..." required="true">
+                                                        <input autocomplete="off" id="password" type="password"
+                                                            name="password" class="form-control mb-2"
+                                                            formControlName="password" placeholder="Mot de Passe..."
+                                                            required="true">
+                                                        <div class="modal-footer justify-content-center">
+                                                            <button [disabled]="form.invalid"
+                                                                class="btn btn-primary btn-block">Connexion</button>
+                                                        </div>
+                                                        <hr>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="mb-3">
-                                        <label for="email">E-mail <span style="color:red;">*</span></label>
-                                        <input type="email" class="form-control form-control-rounded" id="email"
-                                            placeholder="Entrez votre E-mail" name="email" formControlName="email"
-                                            required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="password">Mot de passe <span style="color:red;">*</span></label>
-                                        <input type="password" id="password" class="form-control form-control-rounded"
-                                            placeholder="Entrez votre Mot de Passe" name="password"
-                                            formControlName="password">
-                                    </div>
-                                    <button class="btn btn-block btn-primary" [disabled]="loginForm.invalid">CONNEXION</button>
-
-                                </form>
+                                </div>
                             </div>
-                        </div>
-                    </div>
+                        </section>
+                    </form>
+                    <!--Login Page Ends-->
                 </div>
             </div>
+            <!-- END : End Main Content-->
         </div>
     </div>
+    <!-- ////////////////////////////////////////////////////////////////////////////-->
+
+    <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
+        <p style="font-size: 20px; color: white">Loading...</p>
+    </ngx-spinner>
 </body>
+<!-- END : Body-->
 
 </html>
-
-<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-    <p style="font-size: 20px; color: white">Loading...</p>
-</ngx-spinner>

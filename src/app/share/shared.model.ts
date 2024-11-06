@@ -11,14 +11,7 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
 
 
 @NgModule({
-  providers: [
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initializerFactory,
-      deps: [HttpClient],
-      multi: true
-    }
-  ],
+
   imports: [
     ReactiveFormsModule,
     NgxSpinnerModule,

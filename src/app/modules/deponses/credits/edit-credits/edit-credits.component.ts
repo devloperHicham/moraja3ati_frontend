@@ -50,7 +50,7 @@ export class EditCreditsComponent {
       obs: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\'\°\_\:\,\(\)\+\;\ ]{4,255})$")]],
       kind_payment: [1, [Validators.required, Validators.required]],
       date: ['', [Validators.required]],
-      code_viresment_cheque: [''],
+      code_viresment_cheque: ['', [Validators.pattern("^([0-9]{10,25})$")]],
       image: ['']
     });
   }
@@ -67,7 +67,7 @@ export class EditCreditsComponent {
       const imageUrl = creditData.data['image'] ? this.configService.URL_FILE + `credits/${creditData.data['image']}` : '';
       this.imageData = this.sanitizer.bypassSecurityTrustResourceUrl(imageUrl);
       this.fileType = this.getFileType(imageUrl);
-     
+
       this.form.patchValue({
         benefit: creditData.data['benefit'],
         price: creditData.data['price'],
@@ -78,7 +78,7 @@ export class EditCreditsComponent {
       });
     });
   }
-  
+
   getFileType(url: string): 'image' | 'pdf' | null {
     if (!url) return null;
     if (url.endsWith('.pdf')) {
@@ -99,6 +99,7 @@ export class EditCreditsComponent {
     if (!this.form.valid) {
       return false;
     } else {
+      let id = this.actRoute.snapshot.paramMap.get('id');
       this.spinner.show();/** spinner starts on init */
       const formData = new FormData();
 
@@ -113,7 +114,7 @@ export class EditCreditsComponent {
       if (this.selectedImage) {
         formData.append('image', this.selectedImage);
       }
-      return this.creditService.create(formData).subscribe((res: any) => {
+      return this.creditService.update(id, formData).subscribe((res: any) => {
         if (res == 500) {
           this.configService.showErrorAlert('Erreur Les données ne sont pas enregistrées');
         }

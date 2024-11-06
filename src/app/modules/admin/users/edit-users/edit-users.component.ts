@@ -77,7 +77,7 @@ export class EditUsersComponent {
   // Fetch levels based on the selected cycle
   getDataSchoolEdits(id: number) {
     this.schoolService.show(id).subscribe((data: any) => {
-      this.schools = data.data;
+      this.schools = Array.isArray(data.data) ? data.data : [data.data];
     });
   }
 

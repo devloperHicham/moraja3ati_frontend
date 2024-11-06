@@ -26,7 +26,6 @@ export class IndexLevelsComponent {
   getdata() {
     this.levelService.getAll().subscribe((data: any) => {
       this.levels = data.data;
-      console.log(this.levels);
       if (this.levels && this.levels.length > 0) { // Check if data exists
         setTimeout(() => {
           new DataTable('#datatables', {

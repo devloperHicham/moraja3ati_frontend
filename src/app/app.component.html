@@ -1,13 +1,23 @@
 <div *ngIf="!isAuthPage(); else authPage">
-    <div id="main-wrapper">
-        <app-header></app-header>
+    <app-header></app-header>
+    <div class="wrapper">
         <app-nav></app-nav>
-        <div class="content-body">
-            <div class="container-fluid">
-                <router-outlet></router-outlet>
-            </div>
+        <div class="main-panel">
+            <router-outlet></router-outlet>
+            <!-- BEGIN : Footer-->
+            <footer class="footer undefined undefined">
+                <p class="clearfix text-muted m-0"><span>Copyright &copy; {{ currentYear }} &nbsp;</span><a
+                        routerLink="/" id="pixinventLink" target="_blank">Moraja3ati</a><span
+                        class="d-none d-sm-inline-block">, All rights
+                        reserved.</span>
+                </p>
+            </footer>
+            <!-- End : Footer--><!-- Scroll to top button -->
+            <button class="btn btn-primary scroll-top" type="button"><i class="ft-arrow-up"></i></button>
         </div>
     </div>
+    <div class="sidenav-overlay"></div>
+    <div class="drag-target"></div>
 </div>
 <ng-template #authPage>
     <router-outlet></router-outlet>

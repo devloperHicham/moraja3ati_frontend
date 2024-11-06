@@ -1,5 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TeacherService } from '../../services/teacher.service';
 import { SharedModule } from '../../../../share/shared.model';
@@ -15,20 +15,20 @@ import { ConfigService } from '../../../../services/config.service';
   styleUrl: './add-teachers.component.css'
 })
 export class AddTeachersComponent {
-  private spinner = Inject(NgxSpinnerService);
-  private fb = Inject(FormBuilder);
-  private teacherService = Inject(TeacherService);
-  private configService = Inject(ConfigService);
-  private actRoute = Inject(ActivatedRoute);
-  private matiereService = Inject(MatiereService);
-  private router = Inject(Router);
 
   form!: FormGroup;
   submitted = false;
   matiers: any = [];
   selectedImage: File | null = null;
 
-  constructor() { }
+  constructor(
+    private fb: FormBuilder,
+    private spinner: NgxSpinnerService,
+    private teacherService: TeacherService,
+    private configService: ConfigService,
+    private matiereService: MatiereService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     this.getMatiers(); //this for display data
@@ -36,7 +36,7 @@ export class AddTeachersComponent {
       full_name: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{8,45})$")]],
       phone: ['', [Validators.required, Validators.pattern("^(0{1}[5678]{1}[0-9]{8})$")]],
       email: ['', [Validators.pattern("^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\-_.]+\.[a-z]{2,3}$")]],
-      address: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\'\°\_\:\,\(\)\+\;\ ]{4,255})$")]],
+      address: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\'\°\_\:\,\(\)\+\;\ ]{3,255})$")]],
       sexe: ['', [Validators.required]],
       active: [1, [Validators.required]],
       date_fonction: [''],

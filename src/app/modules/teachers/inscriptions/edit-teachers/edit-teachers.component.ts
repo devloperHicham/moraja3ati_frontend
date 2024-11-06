@@ -16,14 +16,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrl: './edit-teachers.component.css'
 })
 export class EditTeachersComponent {
-  
-  private spinner = Inject(NgxSpinnerService);
-  private fb = Inject(FormBuilder);
-  private teacherService = Inject(TeacherService);
-  private configService = Inject(ConfigService);
-  private actRoute = Inject(ActivatedRoute);
-  private matiereService = Inject(MatiereService);
-  private router = Inject(Router);
+
   form!: FormGroup;
   submitted = false;
   matiers: Matiere[] = []; // Mettez le type correct ici
@@ -31,7 +24,14 @@ export class EditTeachersComponent {
   imageName: string | null = null;
   imageData: string | null = null;
 
-  constructor() { }
+  constructor(
+    private fb: FormBuilder,
+    private matiereService: MatiereService,
+    private spinner: NgxSpinnerService,
+    private teacherService: TeacherService,
+    private configService: ConfigService,
+    private actRoute: ActivatedRoute,
+    private router: Router) { }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -44,7 +44,7 @@ export class EditTeachersComponent {
       full_name: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{8,45})$")]],
       phone: ['', [Validators.required, Validators.pattern("^(0{1}[5678]{1}[0-9]{8})$")]],
       email: ['', [Validators.pattern("^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\-_.]+\.[a-z]{2,3}$")]],
-      address: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\'\°\_\:\,\(\)\+\;\ ]{4,255})$")]],
+      address: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\'\°\_\:\,\(\)\+\;\ ]{3,255})$")]],
       sexe: ['', [Validators.required]],
       active: ['', [Validators.required]],
       date_fonction: [''],
@@ -60,7 +60,7 @@ export class EditTeachersComponent {
   getData() {
     let id = this.actRoute.snapshot.paramMap.get('id');
 
-    this.teacherService.affectTeachers(id).subscribe((response:any) => {
+    this.teacherService.affectTeachers(id).subscribe((response: any) => {
       if (response.success) {
         const teacherMatiereIds = response.data.map((item: any) => item.matiere_id);
 
@@ -82,7 +82,7 @@ export class EditTeachersComponent {
     });
 
     // Récupérer le nom complet de l'enseignant
-    this.teacherService.show(id).subscribe((teacherData:any) => {
+    this.teacherService.show(id).subscribe((teacherData: any) => {
       this.imageData = teacherData.data['image'] ? this.configService.URL_FILE + `teachers/${teacherData.data['image']}` : '';
       this.form.patchValue({
         full_name: teacherData.data['full_name'],

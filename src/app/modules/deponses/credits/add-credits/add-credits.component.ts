@@ -41,9 +41,9 @@ export class AddCreditsComponent {
       benefit: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{4,45})$")]],
       price: ['', [Validators.required, Validators.pattern("^([0-9]{1,8})$")]],
       obs: ['', [Validators.required, Validators.pattern("^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\'\°\_\:\,\(\)\+\;\ ]{4,255})$")]],
-      kind_payment: [1, [Validators.required, Validators.required]],
+      kind_payment: [1, [Validators.required]],
       date: ['', [Validators.required]],
-      code_viresment_cheque: [''],
+      code_viresment_cheque: ['', [Validators.pattern("^([0-9]{10,25})$")]],
       image: ['']
     });
   }

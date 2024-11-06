@@ -59,6 +59,8 @@ import { IndexUsersComponent } from './modules/admin/users/index-users/index-use
 import { AddUsersComponent } from './modules/admin/users/add-users/add-users.component';
 import { EditUsersComponent } from './modules/admin/users/edit-users/edit-users.component';
 import { EditPasswordComponent } from './components/login/edit-password/edit-password.component';
+import { HistoricPaiementStudentsComponent } from './modules/students/paiements/historic-paiement-students/historic-paiement-students.component';
+import { ReceiptPaiementStudentsComponent } from './modules/students/paiements/receipt-paiement-students/receipt-paiement-students.component';
 
 
 export const routes: Routes = [
@@ -89,9 +91,11 @@ export const routes: Routes = [
     { path: 'edit-deponses/:id', title: 'Afficher Déponse', component: EditDeponsesComponent, canActivate: [authGuard]},
     //********************** * to `Paiement students` * *********************** 
     { path: 'paiement-students/:id', title: 'Le Paiement', component: IndexPaiementStudentsComponent, canActivate: [authGuard]},
-    { path: 'add-paiement-students', title: 'Ajouter Le Paiement', component: AddPaiementStudentsComponent, canActivate: [authGuard]},
+    { path: 'add-paiement-students/:id', title: 'Ajouter Le Paiement', component: AddPaiementStudentsComponent, canActivate: [authGuard]},
     { path: 'edit-paiement-students/:id', title: 'Afficher Le Paiement', component: EditPaiementStudentsComponent, canActivate: [authGuard]},
-    //********************** * to `caisse students` * *********************** 
+    { path: 'historic-paiement-students/:id', title: 'Historique Le Paiement', component: HistoricPaiementStudentsComponent, canActivate: [authGuard]},
+    { path: 'receipt-paiement-students/:id', title: 'Télécharger réçu Le Paiement', component: ReceiptPaiementStudentsComponent, canActivate: [authGuard]},
+     //********************** * to `caisse students` * *********************** 
     { path: 'caisse-students', title: 'La caisse', component: IndexCaissesComponent, canActivate: [authGuard]},
     { path: 'add-caisse-students', title: 'Ajouter La caisse', component: AddCaissesComponent, canActivate: [authGuard]},
     { path: 'edit-caisse-students/:id', title: 'Afficher La caisse', component: EditCaissesComponent, canActivate: [authGuard]},

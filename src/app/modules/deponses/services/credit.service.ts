@@ -24,9 +24,9 @@ export class CreditService {
     return this.http.post(this.configService.URL_API + 'credits', data);
   }
 
-  update(id: any, data: Credit): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'credits/' + id, data, this.configService.httpOptions);
-  }
+  update(id: any, data: FormData): Observable<any> {
+    return this.http.post(this.configService.URL_API + 'credits/' + id + '?_method=PUT', data);
+ }
 
   delete(id: number): Observable<any> {
     return this.http.delete(this.configService.URL_API + 'credits/' + id, this.configService.httpOptions);

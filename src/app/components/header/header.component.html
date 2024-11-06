@@ -1,115 +1,64 @@
-<!--**********************************
-            Nav header start
-        ***********************************-->
-<div class="nav-header">
-	<a class="brand-logo">
-		<svg class="logo-abbr" width="40" height="40" viewBox="0 0 48 54" fill="none"
-			xmlns="http://www.w3.org/2000/svg">
-			<rect y="3" width="48" height="48" rx="16" fill="#FB7D5B" />
-			<path
-				d="M28.964 35.536H19.532L18.02 40H11.576L20.72 14.728H27.848L36.992 40H30.476L28.964 35.536ZM27.38 30.784L24.248 21.532L21.152 30.784H27.38Z"
-				fill="white" />
-		</svg>
-		<div class="brand-title">
-			<svg width="190" height="30" viewBox="2 0 247 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<text s="white" x="5" y="30" fill="none" stroke="white" font-size="35">Moraja3ati</text>
-			</svg>
+<nav class="navbar navbar-expand-lg navbar-light header-navbar navbar-fixed">
+	<div class="container-fluid navbar-wrapper">
+		<div class="navbar-header d-flex">
+			<div class="navbar-toggle menu-toggle d-xl-none d-block float-left align-items-center justify-content-center"
+				data-toggle="collapse"><i class="ft-menu font-medium-3"></i></div>
 		</div>
-	</a>
-	<div class="nav-control">
-		<div class="hamburger">
-			<span class="line"></span><span class="line"></span><span class="line"></span>
-			<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<rect x="22" y="11" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect x="11" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect x="22" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect x="11" y="11" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect x="11" y="22" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect width="4" height="4" rx="2" fill="#2A353A" />
-				<rect y="11" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect x="22" y="22" width="4" height="4" rx="2" fill="#2A353A" />
-				<rect y="22" width="4" height="4" rx="2" fill="#2A353A" />
-			</svg>
-		</div>
-	</div>
-</div>
-<!--**********************************
-            Nav header end
-        ***********************************-->
+		<div class="navbar-container">
+			<div class="collapse navbar-collapse d-block" id="navbarSupportedContent">
+				<ul class="navbar-nav">
+					<li class="dropdown nav-item">
+						<a class="nav-link dropdown-toggle dropdown-notification p-0 mt-2" href="javascript:;"
+							data-toggle="dropdown"><i class="icon-docs font-medium-3"></i><span
+								class="notification badge badge-pill badge-danger">{{ incomplet_paiement }} </span></a>
 
-
-<!--**********************************
-            Header start
-        ***********************************-->
-<div class="header">
-	<div class="header-content">
-		<nav class="navbar navbar-expand">
-			<div class="collapse navbar-collapse justify-content-between">
-				<div class="header-left">
-				</div>
-				<ul class="navbar-nav header-right">
-					<li class="nav-item bell-icon blink dropdown notification_dropdown">
-						<a class="nav-link  " href="javascript:void(0);" role="button" data-bs-toggle="dropdown">
-							<svg width="20" height="20" viewBox="0 0 32 32" fill="none"
-								xmlns="http://www.w3.org/2000/svg">
-								<path
-									d="M25.3677 18.9391V9.86768C25.3677 4.70215 21.1655 0.5 16 0.5C10.8345 0.5 6.63232 4.70215 6.63232 9.86768V18.9397C4.96704 19.4224 3.73828 20.9544 3.73828 22.8374C3.73828 25.0386 5.5293 26.8296 7.73096 26.8296H11.377V26.877C11.377 29.4263 13.4507 31.5 16 31.5C18.5493 31.5 20.6231 29.4263 20.6231 26.8769V26.8296H24.2691C26.4707 26.8296 28.2617 25.0386 28.2617 22.7583C28.2617 20.9406 27.033 19.4198 25.3677 18.9391ZM9.63232 9.86768C9.63232 6.35645 12.4888 3.5 16 3.5C19.5112 3.5 22.3677 6.35645 22.3677 9.86768V18.7661H9.63232V9.86768ZM17.6231 26.8769C17.6231 27.772 16.895 28.5 16 28.5C15.105 28.5 14.377 27.772 14.377 26.8769V26.8296H17.623V26.8769H17.6231ZM24.269 23.8296H7.73096C7.1836 23.8296 6.73828 23.3843 6.73828 22.7583C6.73828 22.2114 7.18359 21.7661 7.73096 21.7661H24.2691C24.8164 21.7661 25.2617 22.2114 25.2617 22.8374C25.2617 23.3843 24.8164 23.8296 24.269 23.8296Z"
-									fill="#A098AE" />
-							</svg>
-							<span style="color:red;">{{ total_paiement }}</span>
-						</a>
-						<div class="dropdown-menu dropdown-menu-end of-visible">
-							<div class="dropdown-header">
-								<a routerLink="/incomplet-paiements" routerLinkActive="active" aria-expanded="false">
-									<h4 style="color: black;">({{ incomplet_paiement }}) Incomplet de paiement</h4>
-								</a>
-								<hr>
-								<a routerLink="/retard-paiements" routerLinkActive="active" aria-expanded="false">
-									<h4 style="color: black;">({{ retard_paiement }}) retard de paiement</h4>
-								</a>
-							</div>
+						<div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
+							aria-labelledby="dropdownBasic1">
+							<a class="dropdown-item" routerLink="/incomplet-paiements" routerLinkActive="active">
+								<div class="d-flex align-items-center"><i
+										class="ft-arrow-right submenu-icon"></i>&nbsp;&nbsp;<span>(<strong>{{
+											incomplet_paiement }}</strong>)&nbsp;
+										Incomplet de paiement</span></div>
+							</a>
+							<div class="dropdown-divider"></div>
 						</div>
 					</li>
-					<li class="nav-item">
-						<div class="dropdown header-profile2">
-							<a class="nav-link ms-0" href="javascript:void(0);" role="button" data-bs-toggle="dropdown"
-								aria-expanded="false">
-								<div class="header-info2 d-flex align-items-center">
-									<div class="d-flex align-items-center sidebar-info">
+					<li class="dropdown nav-item">
+						<a class="nav-link dropdown-toggle dropdown-notification p-0 mt-2" href="javascript:;"
+							data-toggle="dropdown"><i class="ft-bell font-medium-3"></i><span
+								class="notification badge badge-pill badge-danger">{{ retard_paiement }}</span></a>
 
-									</div>
-									<img src="assets/template/images/no-img-avatar.png" alt="">
-								</div>
+						<div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
+							aria-labelledby="dropdownBasic1">
+							<a class="dropdown-item" routerLink="/retard-paiements" routerLinkActive="active">
+								<div class="d-flex align-items-center"><i
+										class="ft-arrow-right submenu-icon"></i>&nbsp;&nbsp;<span>(<strong>{{
+											retard_paiement}} </strong>)&nbsp;
+										retard de paiement</span></div>
 							</a>
-							<div class="dropdown-menu dropdown-menu-end pb-0">
-								<div class="card mb-0">
-									<div class="card-footer text-center p-3">
-										<a routerLink="/edit-password" class="dropdown-item ai-icon btn btn-primary light">
-											<span class="ms-2 text-primary">Modifier password </span>
-										</a>
-									</div>
-									<div class="card-footer text-center p-3">
-										<a (click)="logout()" class="dropdown-item ai-icon btn btn-primary light">
-											<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-												viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
-												stroke-linecap="round" stroke-linejoin="round">
-												<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-												<polyline points="16 17 21 12 16 7"></polyline>
-												<line x1="21" y1="12" x2="9" y2="12"></line>
-											</svg>
-											<span class="ms-2 text-primary">Déconnecter </span>
-										</a>
-									</div>
-								</div>
-							</div>
+							<div class="dropdown-divider"></div>
+						</div>
+					</li>
+					<li class="dropdown nav-item mr-1"><a
+							class="nav-link dropdown-toggle user-dropdown d-flex align-items-end" id="dropdownBasic2"
+							href="javascript:;" data-toggle="dropdown">
+							<i class="icon-settings"></i></a>
+						<div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
+							aria-labelledby="dropdownBasic2">
+							<a class="dropdown-item" routerLink="/edit-password">
+								<div class="d-flex align-items-center"><i class="ft-edit mr-2"></i><span>Modifier
+										password</span></div>
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" (click)="logout()">
+								<div class="d-flex align-items-center"><i
+										class="ft-power mr-2"></i><span>Déconnexion</span></div>
+							</a>
 						</div>
 					</li>
 				</ul>
 			</div>
-		</nav>
+		</div>
 	</div>
-
-</div>
-<!--**********************************
-            Header end ti-comment-alt
-        ***********************************-->
+</nav>
+<!-- Navbar (Header) Ends-->
