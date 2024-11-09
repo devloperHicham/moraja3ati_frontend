@@ -25,7 +25,7 @@
     "@canvasjs/charts": "^3.8.12",
     "@ng-bootstrap/ng-bootstrap": "^17.0.0",
     "angular-datatables": "^18.0.0",
-    "datatables.net": "^2.1.4",
+    "datatables.net": "^2.1.8",
     "datatables.net-dt": "^2.1.4",
     "jquery": "^3.7.1",
     "ngx-logger": "^5.0.12",
