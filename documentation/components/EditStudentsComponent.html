@@ -1,0 +1,2515 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  EditStudentsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/modules/students/inscriptions/edit-students/edit-students.component.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-edit-students</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="../modules/SharedModule.html" target="_self" >SharedModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./edit-students.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./edit-students.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#classes" >classes</a>
+                            </li>
+                            <li>
+                                <a href="#cycles" >cycles</a>
+                            </li>
+                            <li>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <a href="#groupes" >groupes</a>
+                            </li>
+                            <li>
+                                <a href="#imageData" >imageData</a>
+                            </li>
+                            <li>
+                                <a href="#imageName" >imageName</a>
+                            </li>
+                            <li>
+                                <a href="#levels" >levels</a>
+                            </li>
+                            <li>
+                                <a href="#matiers" >matiers</a>
+                            </li>
+                            <li>
+                                <a href="#selectedImage" >selectedImage</a>
+                            </li>
+                            <li>
+                                <a href="#subjectData" >subjectData</a>
+                            </li>
+                            <li>
+                                <a href="#submitted" >submitted</a>
+                            </li>
+                            <li>
+                                <a href="#teachers" >teachers</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addRow" >addRow</a>
+                            </li>
+                            <li>
+                                <a href="#buildForm" >buildForm</a>
+                            </li>
+                            <li>
+                                <a href="#delete" >delete</a>
+                            </li>
+                            <li>
+                                <a href="#getCycles" >getCycles</a>
+                            </li>
+                            <li>
+                                <a href="#getDataCycles" >getDataCycles</a>
+                            </li>
+                            <li>
+                                <a href="#getDataDates" >getDataDates</a>
+                            </li>
+                            <li>
+                                <a href="#getDataGroupes" >getDataGroupes</a>
+                            </li>
+                            <li>
+                                <a href="#getDataLevelEdits" >getDataLevelEdits</a>
+                            </li>
+                            <li>
+                                <a href="#getDataMaiers" >getDataMaiers</a>
+                            </li>
+                            <li>
+                                <a href="#getDataPrices" >getDataPrices</a>
+                            </li>
+                            <li>
+                                <a href="#getDataStudent" >getDataStudent</a>
+                            </li>
+                            <li>
+                                <a href="#getGroupes" >getGroupes</a>
+                            </li>
+                            <li>
+                                <a href="#getTodayDate" >getTodayDate</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onFileChange" >onFileChange</a>
+                            </li>
+                            <li>
+                                <a href="#removeRow" >removeRow</a>
+                            </li>
+                            <li>
+                                <a href="#submit" >submit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#f" >f</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(fb: FormBuilder, cycleService: <a href="../injectables/CycleService.html" target="_self">CycleService</a>, groupeService: <a href="../injectables/GroupeService.html" target="_self">GroupeService</a>, configService: <a href="../injectables/ConfigService.html" target="_self">ConfigService</a>, studentService: <a href="../injectables/StudentService.html" target="_self">StudentService</a>, router: Router, spinner: NgxSpinnerService, actRoute: ActivatedRoute, classeService: <a href="../injectables/ClasseService.html" target="_self">ClasseService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:34</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                    <code>FormBuilder</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cycleService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CycleService.html" target="_self" >CycleService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>groupeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/GroupeService.html" target="_self" >GroupeService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>configService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ConfigService.html" target="_self" >ConfigService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>studentService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/StudentService.html" target="_self" >StudentService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>spinner</td>
+                                                  
+                                                        <td>
+                                                                    <code>NgxSpinnerService</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>actRoute</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>classeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ClasseService.html" target="_self" >ClasseService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addRow"></a>
+                    <span class="name">
+                        <span ><b>addRow</b></span>
+                        <a href="#addRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addRow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildForm"></a>
+                    <span class="name">
+                        <span ><b>buildForm</b></span>
+                        <a href="#buildForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>buildForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete(id: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, i: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="281"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:281</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCycles"></a>
+                    <span class="name">
+                        <span ><b>getCycles</b></span>
+                        <a href="#getCycles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getCycles()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="268"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:268</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataCycles"></a>
+                    <span class="name">
+                        <span ><b>getDataCycles</b></span>
+                        <a href="#getDataCycles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataCycles(val: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="259"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:259</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataDates"></a>
+                    <span class="name">
+                        <span ><b>getDataDates</b></span>
+                        <a href="#getDataDates"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataDates(val: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, rowIndex: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="238"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:238</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>rowIndex</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataGroupes"></a>
+                    <span class="name">
+                        <span ><b>getDataGroupes</b></span>
+                        <a href="#getDataGroupes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataGroupes(val: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, rowIndex: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="214"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:214</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>rowIndex</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataLevelEdits"></a>
+                    <span class="name">
+                        <span ><b>getDataLevelEdits</b></span>
+                        <a href="#getDataLevelEdits"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataLevelEdits(cycleId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="253"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:253</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>cycleId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataMaiers"></a>
+                    <span class="name">
+                        <span ><b>getDataMaiers</b></span>
+                        <a href="#getDataMaiers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataMaiers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="105"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:105</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataPrices"></a>
+                    <span class="name">
+                        <span ><b>getDataPrices</b></span>
+                        <a href="#getDataPrices"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataPrices(val: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, rowIndex: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="245"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:245</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>rowIndex</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDataStudent"></a>
+                    <span class="name">
+                        <span ><b>getDataStudent</b></span>
+                        <a href="#getDataStudent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDataStudent()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getGroupes"></a>
+                    <span class="name">
+                        <span ><b>getGroupes</b></span>
+                        <a href="#getGroupes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getGroupes()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="275"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:275</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getTodayDate"></a>
+                    <span class="name">
+                        <span ><b>getTodayDate</b></span>
+                        <a href="#getTodayDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getTodayDate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="113"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:113</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="49"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFileChange"></a>
+                    <span class="name">
+                        <span ><b>onFileChange</b></span>
+                        <a href="#onFileChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFileChange(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeRow"></a>
+                    <span class="name">
+                        <span ><b>removeRow</b></span>
+                        <a href="#removeRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeRow(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:135</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="classes"></a>
+                    <span class="name">
+                        <span ><b>classes</b></span>
+                        <a href="#classes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cycles"></a>
+                    <span class="name">
+                        <span ><b>cycles</b></span>
+                        <a href="#cycles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupes"></a>
+                    <span class="name">
+                        <span ><b>groupes</b></span>
+                        <a href="#groupes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="imageData"></a>
+                    <span class="name">
+                        <span ><b>imageData</b></span>
+                        <a href="#imageData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="imageName"></a>
+                    <span class="name">
+                        <span ><b>imageName</b></span>
+                        <a href="#imageName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="levels"></a>
+                    <span class="name">
+                        <span ><b>levels</b></span>
+                        <a href="#levels"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="matiers"></a>
+                    <span class="name">
+                        <span ><b>matiers</b></span>
+                        <a href="#matiers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedImage"></a>
+                    <span class="name">
+                        <span ><b>selectedImage</b></span>
+                        <a href="#selectedImage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>File | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subjectData"></a>
+                    <span class="name">
+                        <span ><b>subjectData</b></span>
+                        <a href="#subjectData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitted"></a>
+                    <span class="name">
+                        <span ><b>submitted</b></span>
+                        <a href="#submitted"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="teachers"></a>
+                    <span class="name">
+                        <span ><b>teachers</b></span>
+                        <a href="#teachers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="f"></a>
+                        <span class="name"><b>f</b><a href="#f"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>f()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/modules/students/inscriptions/edit-students/edit-students.component.ts:81</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { FormBuilder, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { SharedModule } from &#x27;../../../../share/shared.model&#x27;;
+import { NgxSpinnerService } from &#x27;ngx-spinner&#x27;;
+import { ConfigService } from &#x27;../../../../services/config.service&#x27;;
+import { StudentService } from &#x27;../../services/student.service&#x27;;
+import { GroupeService } from &#x27;../../../settings/services/groupe.service&#x27;;
+import { CycleService } from &#x27;../../../settings/services/cycle.service&#x27;;
+import { ClasseService } from &#x27;../../services/classe.service&#x27;;
+import Swal from &#x27;sweetalert2&#x27;;
+
+@Component({
+  selector: &#x27;app-edit-students&#x27;,
+  standalone: true,
+  imports: [SharedModule],
+  templateUrl: &#x27;./edit-students.component.html&#x27;,
+  styleUrl: &#x27;./edit-students.component.css&#x27;
+})
+export class EditStudentsComponent {
+
+  // Properties
+  form!: FormGroup;
+  submitted &#x3D; false;
+  subjectData: any[] &#x3D; [];
+  cycles: any[] &#x3D; [];
+  classes: any[] &#x3D; [];
+  levels: any[] &#x3D; [];
+  groupes: any[] &#x3D; [];
+  matiers: any[] &#x3D; [];
+  teachers: any[] &#x3D; [];
+  selectedImage: File | null &#x3D; null;
+  imageName: string | null &#x3D; null;
+  imageData: string | null &#x3D; null;
+
+  // Constructor with dependency injection
+  constructor(
+    private fb: FormBuilder,
+    private cycleService: CycleService,
+    private groupeService: GroupeService,
+    private configService: ConfigService,
+    private studentService: StudentService,
+    private router: Router,
+    private spinner: NgxSpinnerService,
+    private actRoute: ActivatedRoute,
+    private classeService: ClasseService
+  ) { }
+
+  ngOnInit(): void {
+    this.buildForm();
+    this.getDataStudent(); // Fetch data for editing student
+    this.getDataMaiers(); // Fetch additional data
+    this.getCycles(); // Fetch cycles data
+    this.getGroupes(); // Fetch groupes data
+}
+
+
+  // Method to build the form
+  buildForm(): void {
+    // Initializing the form group
+    this.form &#x3D; this.fb.group({
+      full_name: [&#x27;&#x27;, [Validators.required, Validators.pattern(&quot;^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{8,45})$&quot;)]],
+      phone: [&#x27;&#x27;, [Validators.required, Validators.pattern(&quot;^(0{1}[5678]{1}[0-9]{8})$&quot;)]],
+      price: [&#x27;&#x27;, [Validators.pattern(&quot;^([0-9\.]{1,8})$&quot;)]],
+      email: [&#x27;&#x27;, [Validators.pattern(&quot;^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\-_.]+\.[a-z]{2,3}$&quot;)]],
+      address: [&#x27;&#x27;, [Validators.required, Validators.pattern(&quot;^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\-\.\&#x27;\°\_\:\,\(\)\+\;\ ]{3,255})$&quot;)]],
+      sexe: [&#x27;&#x27;, [Validators.required]],
+      active: [1, [Validators.required]],
+      cycle_id: [&#x27;&#x27;, [Validators.required]],
+      level_id: [&#x27;&#x27;, [Validators.required]],
+      image: [&#x27;&#x27;],
+      matiere_id: this.fb.array([]),
+      teacher_id: this.fb.array([]),
+      groupe_id: this.fb.array([]),
+      price_classe: this.fb.array([]),
+      date: this.fb.array([])
+    });
+  }
+
+  // Getter for accessing form controls
+  get f() {
+    return this.form.controls;
+  }
+
+  getDataStudent() {
+    let id &#x3D; this.actRoute.snapshot.paramMap.get(&#x27;id&#x27;);
+    // Récupérer le nom complet de student
+    this.studentService.show(id).subscribe((studentData) &#x3D;&gt; {
+      this.getDataLevelEdits(studentData.data[&#x27;cycle_id&#x27;]);// Load levels based on the selected cycle
+      this.imageData &#x3D; studentData.data[&#x27;image&#x27;] ? this.configService.URL_FILE + &#x60;students/${studentData.data[&#x27;image&#x27;]}&#x60; : &#x27;&#x27;;
+      this.form.patchValue({
+        full_name: studentData.data[&#x27;full_name&#x27;],
+        phone: studentData.data[&#x27;phone&#x27;],
+        email: studentData.data[&#x27;email&#x27;],
+        sexe: studentData.data[&#x27;sexe&#x27;],
+        address: studentData.data[&#x27;address&#x27;],
+        active: studentData.data[&#x27;active&#x27;],
+        price: studentData.data[&#x27;price&#x27;],
+        cycle_id: studentData.data[&#x27;cycle_id&#x27;],
+        level_id: studentData.data[&#x27;level_id&#x27;],
+      });
+    });
+  }
+
+  getDataMaiers() {
+    let student_id &#x3D; this.actRoute.snapshot.paramMap.get(&#x27;id&#x27;);
+    // Récupérer le nom complet de student
+    this.classeService.show(student_id).subscribe((data: any) &#x3D;&gt; {
+      this.classes &#x3D; data.data;
+    });
+  }
+  // Method to get today&#x27;s date
+  getTodayDate(): string {
+    return this.configService.getTodayDate();
+  }
+
+  // Method to add a row to subject data
+  addRow(): void {
+    const newRow &#x3D; this.fb.group({
+      groupe_id: [&#x27;&#x27;, Validators.required],
+      matiere_id: [&#x27;&#x27;, Validators.required],
+      teacher_id: [&#x27;&#x27;, Validators.required],
+      price_classe: [&#x27;&#x27;, Validators.required],
+      date: [&#x27;&#x27;, Validators.required]
+    });
+    this.subjectData.push(newRow);
+  }
+
+  // Method to remove a row from subject data
+  removeRow(index: number): void {
+    this.subjectData.splice(index, 1);
+  }
+
+  // Method to submit the form
+  submit(): void {
+    this.submitted &#x3D; true;
+
+    if (this.form.valid) {
+      let hasEmptyFields &#x3D; false; // Reset the flag
+
+      if (this.subjectData.length &gt; 0) {
+        // Check each row for empty fields
+        this.subjectData.forEach((row: any) &#x3D;&gt; {
+          if (
+            row.value.groupe_id &#x3D;&#x3D;&#x3D; &#x27;&#x27; ||
+            row.value.matiere_id &#x3D;&#x3D;&#x3D; &#x27;&#x27; ||
+            row.value.teacher_id &#x3D;&#x3D;&#x3D; &#x27;&#x27; ||
+            row.value.date &#x3D;&#x3D;&#x3D; &#x27;&#x27; ||
+            row.value.price_classe &#x3D;&#x3D;&#x3D; &#x27;&#x27;
+          ) {
+            hasEmptyFields &#x3D; true;
+            return; // Exit the loop as soon as an empty field is found
+          }
+        });
+
+        if (hasEmptyFields) {
+          this.configService.showErrorAlert(&#x27;Veuillez remplir tous les champs des matières.&#x27;);
+          return; // Stop the form submission
+        }
+      }
+
+      // If no empty fields, proceed with form submission
+      this.spinner.show();
+      const formData &#x3D; new FormData();
+
+      // Append form data to FormData object
+      formData.append(&#x27;sexe&#x27;, this.form.value.sexe);
+      formData.append(&#x27;full_name&#x27;, this.form.value.full_name);
+      formData.append(&#x27;phone&#x27;, this.form.value.phone);
+      formData.append(&#x27;email&#x27;, this.form.value.email);
+      formData.append(&#x27;address&#x27;, this.form.value.address);
+      formData.append(&#x27;cycle_id&#x27;, this.form.value.cycle_id);
+      formData.append(&#x27;level_id&#x27;, this.form.value.level_id);
+      formData.append(&#x27;price&#x27;, this.form.value.price);
+      formData.append(&#x27;active&#x27;, this.form.value.active);
+
+      if (this.selectedImage) {
+        formData.append(&#x27;image&#x27;, this.selectedImage);
+      }
+
+      // Append matiers values directly
+      this.subjectData.forEach((dataId: any) &#x3D;&gt; {
+        formData.append(&#x60;groupe_id[]&#x60;, dataId.value.groupe_id);
+        formData.append(&#x60;matiere_id[]&#x60;, dataId.value.matiere_id);
+        formData.append(&#x60;teacher_id[]&#x60;, dataId.value.teacher_id);
+        formData.append(&#x60;date[]&#x60;, dataId.value.date);
+        formData.append(&#x27;price_classe[]&#x27;, dataId.value.price_classe);
+      });
+      // Submitting form data to the service
+      let id &#x3D; this.actRoute.snapshot.paramMap.get(&#x27;id&#x27;);
+      this.studentService.update(id, formData).subscribe((res: any) &#x3D;&gt; {
+        if (res &#x3D;&#x3D; 500) {
+          this.configService.showErrorAlert(&#x27;Erreur Les données ne sont pas enregistrées&#x27;);
+        }
+        if (res &#x3D;&#x3D; 404) {
+          this.configService.showErrorAlert(&#x27;Error verifier type de la saise ou Déja exist&#x27;);
+        }
+        if (res &#x3D;&#x3D; 200) {
+          this.configService.showSuccessAlert(&#x27;Enregistrement effectuée&#x27;);
+          this.router.navigateByUrl(&#x27;students&#x27;);
+        }
+      });
+    }
+  }
+
+  // Method to handle file change event
+  onFileChange(event: any): void {
+    if (event.target.files &amp;&amp; event.target.files.length &gt; 0) {
+      const file &#x3D; event.target.files[0];
+      this.selectedImage &#x3D; file;
+    }
+  }
+
+  getDataGroupes(val: any, rowIndex: number): void {
+    const id &#x3D; val.target.value;
+    // Fetch data for the selected groupe including price and date
+    this.groupeService.show(id).subscribe((data: any) &#x3D;&gt; {
+      const matiere &#x3D; {
+        id: data.data[&#x27;matiere_id&#x27;],
+        name: data.data[&#x27;matiere_name&#x27;]
+      };
+      const teacher &#x3D; {
+        id: data.data[&#x27;teacher_id&#x27;],
+        full_name: data.data[&#x27;teacher_name&#x27;]
+      };
+      // Assuming you have matiers and teachers as 2D arrays
+      this.matiers[rowIndex] &#x3D; [matiere]; // Assuming matiers is an array of arrays
+      this.teachers[rowIndex] &#x3D; [teacher]; // Assuming teachers is an array of arrays
+
+      // Update the form group for the specified row index
+      const rowFormGroup &#x3D; this.subjectData.at(rowIndex);
+      rowFormGroup.get(&#x27;groupe_id&#x27;)?.setValue(id);
+      rowFormGroup.get(&#x27;matiere_id&#x27;)?.setValue(data.data[&#x27;matiere_id&#x27;]);
+      rowFormGroup.get(&#x27;teacher_id&#x27;)?.setValue(data.data[&#x27;teacher_id&#x27;]);
+      rowFormGroup.get(&#x27;date&#x27;)?.setValue(this.configService.getTodayDate());
+    });
+  }
+  getDataDates(val: any, rowIndex: number): void {
+    const id &#x3D; val.target.value;
+    // Update the form group for the specified row index
+    const rowFormDate &#x3D; this.subjectData.at(rowIndex);
+    rowFormDate.get(&#x27;date&#x27;)?.setValue(id);
+  }
+
+  getDataPrices(val: any, rowIndex: number): void {
+    const id &#x3D; val.target.value;
+    // Update the form price_classe for the specified row index
+    const rowFormPrice &#x3D; this.subjectData.at(rowIndex);
+    rowFormPrice.get(&#x27;price_classe&#x27;)?.setValue(id);
+  }
+
+  // Fetch levels based on the selected cycle
+  getDataLevelEdits(cycleId: number) {
+    this.groupeService.level(cycleId).subscribe((data: any) &#x3D;&gt; {
+      this.levels &#x3D; data.data;
+    });
+  }
+
+  getDataCycles(val: any) {
+    const id &#x3D; val.target.value;
+    this.groupeService.level(id).subscribe((data: any) &#x3D;&gt; {
+      this.levels &#x3D; data.data;
+      this.form.get(&#x27;level_id&#x27;)?.setValue(&#x27;&#x27;); // Clear the teacher_id field
+    });
+  }
+
+  // Method to get all cycles
+  getCycles(): void {
+    this.cycleService.getAll().subscribe((data: any) &#x3D;&gt; {
+      this.cycles &#x3D; data.data;
+    });
+  }
+
+  // Method to get all groupes
+  getGroupes(): void {
+    this.groupeService.getAll().subscribe((data: any) &#x3D;&gt; {
+      this.groupes &#x3D; data.data;
+    });
+  }
+
+  delete(id: any, i: any) {
+    Swal.fire({
+      title: &#x27;Etes-vous sûr de vouloir supprimer?&#x27;,
+      icon: &#x27;error&#x27;,
+      showCancelButton: true,
+      confirmButtonColor: &#x27;#3085d6&#x27;,
+      cancelButtonColor: &#x27;#d33&#x27;,
+      confirmButtonText: &#x27;Oui&#x27;,
+      cancelButtonText: &#x27;Non&#x27;
+    }).then((result) &#x3D;&gt; {
+      if (result.isConfirmed) {
+        this.classeService.delete(id).subscribe((data: any) &#x3D;&gt; {
+          if (data &#x3D;&#x3D; 500) {
+            this.configService.showErrorAlert(&#x27;Erreur Les données ne sont pas supprimé&#x27;);
+          }
+          if (data &#x3D;&#x3D; 600) {
+            this.configService.showErrorAlert(&#x27;Les données déjà liées avec d\&#x27;autres&#x27;);
+          }
+          if (data &#x3D;&#x3D; 404) {
+            this.configService.showErrorAlert(&#x27;les données pas trouvé.&#x27;);
+          }
+          if (data &#x3D;&#x3D; 200) {
+            // Remove the deleted row from the DataTable
+            this.classes.splice(i, 1);
+            this.configService.showSuccessAlert(&#x27;La suppression avec enregistrement effectuée.&#x27;);
+          }
+        });
+      }
+    })
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- BEGIN : Main Content--&gt;
+&lt;div class&#x3D;&quot;main-content&quot;&gt;
+    &lt;div class&#x3D;&quot;content-overlay&quot;&gt;&lt;/div&gt;
+    &lt;div class&#x3D;&quot;content-wrapper&quot;&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+            &lt;form [formGroup]&#x3D;&quot;form&quot; (ngSubmit)&#x3D;&quot;submit()&quot; class&#x3D;&quot;col-md-12&quot;&gt;
+                &lt;div class&#x3D;&quot;col-xl-12&quot;&gt;
+                    &lt;div class&#x3D;&quot;card&quot;&gt;
+                        &lt;div class&#x3D;&quot;card-header&quot;&gt;
+                            &lt;h4 class&#x3D;&quot;card-title&quot; style&#x3D;&quot;color:blue&quot;&gt;&lt;u&gt;Modifier un étudiant(e)&lt;/u&gt;&lt;/h4&gt;
+                        &lt;/div&gt;
+                        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                            &lt;div class&#x3D;&quot;row&quot;&gt;
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;full_name&quot;&gt;Nom complet &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;full_name&quot;
+                                        placeholder&#x3D;&quot;Entrez le nom complet&quot; name&#x3D;&quot;full_name&quot;
+                                        formControlName&#x3D;&quot;full_name&quot;&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;full_name&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Nom complet est obligatoire!
+                                    &lt;/div&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot;
+                                        *ngIf&#x3D;&quot;f[&#x27;full_name&#x27;].invalid &amp;&amp; f[&#x27;full_name&#x27;].errors?.[&#x27;pattern&#x27;]&quot;&gt;
+                                        Nom complet non valide Example(Hicham Amir).
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;email&quot;&gt;Email&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;email&quot; class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;email&quot;
+                                        placeholder&#x3D;&quot;Entrez l&#x27;email&quot; name&#x3D;&quot;email&quot; formControlName&#x3D;&quot;email&quot;&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot;
+                                        *ngIf&#x3D;&quot;f[&#x27;email&#x27;].invalid &amp;&amp; f[&#x27;email&#x27;].errors?.[&#x27;pattern&#x27;]&quot;&gt;
+                                        Email non valide Example(&quot;example&amp;#64;gmail.com&quot;).
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;sexe&quot;&gt;Sexe &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;select class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;sexe&quot; name&#x3D;&quot;sexe&quot;
+                                        formControlName&#x3D;&quot;sexe&quot; required&gt;
+                                        &lt;option value&#x3D;&quot;&quot;&gt;--- Sélectionner ---&lt;/option&gt;
+                                        &lt;option value&#x3D;&quot;1&quot;&gt;Masculin&lt;/option&gt;
+                                        &lt;option value&#x3D;&quot;2&quot;&gt;Féminin&lt;/option&gt;
+                                    &lt;/select&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;sexe&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Sexe est obligatoire!
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;!-- Cycle ID --&gt;
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;cycle_id&quot;&gt;Cycle &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;select (change)&#x3D;&quot;getDataCycles($event)&quot; name&#x3D;&quot;cycle_id&quot; id&#x3D;&quot;cycle_id&quot;
+                                        class&#x3D;&quot;form-control form-control-rounded&quot; formControlName&#x3D;&quot;cycle_id&quot; required&gt;
+                                        &lt;option value&#x3D;&quot;&quot;&gt;--- Sélectionner ---&lt;/option&gt;
+                                        &lt;option *ngFor&#x3D;&quot;let data of cycles; let i &#x3D; index&quot; [value]&#x3D;&quot;data.id&quot;&gt;
+                                            {{data.name}}
+                                        &lt;/option&gt;
+                                    &lt;/select&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;cycle_id&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Cycle est obligatoire?
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;phone&quot;&gt;Téléphone &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;phone&quot;
+                                        placeholder&#x3D;&quot;Entrez le téléphone&quot; name&#x3D;&quot;phone&quot; formControlName&#x3D;&quot;phone&quot;&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;phone&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Téléphone est obligatoire!
+                                    &lt;/div&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot;
+                                        *ngIf&#x3D;&quot;f[&#x27;phone&#x27;].invalid &amp;&amp; f[&#x27;phone&#x27;].errors?.[&#x27;pattern&#x27;]&quot;&gt;
+                                        Téléphone non valide Example(0650607080).
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;!-- Level ID --&gt;
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;level_id&quot;&gt;Niveau &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;select name&#x3D;&quot;level_id&quot; id&#x3D;&quot;level_id&quot; class&#x3D;&quot;form-control form-control-rounded&quot;
+                                        formControlName&#x3D;&quot;level_id&quot; required&gt;
+                                        &lt;option value&#x3D;&quot;&quot;&gt;--- Sélectionner ---&lt;/option&gt;
+                                        &lt;option *ngFor&#x3D;&quot;let data of levels&quot; [value]&#x3D;&quot;data.id&quot;&gt;{{data.name}}
+                                        &lt;/option&gt;
+                                    &lt;/select&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;level_id&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Niveau est obligatoire?
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;price&quot;&gt;Frais d&#x27;inscription&lt;span style&#x3D;&quot;color:red;&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;number&quot; class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;price&quot;
+                                        placeholder&#x3D;&quot;Entrez Frais d&#x27;inscription&quot; name&#x3D;&quot;price&quot; formControlName&#x3D;&quot;price&quot;&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;price&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Frais d&#x27;inscription est obligatoire!
+                                    &lt;/div&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot;
+                                        *ngIf&#x3D;&quot;f[&#x27;full_name&#x27;].invalid &amp;&amp; f[&#x27;full_name&#x27;].errors?.[&#x27;pattern&#x27;]&quot;&gt;
+                                        Frais d&#x27;inscription non valide Example(0 ou 150).
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;active&quot;&gt;Status &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;select class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;active&quot; name&#x3D;&quot;active&quot;
+                                        formControlName&#x3D;&quot;active&quot; required&gt;
+                                        &lt;option value&#x3D;&quot;&quot;&gt;--- Sélectionner ---&lt;/option&gt;
+                                        &lt;option value&#x3D;&quot;1&quot; selected&gt;Actif&lt;/option&gt;
+                                        &lt;option value&#x3D;&quot;0&quot;&gt;Non actif&lt;/option&gt;
+                                    &lt;/select&gt;
+
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;active&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        active est obligatoire!
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;address&quot;&gt;Adresse &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                    &lt;textarea placeholder&#x3D;&quot;Entrez l&#x27;adresse&quot; class&#x3D;&quot;form-control form-control-rounded&quot;
+                                        id&#x3D;&quot;address&quot; name&#x3D;&quot;address&quot; formControlName&#x3D;&quot;address&quot; rows&#x3D;&quot;5&quot;&gt;&lt;/textarea&gt;
+                                    &lt;!-- error --&gt;
+                                    &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;address&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                        Adresse est obligatoire!
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                                &lt;div class&#x3D;&quot;col-md-6 form-group mb-3&quot;&gt;
+                                    &lt;label class&#x3D;&quot;form-label text-primary&quot;&gt;Photo&lt;span class&#x3D;&quot;required&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+                                    &lt;div class&#x3D;&quot;avatar-upload&quot;&gt;
+                                        &lt;div class&#x3D;&quot;avatar-preview&quot;&gt;
+                                            &lt;div id&#x3D;&quot;imagePreview&quot;
+                                                [style.background-image]&#x3D;&quot;imageData ? &#x27;url(&#x27; + imageData + &#x27;)&#x27; : &#x27;url(assets/template/images/no-img-avatar.png)&#x27;&quot;&gt;
+                                            &lt;/div&gt;
+                                        &lt;/div&gt;
+                                        &lt;div class&#x3D;&quot;change-btn mt-1&quot;&gt;
+                                            &lt;input (change)&#x3D;&quot;onFileChange($event)&quot; formControlName&#x3D;&quot;image&quot; type&#x3D;&#x27;file&#x27;
+                                                class&#x3D;&quot;form-control d-none&quot; id&#x3D;&quot;imageUpload&quot; accept&#x3D;&quot;image/*&quot;&gt;
+                                            &lt;label for&#x3D;&quot;imageUpload&quot;
+                                                class&#x3D;&quot;dlab-upload mb-0 btn btn-primary btn-sm&quot;&gt;Choisir
+                                                un fichier&lt;/label&gt;
+                                            &lt;a href&#x3D;&quot;javascript:void(0);&quot;
+                                                class&#x3D;&quot;btn btn-danger light remove-img ms-2 btn-sm&quot;&gt;Supprimer&lt;/a&gt;
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;col-xl-12 col-lg-12&quot;&gt;
+                    &lt;div class&#x3D;&quot;card&quot;&gt;
+                        &lt;div class&#x3D;&quot;card-header&quot;&gt;
+                            &lt;h4 class&#x3D;&quot;card-title&quot; style&#x3D;&quot;color:blue&quot;&gt;&lt;u&gt;Ajouter des matières&lt;/u&gt;&lt;/h4&gt;
+                        &lt;/div&gt;
+                        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                            &lt;!--column--&gt;
+                            &lt;div class&#x3D;&quot;col-xl-12&quot; data-wow-delay&#x3D;&quot;1.5s&quot;&gt;
+                                &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+                                    &lt;table id&#x3D;&quot;myTable&quot; class&#x3D;&quot;table table-sm table-hover m-0&quot;&gt;
+                                        &lt;thead class&#x3D;&quot;thead-light&quot;&gt;
+                                            &lt;tr&gt;
+                                                &lt;th style&#x3D;&quot;width:80px;&quot;&gt;#&lt;/th&gt;
+                                                &lt;th&gt;Groupe&lt;/th&gt;
+                                                &lt;th&gt;matière&lt;/th&gt;
+                                                &lt;th&gt;Enseignant(e)&lt;/th&gt;
+                                                &lt;th&gt;Montant&lt;/th&gt;
+                                                &lt;th&gt;Date&lt;/th&gt;
+                                                &lt;th&gt;Status&lt;/th&gt;
+                                                &lt;th&gt;Action&lt;/th&gt;
+                                            &lt;/tr&gt;
+                                        &lt;/thead&gt;
+                                        &lt;tbody&gt;
+                                            &lt;!-- this for display matiers --&gt;
+                                            &lt;tr *ngFor&#x3D;&quot;let data of classes; let i &#x3D; index&quot;&gt;
+                                                &lt;td&gt;{{ (i+1)}}&lt;/td&gt;
+                                                &lt;td&gt;{{ data.groupe_name }}&lt;/td&gt;
+                                                &lt;td&gt;{{ data.matiere_name }}&lt;/td&gt;
+                                                &lt;td&gt;{{ data.teacher_name }}&lt;/td&gt;
+                                                &lt;td&gt;{{ data.price }}&lt;/td&gt;
+                                                &lt;td&gt;{{ data.date }}&lt;/td&gt;
+                                                &lt;td&gt;
+                                                    &lt;span class&#x3D;&quot;btn btn-success btn-sm mr-2&quot; *ngIf&#x3D;&quot;data.active &#x3D;&#x3D; 1&quot;&gt;
+                                                        &lt;b&gt;Actif&lt;/b&gt;
+                                                    &lt;/span&gt;
+                                                    &lt;span class&#x3D;&quot;btn btn-danger btn-sm mr-2&quot; *ngIf&#x3D;&quot;data.active &#x3D;&#x3D; 0&quot;&gt;
+                                                        &lt;b&gt;Non actif&lt;/b&gt;
+                                                    &lt;/span&gt;
+                                                &lt;/td&gt;
+                                                &lt;td&gt;
+                                                    &lt;div *ngIf&#x3D;&quot;data.active &#x3D;&#x3D; 1&quot; class&#x3D;&quot;d-flex&quot; style&#x3D;&quot;width: 30px;&quot;&gt;
+                                                        &lt;button type&#x3D;&quot;button&quot;
+                                                            class&#x3D;&quot;btn btn-danger btn-sm  mr-2&quot;
+                                                            (click)&#x3D;&quot;delete(data.id, i)&quot;&gt;
+                                                            &lt;i class&#x3D;&quot;fa fa-times&quot;&gt;&lt;/i&gt;
+                                                        &lt;/button&gt;
+                                                    &lt;/div&gt;
+                                                    &lt;span *ngIf&#x3D;&quot;data.active &#x3D;&#x3D; 0&quot;&gt;
+                                                        {{ data.updated_at.slice(0, 10) }}
+                                                    &lt;/span&gt;
+                                                &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            &lt;!-- this for new row matiers --&gt;
+                                            &lt;tr *ngFor&#x3D;&quot;let row of subjectData; let i &#x3D; index&quot;&gt;
+
+                                                &lt;td style&#x3D;&quot;text-align: left;&quot;&gt;..&lt;/td&gt;
+                                                &lt;td style&#x3D;&quot;width:20%;&quot;&gt;
+                                                    &lt;select data-live-search&#x3D;&quot;true&quot; (change)&#x3D;&quot;getDataGroupes($event, i)&quot;
+                                                        name&#x3D;&quot;groupe_id&quot; id&#x3D;&quot;groupe_id{{i}}&quot;
+                                                        class&#x3D;&quot;form-control form-control-sm&quot; required&gt;
+                                                        &lt;option value&#x3D;&quot;&quot;&gt;- Sélectionner -&lt;/option&gt;
+                                                        &lt;option *ngFor&#x3D;&quot;let group of groupes&quot; [value]&#x3D;&quot;group.id&quot;&gt;
+                                                            {{group.name}}
+                                                        &lt;/option&gt;
+                                                    &lt;/select&gt;
+                                                &lt;/td&gt;
+                                                &lt;td style&#x3D;&quot;width:20%;&quot;&gt;
+                                                    &lt;select name&#x3D;&quot;matiere_id&quot; id&#x3D;&quot;matiere_id{{i}}&quot;
+                                                        class&#x3D;&quot;form-control form-control-sm&quot; required&gt;
+                                                        &lt;option *ngFor&#x3D;&quot;let matiere of matiers[i]&quot; [value]&#x3D;&quot;matiere.id&quot;&gt;
+                                                            {{matiere.name}}
+                                                        &lt;/option&gt;
+                                                    &lt;/select&gt;
+                                                &lt;/td&gt;
+                                                &lt;td style&#x3D;&quot;width:20%;&quot;&gt;
+                                                    &lt;select name&#x3D;&quot;teacher_id&quot; id&#x3D;&quot;teacher_id{{i}}&quot;
+                                                        class&#x3D;&quot;form-control form-control-sm&quot; required&gt;
+                                                        &lt;option *ngFor&#x3D;&quot;let teacher of teachers[i]&quot;
+                                                            [value]&#x3D;&quot;teacher.id&quot;&gt;
+                                                            {{teacher.full_name}}&lt;/option&gt;
+                                                    &lt;/select&gt;
+                                                &lt;/td&gt;
+                                                &lt;td style&#x3D;&quot;width:20%;&quot;&gt;
+                                                    &lt;input (change)&#x3D;&quot;getDataPrices($event, i)&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;2&quot;
+                                                        max&#x3D;&quot;3&quot; class&#x3D;&quot;form-control form-control-sm&quot;
+                                                        id&#x3D;&quot;price_classe{{i}}&quot; placeholder&#x3D;&quot;Entrez le Montant&quot;
+                                                        name&#x3D;&quot;price_classe&quot; required&gt;
+                                                &lt;/td&gt;
+                                                &lt;td style&#x3D;&quot;width:20%;&quot;&gt;
+                                                    &lt;input (change)&#x3D;&quot;getDataDates($event, i)&quot; type&#x3D;&quot;date&quot;
+                                                        class&#x3D;&quot;form-control form-control-sm&quot; id&#x3D;&quot;date{{i}}&quot;
+                                                        placeholder&#x3D;&quot;Entrez la date &quot; name&#x3D;&quot;date&quot; required
+                                                        [value]&#x3D;&quot;getTodayDate()&quot;&gt;
+                                                &lt;/td&gt;
+                                                &lt;td style&#x3D;&quot;text-align: left;&quot;&gt;..&lt;/td&gt;
+                                                &lt;td&gt;
+                                                    &lt;button (click)&#x3D;&quot;removeRow(i)&quot; type&#x3D;&quot;button&quot;
+                                                        class&#x3D;&quot;btn btn-danger btn-sm  mr-2&quot;&gt;&lt;i
+                                                            class&#x3D;&quot;fa fa-times&quot;&gt;&lt;/i&gt;
+                                                    &lt;/button&gt;
+                                                &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                        &lt;/tbody&gt;
+                                    &lt;/table&gt;
+                                &lt;/div&gt;
+                                &lt;div class&#x3D;&quot;&quot;&gt;&lt;br&gt;
+                                    &lt;a style&#x3D;&quot;width:160px&quot; (click)&#x3D;&quot;addRow()&quot; class&#x3D;&quot;btn btn-primary btn-sm&quot;
+                                        title&#x3D;&quot;Nouveau&quot;&gt; +
+                                        Nouveau&lt;/a&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;!--/column--&gt;
+                            &lt;div style&#x3D;&quot;text-align: center;&quot; class&#x3D;&quot;col-md-12&quot;&gt;
+                                &lt;br&gt;&lt;button class&#x3D;&quot;btn btn-info&quot; [disabled]&#x3D;&quot;form.invalid&quot;&gt;ENREGISTRER&lt;/button&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;!--**********************************
+    Content body end
+***********************************--&gt;
+&lt;ngx-spinner bdColor&#x3D;&quot;rgba(51,51,51,0.8)&quot; size&#x3D;&quot;large&quot; color&#x3D;&quot;#fff&quot; type&#x3D;&quot;ball-scale-multiple&quot;&gt;
+    &lt;p style&#x3D;&quot;font-size: 20px; color: white&quot;&gt;Loading...&lt;/p&gt;
+&lt;/ngx-spinner&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- BEGIN : Main Content--><div class="main-content">    <div class="content-overlay"></div>    <div class="content-wrapper">        <div class="row">            <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">                <div class="col-xl-12">                    <div class="card">                        <div class="card-header">                            <h4 class="card-title" style="color:blue"><u>Modifier un étudiant(e)</u></h4>                        </div>                        <div class="card-body">                            <div class="row">                                <div class="col-md-6 form-group mb-3">                                    <label for="full_name">Nom complet <span style="color:red;">*</span></label>                                    <input type="text" class="form-control form-control-rounded" id="full_name"                                        placeholder="Entrez le nom complet" name="full_name"                                        formControlName="full_name">                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'full_name\'].errors?.[\'required\']">                                        Nom complet est obligatoire!                                    </div>                                    <div class="text-danger"                                        *ngIf="f[\'full_name\'].invalid && f[\'full_name\'].errors?.[\'pattern\']">                                        Nom complet non valide Example(Hicham Amir).                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label for="email">Email</label>                                    <input type="email" class="form-control form-control-rounded" id="email"                                        placeholder="Entrez l\'email" name="email" formControlName="email">                                    <!-- error -->                                    <div class="text-danger"                                        *ngIf="f[\'email\'].invalid && f[\'email\'].errors?.[\'pattern\']">                                        Email non valide Example("example&#64;gmail.com").                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label for="sexe">Sexe <span style="color:red;">*</span></label>                                    <select class="form-control form-control-rounded" id="sexe" name="sexe"                                        formControlName="sexe" required>                                        <option value="">--- Sélectionner ---</option>                                        <option value="1">Masculin</option>                                        <option value="2">Féminin</option>                                    </select>                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'sexe\'].errors?.[\'required\']">                                        Sexe est obligatoire!                                    </div>                                </div>                                <!-- Cycle ID -->                                <div class="col-md-6 form-group mb-3">                                    <label for="cycle_id">Cycle <span style="color:red;">*</span></label>                                    <select (change)="getDataCycles($event)" name="cycle_id" id="cycle_id"                                        class="form-control form-control-rounded" formControlName="cycle_id" required>                                        <option value="">--- Sélectionner ---</option>                                        <option *ngFor="let data of cycles; let i = index" [value]="data.id">                                            {{data.name}}                                        </option>                                    </select>                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'cycle_id\'].errors?.[\'required\']">                                        Cycle est obligatoire?                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label for="phone">Téléphone <span style="color:red;">*</span></label>                                    <input type="text" class="form-control form-control-rounded" id="phone"                                        placeholder="Entrez le téléphone" name="phone" formControlName="phone">                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'phone\'].errors?.[\'required\']">                                        Téléphone est obligatoire!                                    </div>                                    <div class="text-danger"                                        *ngIf="f[\'phone\'].invalid && f[\'phone\'].errors?.[\'pattern\']">                                        Téléphone non valide Example(0650607080).                                    </div>                                </div>                                <!-- Level ID -->                                <div class="col-md-6 form-group mb-3">                                    <label for="level_id">Niveau <span style="color:red;">*</span></label>                                    <select name="level_id" id="level_id" class="form-control form-control-rounded"                                        formControlName="level_id" required>                                        <option value="">--- Sélectionner ---</option>                                        <option *ngFor="let data of levels" [value]="data.id">{{data.name}}                                        </option>                                    </select>                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'level_id\'].errors?.[\'required\']">                                        Niveau est obligatoire?                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label for="price">Frais d\'inscription<span style="color:red;"></span></label>                                    <input type="number" class="form-control form-control-rounded" id="price"                                        placeholder="Entrez Frais d\'inscription" name="price" formControlName="price">                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'price\'].errors?.[\'required\']">                                        Frais d\'inscription est obligatoire!                                    </div>                                    <div class="text-danger"                                        *ngIf="f[\'full_name\'].invalid && f[\'full_name\'].errors?.[\'pattern\']">                                        Frais d\'inscription non valide Example(0 ou 150).                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label for="active">Status <span style="color:red;">*</span></label>                                    <select class="form-control form-control-rounded" id="active" name="active"                                        formControlName="active" required>                                        <option value="">--- Sélectionner ---</option>                                        <option value="1" selected>Actif</option>                                        <option value="0">Non actif</option>                                    </select>                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'active\'].errors?.[\'required\']">                                        active est obligatoire!                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label for="address">Adresse <span style="color:red;">*</span></label>                                    <textarea placeholder="Entrez l\'adresse" class="form-control form-control-rounded"                                        id="address" name="address" formControlName="address" rows="5"></textarea>                                    <!-- error -->                                    <div class="text-danger" *ngIf="submitted && f[\'address\'].errors?.[\'required\']">                                        Adresse est obligatoire!                                    </div>                                </div>                                <div class="col-md-6 form-group mb-3">                                    <label class="form-label text-primary">Photo<span class="required"></span></label>                                    <div class="avatar-upload">                                        <div class="avatar-preview">                                            <div id="imagePreview"                                                [style.background-image]="imageData ? \'url(\' + imageData + \')\' : \'url(assets/template/images/no-img-avatar.png)\'">                                            </div>                                        </div>                                        <div class="change-btn mt-1">                                            <input (change)="onFileChange($event)" formControlName="image" type=\'file\'                                                class="form-control d-none" id="imageUpload" accept="image/*">                                            <label for="imageUpload"                                                class="dlab-upload mb-0 btn btn-primary btn-sm">Choisir                                                un fichier</label>                                            <a href="javascript:void(0);"                                                class="btn btn-danger light remove-img ms-2 btn-sm">Supprimer</a>                                        </div>                                    </div>                                </div>                            </div>                        </div>                    </div>                </div>                <div class="col-xl-12 col-lg-12">                    <div class="card">                        <div class="card-header">                            <h4 class="card-title" style="color:blue"><u>Ajouter des matières</u></h4>                        </div>                        <div class="card-body">                            <!--column-->                            <div class="col-xl-12" data-wow-delay="1.5s">                                <div class="table-responsive">                                    <table id="myTable" class="table table-sm table-hover m-0">                                        <thead class="thead-light">                                            <tr>                                                <th style="width:80px;">#</th>                                                <th>Groupe</th>                                                <th>matière</th>                                                <th>Enseignant(e)</th>                                                <th>Montant</th>                                                <th>Date</th>                                                <th>Status</th>                                                <th>Action</th>                                            </tr>                                        </thead>                                        <tbody>                                            <!-- this for display matiers -->                                            <tr *ngFor="let data of classes; let i = index">                                                <td>{{ (i+1)}}</td>                                                <td>{{ data.groupe_name }}</td>                                                <td>{{ data.matiere_name }}</td>                                                <td>{{ data.teacher_name }}</td>                                                <td>{{ data.price }}</td>                                                <td>{{ data.date }}</td>                                                <td>                                                    <span class="btn btn-success btn-sm mr-2" *ngIf="data.active == 1">                                                        <b>Actif</b>                                                    </span>                                                    <span class="btn btn-danger btn-sm mr-2" *ngIf="data.active == 0">                                                        <b>Non actif</b>                                                    </span>                                                </td>                                                <td>                                                    <div *ngIf="data.active == 1" class="d-flex" style="width: 30px;">                                                        <button type="button"                                                            class="btn btn-danger btn-sm  mr-2"                                                            (click)="delete(data.id, i)">                                                            <i class="fa fa-times"></i>                                                        </button>                                                    </div>                                                    <span *ngIf="data.active == 0">                                                        {{ data.updated_at.slice(0, 10) }}                                                    </span>                                                </td>                                            </tr>                                            <!-- this for new row matiers -->                                            <tr *ngFor="let row of subjectData; let i = index">                                                <td style="text-align: left;">..</td>                                                <td style="width:20%;">                                                    <select data-live-search="true" (change)="getDataGroupes($event, i)"                                                        name="groupe_id" id="groupe_id{{i}}"                                                        class="form-control form-control-sm" required>                                                        <option value="">- Sélectionner -</option>                                                        <option *ngFor="let group of groupes" [value]="group.id">                                                            {{group.name}}                                                        </option>                                                    </select>                                                </td>                                                <td style="width:20%;">                                                    <select name="matiere_id" id="matiere_id{{i}}"                                                        class="form-control form-control-sm" required>                                                        <option *ngFor="let matiere of matiers[i]" [value]="matiere.id">                                                            {{matiere.name}}                                                        </option>                                                    </select>                                                </td>                                                <td style="width:20%;">                                                    <select name="teacher_id" id="teacher_id{{i}}"                                                        class="form-control form-control-sm" required>                                                        <option *ngFor="let teacher of teachers[i]"                                                            [value]="teacher.id">                                                            {{teacher.full_name}}</option>                                                    </select>                                                </td>                                                <td style="width:20%;">                                                    <input (change)="getDataPrices($event, i)" type="number" min="2"                                                        max="3" class="form-control form-control-sm"                                                        id="price_classe{{i}}" placeholder="Entrez le Montant"                                                        name="price_classe" required>                                                </td>                                                <td style="width:20%;">                                                    <input (change)="getDataDates($event, i)" type="date"                                                        class="form-control form-control-sm" id="date{{i}}"                                                        placeholder="Entrez la date " name="date" required                                                        [value]="getTodayDate()">                                                </td>                                                <td style="text-align: left;">..</td>                                                <td>                                                    <button (click)="removeRow(i)" type="button"                                                        class="btn btn-danger btn-sm  mr-2"><i                                                            class="fa fa-times"></i>                                                    </button>                                                </td>                                            </tr>                                        </tbody>                                    </table>                                </div>                                <div class=""><br>                                    <a style="width:160px" (click)="addRow()" class="btn btn-primary btn-sm"                                        title="Nouveau"> +                                        Nouveau</a>                                </div>                            </div>                            <!--/column-->                            <div style="text-align: center;" class="col-md-12">                                <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>                            </div>                        </div>                    </div>                </div>            </form>        </div>    </div></div><!--**********************************    Content body end***********************************--><ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">    <p style="font-size: 20px; color: white">Loading...</p></ngx-spinner></div>'
+    var COMPONENTS = [{'name': 'AddAbsStudentComponent', 'selector': 'app-add-abs-student'},{'name': 'AddAbsTeachersComponent', 'selector': 'app-add-abs-teachers'},{'name': 'AddAffectStudentComponent', 'selector': 'app-add-affect-student'},{'name': 'AddCaissesComponent', 'selector': 'app-add-caisses'},{'name': 'AddCreditsComponent', 'selector': 'app-add-credits'},{'name': 'AddCyclesComponent', 'selector': 'app-add-cycles'},{'name': 'AddDeponsesComponent', 'selector': 'app-add-deponses'},{'name': 'AddGroupesComponent', 'selector': 'app-add-groupes'},{'name': 'AddLevelsComponent', 'selector': 'app-add-levels'},{'name': 'AddMatiersComponent', 'selector': 'app-add-matiers'},{'name': 'AddPaiementStudentsComponent', 'selector': 'app-add-paiement-students'},{'name': 'AddPaiementTeachersComponent', 'selector': 'app-add-paiement-teachers'},{'name': 'AddRappelsComponent', 'selector': 'app-add-rappels'},{'name': 'AddSchoolsComponent', 'selector': 'app-add-schools'},{'name': 'AddStudentsComponent', 'selector': 'app-add-students'},{'name': 'AddTeachersComponent', 'selector': 'app-add-teachers'},{'name': 'AddTypeDeponsesComponent', 'selector': 'app-add-type-deponses'},{'name': 'AddUsersComponent', 'selector': 'app-add-users'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'EditAbsStudentComponent', 'selector': 'app-edit-abs-student'},{'name': 'EditAbsTeachersComponent', 'selector': 'app-edit-abs-teachers'},{'name': 'EditAffectStudentComponent', 'selector': 'app-edit-affect-student'},{'name': 'EditCaissesComponent', 'selector': 'app-edit-caisses'},{'name': 'EditCreditsComponent', 'selector': 'app-edit-credits'},{'name': 'EditCyclesComponent', 'selector': 'app-edit-cycles'},{'name': 'EditDeponsesComponent', 'selector': 'app-edit-deponses'},{'name': 'EditGroupesComponent', 'selector': 'app-edit-groupes'},{'name': 'EditLevelsComponent', 'selector': 'app-edit-levels'},{'name': 'EditMatiersComponent', 'selector': 'app-edit-matiers'},{'name': 'EditPaiementStudentsComponent', 'selector': 'app-edit-paiement-students'},{'name': 'EditPaiementTeachersComponent', 'selector': 'app-edit-paiement-teachers'},{'name': 'EditPasswordComponent', 'selector': 'app-edit-password'},{'name': 'EditRappelsComponent', 'selector': 'app-edit-rappels'},{'name': 'EditSchoolsComponent', 'selector': 'app-edit-schools'},{'name': 'EditStudentsComponent', 'selector': 'app-edit-students'},{'name': 'EditTeachersComponent', 'selector': 'app-edit-teachers'},{'name': 'EditTypeDeponsesComponent', 'selector': 'app-edit-type-deponses'},{'name': 'EditUsersComponent', 'selector': 'app-edit-users'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HistoricPaiementStudentsComponent', 'selector': 'app-historic-paiement-students'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'IncompletPaiementComponent', 'selector': 'app-incomplet-paiement'},{'name': 'IndexAbsStudentComponent', 'selector': 'app-index-abs-student'},{'name': 'IndexAbsTeachersComponent', 'selector': 'app-index-abs-teachers'},{'name': 'IndexAffectStudentComponent', 'selector': 'app-index-affect-student'},{'name': 'IndexCaissesComponent', 'selector': 'app-index-caisses'},{'name': 'IndexCreditsComponent', 'selector': 'app-index-credits'},{'name': 'IndexCyclesComponent', 'selector': 'app-index-cycles'},{'name': 'IndexDeponsesComponent', 'selector': 'app-index-deponses'},{'name': 'IndexGroupesComponent', 'selector': 'app-index-groupes'},{'name': 'IndexLevelsComponent', 'selector': 'app-index-levels'},{'name': 'IndexMatiersComponent', 'selector': 'app-index-matiers'},{'name': 'IndexPaiementStudentsComponent', 'selector': 'app-index-paiement-students'},{'name': 'IndexPaiementTeachersComponent', 'selector': 'app-index-paiement-teachers'},{'name': 'IndexRappelsComponent', 'selector': 'app-index-rappels'},{'name': 'IndexSchoolsComponent', 'selector': 'app-index-schools'},{'name': 'IndexStudentsComponent', 'selector': 'app-index-students'},{'name': 'IndexTeachersComponent', 'selector': 'app-index-teachers'},{'name': 'IndexTypeDeponsesComponent', 'selector': 'app-index-type-deponses'},{'name': 'IndexUsersComponent', 'selector': 'app-index-users'},{'name': 'NavComponent', 'selector': 'app-nav'},{'name': 'PageNotFoundComponent', 'selector': 'app-page-not-found'},{'name': 'ReceiptPaiementStudentsComponent', 'selector': 'app-receipt-paiement-students'},{'name': 'RetardPaiementComponent', 'selector': 'app-retard-paiement'},{'name': 'SigninComponent', 'selector': 'app-signin'},{'name': 'SignupComponent', 'selector': 'app-signup'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'EditStudentsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'EditStudentsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,7 +1,7 @@
-import { Shared } from './shared.model';
+import { SharedModule } from './shared.model';
 
 describe('Shared', () => {
   it('should create an instance', () => {
-    expect(new Shared()).toBeTruthy();
+    expect(new SharedModule()).toBeTruthy();
   });
 });

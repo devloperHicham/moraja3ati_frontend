@@ -1,0 +1,691 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  IncompletPaiementComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/alert/incomplet-paiement/incomplet-paiement.component.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-incomplet-paiement</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="../modules/SharedModule.html" target="_self" >SharedModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./incomplet-paiement.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./incomplet-paiement.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#dtOptions" >dtOptions</a>
+                            </li>
+                            <li>
+                                <a href="#paiement" >paiement</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#getdata" >getdata</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(alertService: <a href="../injectables/AlertService.html" target="_self">AlertService</a>, configService: <a href="../injectables/ConfigService.html" target="_self">ConfigService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/alert/incomplet-paiement/incomplet-paiement.component.ts:17</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>alertService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AlertService.html" target="_self" >AlertService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>configService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ConfigService.html" target="_self" >ConfigService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getdata"></a>
+                    <span class="name">
+                        <span ><b>getdata</b></span>
+                        <a href="#getdata"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getdata()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">src/app/components/alert/incomplet-paiement/incomplet-paiement.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="21"
+                                    class="link-to-prism">src/app/components/alert/incomplet-paiement/incomplet-paiement.component.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dtOptions"></a>
+                    <span class="name">
+                        <span ><b>dtOptions</b></span>
+                        <a href="#dtOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/alert/incomplet-paiement/incomplet-paiement.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paiement"></a>
+                    <span class="name">
+                        <span ><b>paiement</b></span>
+                        <a href="#paiement"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/alert/incomplet-paiement/incomplet-paiement.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import Swal from &#x27;sweetalert2&#x27;;
+import { SharedModule } from &#x27;../../../share/shared.model&#x27;;
+import DataTable from &#x27;datatables.net-dt&#x27;;
+import { ConfigService } from &#x27;../../../services/config.service&#x27;;
+import { AlertService } from &#x27;../../../services/alert.service&#x27;;
+
+@Component({
+  selector: &#x27;app-incomplet-paiement&#x27;,
+  standalone: true,
+  imports: [SharedModule],
+  templateUrl: &#x27;./incomplet-paiement.component.html&#x27;,
+  styleUrl: &#x27;./incomplet-paiement.component.css&#x27;
+})
+export class IncompletPaiementComponent {
+  paiement: any &#x3D; [];
+  dtOptions: any &#x3D; {};
+
+  constructor(private alertService: AlertService, private configService: ConfigService) { }
+
+  ngOnInit(): void {
+    this.getdata();
+  }
+
+  getdata() {
+    this.alertService.getIncompletPaiement().subscribe((data: any) &#x3D;&gt; {
+      this.paiement &#x3D; data.data;
+      if (this.paiement &amp;&amp; this.paiement.length &gt; 0) { // Check if data exists
+        setTimeout(() &#x3D;&gt; {
+          new DataTable(&#x27;#datatables&#x27;, {
+            pagingType: &#x27;full_numbers&#x27;,
+            pageLength: 15,
+            processing: true,
+            lengthMenu: [15, 30, 45],
+            order: [[1, &quot;desc&quot;]]
+          });
+        }, 1)
+      }
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!--**********************************
+            Content body start
+        ***********************************--&gt;
+&lt;!-- Row --&gt;
+&lt;div class&#x3D;&quot;page-wrapper&quot;&gt;
+    &lt;div class&#x3D;&quot;content container-fluid&quot;&gt;
+
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+            &lt;div class&#x3D;&quot;col-md-9&quot;&gt;
+                &lt;h3 class&#x3D;&quot;card-title&quot;&gt;&lt;strong&gt;Liste des paiements incomplets&lt;/strong&gt;&lt;/h3&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+            &lt;div class&#x3D;&quot;col-sm-12&quot;&gt;
+                &lt;div class&#x3D;&quot;card ui-data-table&quot;&gt;
+                    &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                        &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+                            &lt;table id&#x3D;&quot;datatables&quot; class&#x3D;&quot;datatable table table-stripped&quot;&gt;
+                                &lt;thead&gt;
+                                    &lt;tr class&#x3D;&quot;table-info&quot;&gt;
+                                        &lt;th style&#x3D;&quot;text-align: center;&quot;&gt;&lt;strong&gt;Mois&lt;/strong&gt;&lt;/th&gt;
+                                        &lt;th style&#x3D;&quot;text-align: center;&quot;&gt;&lt;strong&gt;Nom et Prénom&lt;/strong&gt;&lt;/th&gt;
+                                        &lt;th style&#x3D;&quot;text-align: center;&quot;&gt;&lt;strong&gt;Niveau&lt;/strong&gt;&lt;/th&gt;
+                                        &lt;th style&#x3D;&quot;text-align: center;&quot;&gt;&lt;strong&gt;Montant Net&lt;/strong&gt;&lt;/th&gt;
+                                        &lt;th style&#x3D;&quot;text-align: center;&quot;&gt;&lt;strong&gt;Montant reçu&lt;/strong&gt;&lt;/th&gt;
+                                        &lt;th style&#x3D;&quot;text-align: center;&quot;&gt;&lt;strong&gt;Reste à payer&lt;/strong&gt;&lt;/th&gt;
+                                        &lt;th style&#x3D;&quot;width:5%;&quot;&gt;&lt;strong&gt;Action&lt;/strong&gt;&lt;/th&gt;
+                                    &lt;/tr&gt;
+                                &lt;/thead&gt;
+                                &lt;tbody&gt;
+                                    &lt;tr *ngFor&#x3D;&quot;let data of paiement; let i &#x3D; index&quot;&gt;
+                                        &lt;td style&#x3D;&quot;text-align: center;color: black;&quot;&gt;
+                                            &lt;strong&gt;{{data.month_name}}&lt;/strong&gt;&lt;/td&gt;
+                                        &lt;td style&#x3D;&quot;text-align: center;color: black;&quot;&gt;
+                                            &lt;strong&gt;{{data.student_name}}&lt;/strong&gt;&lt;/td&gt;
+                                        &lt;td style&#x3D;&quot;text-align: center;color: black;&quot;&gt;
+                                            &lt;strong&gt;{{data.level_name}}&lt;/strong&gt;&lt;/td&gt;
+                                        &lt;td style&#x3D;&quot;text-align: center;color: black;&quot;&gt;&lt;strong&gt;{{data.price_net}}&lt;/strong&gt;
+                                        &lt;/td&gt;
+                                        &lt;td style&#x3D;&quot;text-align: center;color: black;&quot;&gt;&lt;strong&gt;{{data.price_get}}&lt;/strong&gt;
+                                        &lt;/td&gt;
+                                        &lt;td style&#x3D;&quot;text-align: center;color: black;&quot;&gt;
+                                            &lt;strong&gt;{{data.price_reste}}&lt;/strong&gt;&lt;/td&gt;
+                                        &lt;td&gt;
+                                            &lt;div class&#x3D;&quot;d-flex&quot; style&#x3D;&quot;width:30px;&quot;&gt;
+                                                &lt;a routerLink&#x3D;&quot;/paiement-students/{{ data.student_id }}&quot;
+                                                    routerLinkActive&#x3D;&quot;active&quot;
+                                                    class&#x3D;&quot;btn btn-info shadow btn-sm sharp me-1&quot;&gt;
+                                                    &lt;i class&#x3D;&quot;fa fa-eye&quot;&gt;&lt;/i&gt;
+                                                &lt;/a&gt;
+                                            &lt;/div&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                &lt;/tbody&gt;
+                            &lt;/table&gt;
+                            &lt;div class&#x3D;&quot;card&quot; *ngIf&#x3D;&quot;paiement.length &#x3D;&#x3D; 0&quot;&gt;
+                                &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                                    &lt;div class&#x3D;&quot;col-md-12&quot; style&#x3D;&quot;text-align: center;&quot;&gt;
+                                        &lt;p&gt;
+                                            pas de données disponibles
+                                        &lt;/p&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;!--/column--&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;!--**********************************
+            Content body end
+        ***********************************--&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!--**********************************            Content body start        ***********************************--><!-- Row --><div class="page-wrapper">    <div class="content container-fluid">        <div class="row">            <div class="col-md-9">                <h3 class="card-title"><strong>Liste des paiements incomplets</strong></h3>            </div>        </div>        <div class="row">            <div class="col-sm-12">                <div class="card ui-data-table">                    <div class="card-body">                        <div class="table-responsive">                            <table id="datatables" class="datatable table table-stripped">                                <thead>                                    <tr class="table-info">                                        <th style="text-align: center;"><strong>Mois</strong></th>                                        <th style="text-align: center;"><strong>Nom et Prénom</strong></th>                                        <th style="text-align: center;"><strong>Niveau</strong></th>                                        <th style="text-align: center;"><strong>Montant Net</strong></th>                                        <th style="text-align: center;"><strong>Montant reçu</strong></th>                                        <th style="text-align: center;"><strong>Reste à payer</strong></th>                                        <th style="width:5%;"><strong>Action</strong></th>                                    </tr>                                </thead>                                <tbody>                                    <tr *ngFor="let data of paiement; let i = index">                                        <td style="text-align: center;color: black;">                                            <strong>{{data.month_name}}</strong></td>                                        <td style="text-align: center;color: black;">                                            <strong>{{data.student_name}}</strong></td>                                        <td style="text-align: center;color: black;">                                            <strong>{{data.level_name}}</strong></td>                                        <td style="text-align: center;color: black;"><strong>{{data.price_net}}</strong>                                        </td>                                        <td style="text-align: center;color: black;"><strong>{{data.price_get}}</strong>                                        </td>                                        <td style="text-align: center;color: black;">                                            <strong>{{data.price_reste}}</strong></td>                                        <td>                                            <div class="d-flex" style="width:30px;">                                                <a routerLink="/paiement-students/{{ data.student_id }}"                                                    routerLinkActive="active"                                                    class="btn btn-info shadow btn-sm sharp me-1">                                                    <i class="fa fa-eye"></i>                                                </a>                                            </div>                                        </td>                                    </tr>                                </tbody>                            </table>                            <div class="card" *ngIf="paiement.length == 0">                                <div class="card-body">                                    <div class="col-md-12" style="text-align: center;">                                        <p>                                            pas de données disponibles                                        </p>                                    </div>                                </div>                            </div>                        </div>                    </div>                    <!--/column-->                </div>            </div>        </div>    </div></div><!--**********************************            Content body end        ***********************************--></div>'
+    var COMPONENTS = [{'name': 'AddAbsStudentComponent', 'selector': 'app-add-abs-student'},{'name': 'AddAbsTeachersComponent', 'selector': 'app-add-abs-teachers'},{'name': 'AddAffectStudentComponent', 'selector': 'app-add-affect-student'},{'name': 'AddCaissesComponent', 'selector': 'app-add-caisses'},{'name': 'AddCreditsComponent', 'selector': 'app-add-credits'},{'name': 'AddCyclesComponent', 'selector': 'app-add-cycles'},{'name': 'AddDeponsesComponent', 'selector': 'app-add-deponses'},{'name': 'AddGroupesComponent', 'selector': 'app-add-groupes'},{'name': 'AddLevelsComponent', 'selector': 'app-add-levels'},{'name': 'AddMatiersComponent', 'selector': 'app-add-matiers'},{'name': 'AddPaiementStudentsComponent', 'selector': 'app-add-paiement-students'},{'name': 'AddPaiementTeachersComponent', 'selector': 'app-add-paiement-teachers'},{'name': 'AddRappelsComponent', 'selector': 'app-add-rappels'},{'name': 'AddSchoolsComponent', 'selector': 'app-add-schools'},{'name': 'AddStudentsComponent', 'selector': 'app-add-students'},{'name': 'AddTeachersComponent', 'selector': 'app-add-teachers'},{'name': 'AddTypeDeponsesComponent', 'selector': 'app-add-type-deponses'},{'name': 'AddUsersComponent', 'selector': 'app-add-users'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'EditAbsStudentComponent', 'selector': 'app-edit-abs-student'},{'name': 'EditAbsTeachersComponent', 'selector': 'app-edit-abs-teachers'},{'name': 'EditAffectStudentComponent', 'selector': 'app-edit-affect-student'},{'name': 'EditCaissesComponent', 'selector': 'app-edit-caisses'},{'name': 'EditCreditsComponent', 'selector': 'app-edit-credits'},{'name': 'EditCyclesComponent', 'selector': 'app-edit-cycles'},{'name': 'EditDeponsesComponent', 'selector': 'app-edit-deponses'},{'name': 'EditGroupesComponent', 'selector': 'app-edit-groupes'},{'name': 'EditLevelsComponent', 'selector': 'app-edit-levels'},{'name': 'EditMatiersComponent', 'selector': 'app-edit-matiers'},{'name': 'EditPaiementStudentsComponent', 'selector': 'app-edit-paiement-students'},{'name': 'EditPaiementTeachersComponent', 'selector': 'app-edit-paiement-teachers'},{'name': 'EditPasswordComponent', 'selector': 'app-edit-password'},{'name': 'EditRappelsComponent', 'selector': 'app-edit-rappels'},{'name': 'EditSchoolsComponent', 'selector': 'app-edit-schools'},{'name': 'EditStudentsComponent', 'selector': 'app-edit-students'},{'name': 'EditTeachersComponent', 'selector': 'app-edit-teachers'},{'name': 'EditTypeDeponsesComponent', 'selector': 'app-edit-type-deponses'},{'name': 'EditUsersComponent', 'selector': 'app-edit-users'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HistoricPaiementStudentsComponent', 'selector': 'app-historic-paiement-students'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'IncompletPaiementComponent', 'selector': 'app-incomplet-paiement'},{'name': 'IndexAbsStudentComponent', 'selector': 'app-index-abs-student'},{'name': 'IndexAbsTeachersComponent', 'selector': 'app-index-abs-teachers'},{'name': 'IndexAffectStudentComponent', 'selector': 'app-index-affect-student'},{'name': 'IndexCaissesComponent', 'selector': 'app-index-caisses'},{'name': 'IndexCreditsComponent', 'selector': 'app-index-credits'},{'name': 'IndexCyclesComponent', 'selector': 'app-index-cycles'},{'name': 'IndexDeponsesComponent', 'selector': 'app-index-deponses'},{'name': 'IndexGroupesComponent', 'selector': 'app-index-groupes'},{'name': 'IndexLevelsComponent', 'selector': 'app-index-levels'},{'name': 'IndexMatiersComponent', 'selector': 'app-index-matiers'},{'name': 'IndexPaiementStudentsComponent', 'selector': 'app-index-paiement-students'},{'name': 'IndexPaiementTeachersComponent', 'selector': 'app-index-paiement-teachers'},{'name': 'IndexRappelsComponent', 'selector': 'app-index-rappels'},{'name': 'IndexSchoolsComponent', 'selector': 'app-index-schools'},{'name': 'IndexStudentsComponent', 'selector': 'app-index-students'},{'name': 'IndexTeachersComponent', 'selector': 'app-index-teachers'},{'name': 'IndexTypeDeponsesComponent', 'selector': 'app-index-type-deponses'},{'name': 'IndexUsersComponent', 'selector': 'app-index-users'},{'name': 'NavComponent', 'selector': 'app-nav'},{'name': 'PageNotFoundComponent', 'selector': 'app-page-not-found'},{'name': 'ReceiptPaiementStudentsComponent', 'selector': 'app-receipt-paiement-students'},{'name': 'RetardPaiementComponent', 'selector': 'app-retard-paiement'},{'name': 'SigninComponent', 'selector': 'app-signin'},{'name': 'SignupComponent', 'selector': 'app-signup'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'IncompletPaiementComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'IncompletPaiementComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,819 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  EditMatiersComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-edit-matiers</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="../modules/SharedModule.html" target="_self" >SharedModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./edit-matiers.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./edit-matiers.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <a href="#submitted" >submitted</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#getData" >getData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#submit" >submit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#f" >f</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(fb: FormBuilder, configService: <a href="../injectables/ConfigService.html" target="_self">ConfigService</a>, matiereService: <a href="../injectables/MatiereService.html" target="_self">MatiereService</a>, actRoute: ActivatedRoute, router: Router, spinner: NgxSpinnerService)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:19</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                    <code>FormBuilder</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>configService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ConfigService.html" target="_self" >ConfigService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>matiereService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MatiereService.html" target="_self" >MatiereService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>actRoute</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>spinner</td>
+                                                  
+                                                        <td>
+                                                                    <code>NgxSpinnerService</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getData"></a>
+                    <span class="name">
+                        <span ><b>getData</b></span>
+                        <a href="#getData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitted"></a>
+                    <span class="name">
+                        <span ><b>submitted</b></span>
+                        <a href="#submitted"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="f"></a>
+                        <span class="name"><b>f</b><a href="#f"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>f()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/modules/settings/matiers/edit-matiers/edit-matiers.component.ts:31</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { FormBuilder, FormControl, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import Swal from &#x27;sweetalert2&#x27;;
+import { MatiereService } from &#x27;../../services/matiere.service&#x27;;
+import { SharedModule } from &#x27;../../../../share/shared.model&#x27;;
+import { NgxSpinnerService } from &#x27;ngx-spinner&#x27;;
+import { ConfigService } from &#x27;../../../../services/config.service&#x27;;
+
+@Component({
+  selector: &#x27;app-edit-matiers&#x27;,
+  standalone: true,
+  imports: [SharedModule],
+  templateUrl: &#x27;./edit-matiers.component.html&#x27;,
+  styleUrl: &#x27;./edit-matiers.component.css&#x27;
+})
+export class EditMatiersComponent {
+  form!: FormGroup;
+  submitted &#x3D; false;
+
+  constructor(private fb: FormBuilder, private configService: ConfigService, private matiereService: MatiereService, private actRoute: ActivatedRoute, private router: Router, private spinner: NgxSpinnerService) { }
+
+  ngOnInit(): void {
+    this.getData(); //this for display data
+    this.form &#x3D; this.fb.group({
+      name: new FormControl(&#x27;&#x27;, [Validators.required, Validators.pattern(&quot;^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{4,45})$&quot;)]),
+      abr_name: new FormControl(&#x27;&#x27;, [Validators.required, Validators.pattern(&quot;^([a-zA-ZêéèëàöÉÈÊÀÖËç\ ]{2,4})$&quot;)])
+    });
+  }
+  //@return response()
+  get f() {
+    return this.form.controls;
+  }
+  getData() {
+    let id &#x3D; this.actRoute.snapshot.paramMap.get(&#x27;id&#x27;);
+    this.matiereService.show(id).subscribe((data) &#x3D;&gt; {
+      this.form.setValue({
+        name: data.data[&#x27;name&#x27;],
+        abr_name: data.data[&#x27;abr_name&#x27;]
+      });
+    });
+  }
+  //set data to insert in database
+  submit() {
+    this.submitted &#x3D; true;
+    if (!this.form.valid) {
+      return false;
+    } else {
+      let id &#x3D; this.actRoute.snapshot.paramMap.get(&#x27;id&#x27;);
+      this.spinner.show();/** spinner starts on init */
+      return this.matiereService.update(id, this.form.value).subscribe((res: any) &#x3D;&gt; {
+        if (res &#x3D;&#x3D; 500) {
+          this.configService.showErrorAlert(&#x27;Erreur Les données ne sont pas enregistrées&#x27;);
+        }
+        if (res &#x3D;&#x3D; 404) {
+          this.configService.showErrorAlert(&#x27;Error verifier type de la saise ou Déja exist&#x27;);
+        }
+        if (res &#x3D;&#x3D; 200) {
+          this.configService.showSuccessAlert(&#x27;La modification avec enregistrement effectuée.&#x27;);
+          //this route for go back to index after insert data
+          this.router.navigateByUrl(&#x27;matiers&#x27;);
+        }
+      })
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;main-content&quot;&gt;
+    &lt;div class&#x3D;&quot;content-overlay&quot;&gt;&lt;/div&gt;
+    &lt;div class&#x3D;&quot;content-wrapper&quot;&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+            &lt;div class&#x3D;&quot;col-12&quot;&gt;
+                &lt;div class&#x3D;&quot;card&quot;&gt;
+                    &lt;div class&#x3D;&quot;card-header&quot;&gt;
+                        &lt;h4 class&#x3D;&quot;card-title&quot; style&#x3D;&quot;color:blue&quot;&gt;&lt;u&gt;Modifier le Matière&lt;/u&gt;&lt;/h4&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;card-content&quot;&gt;
+                        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                            &lt;form [formGroup]&#x3D;&quot;form&quot; (ngSubmit)&#x3D;&quot;submit()&quot;&gt;
+                                &lt;div class&#x3D;&quot;row&quot;&gt;
+                                    &lt;div class&#x3D;&quot;col-md-8 form-group mb-3&quot;&gt;
+                                        &lt;label for&#x3D;&quot;name&quot;&gt;Désignation &lt;span style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                        &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;name&quot;
+                                            placeholder&#x3D;&quot;Entrez votre Désignation&quot; name&#x3D;&quot;name&quot; required
+                                            formControlName&#x3D;&quot;name&quot;&gt;
+                                        &lt;!-- error --&gt;
+                                        &lt;div class&#x3D;&quot;text-danger&quot; *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;name&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                            Désignation est obligatoire!
+                                        &lt;/div&gt;
+                                        &lt;div class&#x3D;&quot;text-danger&quot;
+                                            *ngIf&#x3D;&quot;f[&#x27;name&#x27;].invalid &amp;&amp; f[&#x27;name&#x27;].errors?.[&#x27;pattern&#x27;]&quot;&gt;
+                                            Désignation non valide Example(la Créche).
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                    &lt;div class&#x3D;&quot;col-md-8 form-group mb-3&quot;&gt;
+                                        &lt;label for&#x3D;&quot;abr_name&quot;&gt;Abréviation matière &lt;span
+                                                style&#x3D;&quot;color:red;&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                                        &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-rounded&quot; id&#x3D;&quot;abr_name&quot;
+                                            placeholder&#x3D;&quot;Entrez votre Abréviation matière&quot; name&#x3D;&quot;abr_name&quot; required
+                                            formControlName&#x3D;&quot;abr_name&quot;&gt;
+                                        &lt;!-- error --&gt;
+                                        &lt;div class&#x3D;&quot;text-danger&quot;
+                                            *ngIf&#x3D;&quot;submitted &amp;&amp; f[&#x27;abr_name&#x27;].errors?.[&#x27;required&#x27;]&quot;&gt;
+                                            Abréviation matière est obligatoire?
+                                        &lt;/div&gt;
+                                        &lt;div class&#x3D;&quot;text-danger&quot;
+                                            *ngIf&#x3D;&quot;f[&#x27;abr_name&#x27;].invalid &amp;&amp; f[&#x27;abr_name&#x27;].errors?.[&#x27;pattern&#x27;]&quot;&gt;
+                                            Abréviation non valide Max 4 lettre Example(TS).
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                    &lt;div class&#x3D;&quot;col-md-12&quot; style&#x3D;&quot;text-align: center;&quot;&gt;
+                                        &lt;br&gt;&lt;button class&#x3D;&quot;btn btn-info&quot; [disabled]&#x3D;&quot;form.invalid&quot;&gt;ENREGISTRER&lt;/button&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/form&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!--**********************************
+            Content body end
+        ***********************************--&gt;
+    &lt;ngx-spinner bdColor&#x3D;&quot;rgba(51,51,51,0.8)&quot; size&#x3D;&quot;large&quot; color&#x3D;&quot;#fff&quot; type&#x3D;&quot;ball-scale-multiple&quot;&gt;
+        &lt;p style&#x3D;&quot;font-size: 20px; color: white&quot;&gt;Loading...&lt;/p&gt;
+    &lt;/ngx-spinner&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="main-content">    <div class="content-overlay"></div>    <div class="content-wrapper">        <div class="row">            <div class="col-12">                <div class="card">                    <div class="card-header">                        <h4 class="card-title" style="color:blue"><u>Modifier le Matière</u></h4>                    </div>                    <div class="card-content">                        <div class="card-body">                            <form [formGroup]="form" (ngSubmit)="submit()">                                <div class="row">                                    <div class="col-md-8 form-group mb-3">                                        <label for="name">Désignation <span style="color:red;">*</span></label>                                        <input type="text" class="form-control form-control-rounded" id="name"                                            placeholder="Entrez votre Désignation" name="name" required                                            formControlName="name">                                        <!-- error -->                                        <div class="text-danger" *ngIf="submitted && f[\'name\'].errors?.[\'required\']">                                            Désignation est obligatoire!                                        </div>                                        <div class="text-danger"                                            *ngIf="f[\'name\'].invalid && f[\'name\'].errors?.[\'pattern\']">                                            Désignation non valide Example(la Créche).                                        </div>                                    </div>                                    <div class="col-md-8 form-group mb-3">                                        <label for="abr_name">Abréviation matière <span                                                style="color:red;">*</span></label>                                        <input type="text" class="form-control form-control-rounded" id="abr_name"                                            placeholder="Entrez votre Abréviation matière" name="abr_name" required                                            formControlName="abr_name">                                        <!-- error -->                                        <div class="text-danger"                                            *ngIf="submitted && f[\'abr_name\'].errors?.[\'required\']">                                            Abréviation matière est obligatoire?                                        </div>                                        <div class="text-danger"                                            *ngIf="f[\'abr_name\'].invalid && f[\'abr_name\'].errors?.[\'pattern\']">                                            Abréviation non valide Max 4 lettre Example(TS).                                        </div>                                    </div>                                    <div class="col-md-12" style="text-align: center;">                                        <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>                                    </div>                                </div>                            </form>                        </div>                    </div>                </div>            </div>        </div>    </div>    <!--**********************************            Content body end        ***********************************-->    <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">        <p style="font-size: 20px; color: white">Loading...</p>    </ngx-spinner></div>'
+    var COMPONENTS = [{'name': 'AddAbsStudentComponent', 'selector': 'app-add-abs-student'},{'name': 'AddAbsTeachersComponent', 'selector': 'app-add-abs-teachers'},{'name': 'AddAffectStudentComponent', 'selector': 'app-add-affect-student'},{'name': 'AddCaissesComponent', 'selector': 'app-add-caisses'},{'name': 'AddCreditsComponent', 'selector': 'app-add-credits'},{'name': 'AddCyclesComponent', 'selector': 'app-add-cycles'},{'name': 'AddDeponsesComponent', 'selector': 'app-add-deponses'},{'name': 'AddGroupesComponent', 'selector': 'app-add-groupes'},{'name': 'AddLevelsComponent', 'selector': 'app-add-levels'},{'name': 'AddMatiersComponent', 'selector': 'app-add-matiers'},{'name': 'AddPaiementStudentsComponent', 'selector': 'app-add-paiement-students'},{'name': 'AddPaiementTeachersComponent', 'selector': 'app-add-paiement-teachers'},{'name': 'AddRappelsComponent', 'selector': 'app-add-rappels'},{'name': 'AddSchoolsComponent', 'selector': 'app-add-schools'},{'name': 'AddStudentsComponent', 'selector': 'app-add-students'},{'name': 'AddTeachersComponent', 'selector': 'app-add-teachers'},{'name': 'AddTypeDeponsesComponent', 'selector': 'app-add-type-deponses'},{'name': 'AddUsersComponent', 'selector': 'app-add-users'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'EditAbsStudentComponent', 'selector': 'app-edit-abs-student'},{'name': 'EditAbsTeachersComponent', 'selector': 'app-edit-abs-teachers'},{'name': 'EditAffectStudentComponent', 'selector': 'app-edit-affect-student'},{'name': 'EditCaissesComponent', 'selector': 'app-edit-caisses'},{'name': 'EditCreditsComponent', 'selector': 'app-edit-credits'},{'name': 'EditCyclesComponent', 'selector': 'app-edit-cycles'},{'name': 'EditDeponsesComponent', 'selector': 'app-edit-deponses'},{'name': 'EditGroupesComponent', 'selector': 'app-edit-groupes'},{'name': 'EditLevelsComponent', 'selector': 'app-edit-levels'},{'name': 'EditMatiersComponent', 'selector': 'app-edit-matiers'},{'name': 'EditPaiementStudentsComponent', 'selector': 'app-edit-paiement-students'},{'name': 'EditPaiementTeachersComponent', 'selector': 'app-edit-paiement-teachers'},{'name': 'EditPasswordComponent', 'selector': 'app-edit-password'},{'name': 'EditRappelsComponent', 'selector': 'app-edit-rappels'},{'name': 'EditSchoolsComponent', 'selector': 'app-edit-schools'},{'name': 'EditStudentsComponent', 'selector': 'app-edit-students'},{'name': 'EditTeachersComponent', 'selector': 'app-edit-teachers'},{'name': 'EditTypeDeponsesComponent', 'selector': 'app-edit-type-deponses'},{'name': 'EditUsersComponent', 'selector': 'app-edit-users'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HistoricPaiementStudentsComponent', 'selector': 'app-historic-paiement-students'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'IncompletPaiementComponent', 'selector': 'app-incomplet-paiement'},{'name': 'IndexAbsStudentComponent', 'selector': 'app-index-abs-student'},{'name': 'IndexAbsTeachersComponent', 'selector': 'app-index-abs-teachers'},{'name': 'IndexAffectStudentComponent', 'selector': 'app-index-affect-student'},{'name': 'IndexCaissesComponent', 'selector': 'app-index-caisses'},{'name': 'IndexCreditsComponent', 'selector': 'app-index-credits'},{'name': 'IndexCyclesComponent', 'selector': 'app-index-cycles'},{'name': 'IndexDeponsesComponent', 'selector': 'app-index-deponses'},{'name': 'IndexGroupesComponent', 'selector': 'app-index-groupes'},{'name': 'IndexLevelsComponent', 'selector': 'app-index-levels'},{'name': 'IndexMatiersComponent', 'selector': 'app-index-matiers'},{'name': 'IndexPaiementStudentsComponent', 'selector': 'app-index-paiement-students'},{'name': 'IndexPaiementTeachersComponent', 'selector': 'app-index-paiement-teachers'},{'name': 'IndexRappelsComponent', 'selector': 'app-index-rappels'},{'name': 'IndexSchoolsComponent', 'selector': 'app-index-schools'},{'name': 'IndexStudentsComponent', 'selector': 'app-index-students'},{'name': 'IndexTeachersComponent', 'selector': 'app-index-teachers'},{'name': 'IndexTypeDeponsesComponent', 'selector': 'app-index-type-deponses'},{'name': 'IndexUsersComponent', 'selector': 'app-index-users'},{'name': 'NavComponent', 'selector': 'app-nav'},{'name': 'PageNotFoundComponent', 'selector': 'app-page-not-found'},{'name': 'ReceiptPaiementStudentsComponent', 'selector': 'app-receipt-paiement-students'},{'name': 'RetardPaiementComponent', 'selector': 'app-retard-paiement'},{'name': 'SigninComponent', 'selector': 'app-signin'},{'name': 'SignupComponent', 'selector': 'app-signup'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'EditMatiersComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'EditMatiersComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
