@@ -24,7 +24,7 @@
     "@auth0/angular-jwt": "^5.2.0",
     "@canvasjs/angular-charts": "^1.2.0",
     "@canvasjs/charts": "^3.8.12",
-    "@ng-bootstrap/ng-bootstrap": "^17.0.0",
+    "@ng-bootstrap/ng-bootstrap": "^17.0.1",
     "angular-datatables": "^18.0.0",
     "datatables.net": "^2.1.4",
     "datatables.net-dt": "^2.1.4",
