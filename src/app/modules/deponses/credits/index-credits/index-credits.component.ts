@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { SharedModule } from '../../../../share/shared.model';
 import DataTable from 'datatables.net-dt';
@@ -12,7 +12,7 @@ import { CreditService } from '../../services/credit.service';
   templateUrl: './index-credits.component.html',
   styleUrl: './index-credits.component.css'
 })
-export class IndexCreditsComponent {
+export class IndexCreditsComponent implements OnInit {
   credits: any = [];
   dtOptions: any = {};
 

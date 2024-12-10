@@ -1,4 +1,4 @@
-export class Cycle {
-    id!: Number;
-    name!: String;
+export interface Cycle {
+    id: number;
+    name: string;
 }

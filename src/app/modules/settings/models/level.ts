@@ -1,6 +1,6 @@
-export class Level {
-    id!: Number;
-    name!: String;
-    cycle_name!: String;
-    cycle_id!: Number;
+export interface Level {
+    id: number;
+    name: string;
+    cycle_name: string;
+    cycle_id: number;
 }

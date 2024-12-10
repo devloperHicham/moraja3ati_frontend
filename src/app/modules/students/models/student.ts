@@ -1,17 +1,19 @@
-export class Student {
-    id!: Number; 
-    cycle_id!: Number;
-    level_id!: Number;
-    school_id!: Number;
-    price!: Number;
-    sexe!: Number;
-    code!: String;
-    date!: String;
-    phone!: String;
-    email!: String;
-    full_name!: String;
-    image!: String;
-    month_id!: String;
-    session_id!: Number;
-    active!: String;
+export interface Student {
+    id: number; 
+    cycle_id: number;
+    level_id: number;
+    school_id: number;
+    price: number;
+    sexe: number;
+    code: string;
+    date: string;
+    phone: string;
+    email: string;
+    full_name: string;
+    level_name: string;
+    image: string;
+    address: string;
+    month_id: string;
+    session_id: number;
+    active: number;
 }

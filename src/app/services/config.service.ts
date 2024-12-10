@@ -2,38 +2,81 @@ import { HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { of } from 'rxjs';
 
-const AUTH_API = 'http://localhost:8000/api/';
-const URL_FILE = 'http://localhost:8000/';
 const access_token = localStorage.getItem('access_token');
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ConfigService {
-  
-  public URL_API = 'http://localhost:8000/api/';
-  public URL_FILE = 'http://localhost:8000/';
+  public readonly URL_API = 'http://127.0.0.1:8001/api/';
+  public readonly URL_FILE = 'http://127.0.0.1:8001/';
 
-  constructor( private spinner: NgxSpinnerService) { }
+  public readonly ENDPOINTS = {
+    levels: 'levels',
+    groupes: 'groupes',
+    activeGroups: 'grp-active',
+    groupeLevels: 'groupes/{id}/level',
+    groupeTeachers: 'groupes/{id}/teacher',
+    matieres: 'matiers',
+    cycles: 'cycles',
+    schools: 'schools',
+    typeDeponse: 'type-depenses',
+    users: 'users',
+    alertRetardPaiement: 'alert-retard-paiement',
+    alertIncompletPaiement: 'alert-incomplet-paiement',
+    headerPaiementStudents: 'header-paiement-students',
+    home: 'home',
+    editPassword: 'edit-password',
+    credits: 'credits',
+    deponses: 'deponses',
+    absStudents: 'abs-students',
+    downloadAbsentStudents: 'download-absent-students',
+    affectStudents: 'affect-students',
+    caisses: 'caisses',
+    classes: 'classes',
+    paiementStudents: 'paiement-students',
+    rappels: 'rappels',
+    students: 'students',
+    grpLevels: 'grp-levels',
+    downloadRapportpaiementStudents: 'download-rapportpaiement-students',
+    downloadReceiptpaiementStudents: 'download-receiptpaiement-students',
+    receiptPaiementStudents: 'receipt-paiement-students',
+    deleteDetailpaiementStudents: 'delete-detailpaiement-students',
+    showDetailpaiementStudents: 'show-detailpaiement-students',
+    showRecupaiementStudents: 'show-recupaiement-students',
+    showNoactivepaiementStudents: 'show-noactivepaiement-students',
+    showPaiementStudents: 'show-paiement-students',
+    activePaiementStudents: 'active-paiement-students',
+    validePaiementStudents: 'valide-paiement-students/',
+    absTeachers: 'abs-teachers',
+    downloadAbsentTeachers: 'download-absent-teachers',
+    affectTeachers : 'affect-teachers',
+    teachers: 'teachers',
+    grpTeachers: 'grp-teachers',
+    grpLevel: 'grp-level',
+  };
+  constructor(private spinner: NgxSpinnerService) {}
 
   public httpOptions = {
-    headers: new HttpHeaders({ 
+    headers: new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + access_token,
-    })
+      Authorization: 'Bearer ' + access_token,
+    }),
   };
+
   public httpOptionLogins = {
-    headers: new HttpHeaders({ 
-      'Content-Type': 'application/json'
-    })
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
   };
- public httpOptionPdfs = {
+  public httpOptionPdfs = {
     headers: new HttpHeaders({
       'Content-Type': 'application/pdf',
-      'Authorization': 'Bearer ' + access_token
+      Authorization: 'Bearer ' + access_token,
     }),
-    responseType: 'blob' // Définissez responseType en dehors de headers
+    responseType: 'blob', // Définissez responseType en dehors de headers
   };
   public showErrorAlert(message: string): void {
     Swal.fire({
@@ -41,7 +84,7 @@ export class ConfigService {
       icon: 'error',
       title: message,
       showConfirmButton: false,
-      timer: 1500
+      timer: 1500,
     });
     this.spinner.hide();
   }
@@ -52,7 +95,7 @@ export class ConfigService {
       icon: 'success',
       title: message,
       showConfirmButton: false,
-      timer: 1500
+      timer: 1500,
     });
     this.spinner.hide();
   }
@@ -65,4 +108,10 @@ export class ConfigService {
     const day = String(today.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   }
+}
+
+// Move the handleError function outside of the ConfigService class
+export function handleError<T>(errorMessage: string, fallbackValue: T) {
+  console.error(errorMessage); // Optionally log the error to a remote service
+  return of(fallbackValue); // Return the fallback value
 }

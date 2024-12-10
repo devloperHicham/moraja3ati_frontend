@@ -3,57 +3,65 @@
         ***********************************-->
 <!-- Row -->
 <div class="page-wrapper">
-    <div class="content container-fluid">
-        <div class="row">
-            <div class="col-md-9">
-                <h3 class="card-title"><strong>Liste des Paiements traités aujourd'hui.</strong></h3>
-            </div>
-            <div class="col-md-3 text-md-end">
-                <!-- Button trigger modal -->
-                <button (click)="downloadRapport()" type="button" class="btn btn-dark btn-xs"><i class="fa fa-book">
-                    </i> &ensp;&ensp;&ensp;Rapport </button>
-            </div>
-        </div>
+  <div class="content container-fluid">
+    <div class="row">
+      <div class="col-md-9">
+        <h3 class="card-title">
+          <strong>Liste des Paiements traités aujourd'hui.</strong>
+        </h3>
+      </div>
+      <div class="col-md-3 text-md-end">
+        <!-- Button trigger modal -->
+        <button
+          (click)="downloadRapport()"
+          type="button"
+          class="btn btn-dark btn-xs"
+        >
+          <i class="fa fa-book"> </i> &ensp;&ensp;&ensp;Rapport
+        </button>
+      </div>
+    </div>
 
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card ui-data-table">
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="datatable table table-stripped">
-                                <thead>
-                                    <tr class="table-info">
-                                        <th><strong>Étudiant(e)</strong></th>
-                                        <th><strong>Niveau scolaire</strong></th>
-                                        <th><strong>Mois</strong></th>
-                                        <th><strong>Montant reçu</strong></th>
-                                        <th><strong>Reste à payer</strong></th>
-                                    </tr>
-                                </thead>
-                                <tbody *ngIf="paiements.length > 0">
-                                    <tr *ngFor="let data of paiements; let i = index">
-                                        <td>{{data.student_name}}</td>
-                                        <td>{{data.level_name}}</td>
-                                        <td>{{data.month_name}}</td>
-                                        <td>{{data.price_get}}</td>
-                                        <td>{{data.price_reste}}</td>
-                                </tbody>
-                            </table>
-                            <div class="card" *ngIf="paiements.length == 0">
-                                <div class="card-body">
-                                    <div class="col-md-12">
-                                        <p>
-                                            pas de données disponibles
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--/column-->
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card ui-data-table">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="datatable table table-stripped">
+                <thead>
+                  <tr class="table-info">
+                    <th><strong>Étudiant(e)</strong></th>
+                    <th><strong>Niveau scolaire</strong></th>
+                    <th><strong>Mois</strong></th>
+                    <th><strong>Montant reçu</strong></th>
+                    <th><strong>Reste à payer</strong></th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="payDetailStudent.length > 0">
+                  <tr *ngFor="let data of payDetailStudent; let i = index">
+                    <td>{{ data.student_name }}</td>
+                    <td>{{ data.level_name }}</td>
+                    <td>{{ data.month_name }}</td>
+                    <td>{{ data.price_get }}</td>
+                    <td>{{ data.price_reste }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="card" *ngIf="payDetailStudent.length === 0">
+                <div class="card-body">
+                  <div class="col-md-12">
+                    <p>pas de données disponibles</p>
+                  </div>
                 </div>
+              </div>
             </div>
+          </div>
+          <!--/column-->
         </div>
-        <!--**********************************
+      </div>
+    </div>
+    <!--**********************************
             Content body end
         ***********************************-->
+  </div>
+</div>

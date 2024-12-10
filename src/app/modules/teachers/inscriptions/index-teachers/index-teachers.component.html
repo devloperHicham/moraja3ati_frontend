@@ -39,11 +39,11 @@
                                         <td>{{ data.phone }}</td>
                                         <td>{{ data.email }}</td>
                                         <td>
-                                            <span class="badge light badge-success" *ngIf="data.active == 1">
+                                            <span class="badge light badge-success" *ngIf="data.active === 1">
                                                 <i class="fa fa-circle text-success me-1"></i>
                                                 Actif
                                             </span>
-                                            <span class="badge light badge-danger" *ngIf="data.active == 0">
+                                            <span class="badge light badge-danger" *ngIf="data.active === 0">
                                                 <i class="fa fa-circle text-danger me-1"></i>
                                                 Non actif
                                             </span>
@@ -64,7 +64,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="card" *ngIf="teachers.length == 0">
+                            <div class="card" *ngIf="teachers.length === 0">
                                 <div class="card-body">
                                     <div class="col-md-12">
                                         <p>

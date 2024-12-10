@@ -1,72 +1,110 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import Swal from 'sweetalert2';
+import { Subject, takeUntil } from 'rxjs';
 import { SharedModule } from '../../../../share/shared.model';
-import DataTable from 'datatables.net-dt';
 import { ConfigService } from '../../../../services/config.service';
 import { TypeDeponseService } from '../../services/type-deponse.service';
+import { TypeDeponse } from '../../models/type-deponse'; // Assuming a model for TypeDeponse
+import { Config } from 'datatables.net';
 
 @Component({
   selector: 'app-index-type-deponses',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './index-type-deponses.component.html',
-  styleUrl: './index-type-deponses.component.css'
+  styleUrls: ['./index-type-deponses.component.css'],
 })
-export class IndexTypeDeponsesComponent {
-  typeDeponses: any = [];
-  dtOptions: any = {};
+export class IndexTypeDeponsesComponent implements OnInit, OnDestroy {
+  typeDeponses: TypeDeponse[] = [];
+  dtOptions: Config = {};
+  loading = false;
+  private destroy$ = new Subject<void>();
 
-  constructor(private TypeDeponseService: TypeDeponseService, private configService:ConfigService) { }
+  constructor(
+    private typeDeponseService: TypeDeponseService,
+    private configService: ConfigService,
+  ) {}
 
   ngOnInit(): void {
-    this.getdata();
+    this.initializeDataTableOptions();
+    this.fetchTypeDeponses();
   }
 
-  getdata() {
-    this.TypeDeponseService.getAll().subscribe((data: any) => {
-      this.typeDeponses = data.data;
-      if (this.typeDeponses && this.typeDeponses.length > 0) { // Check if data exists
-        setTimeout(() => {
-          new DataTable('#datatables', {
-            pagingType: 'full_numbers',
-            pageLength: 15,
-            processing: true,
-            lengthMenu: [15, 30, 45],
-            order: [[1, "desc"]]
-          });
-        }, 1)
-      }
-    });
+  private initializeDataTableOptions(): void {
+    this.dtOptions = {
+      pagingType: 'full_numbers',
+      pageLength: 15,
+      processing: true,
+      lengthMenu: [15, 30, 45],
+      order: [[1, 'desc']],
+      language: {
+        search: 'Rechercher:',
+        lengthMenu: 'Afficher _MENU_ entrées',
+        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+        paginate: {
+          first: 'Premier',
+          last: 'Dernier',
+          next: 'Suivant',
+          previous: 'Précédent',
+        },
+      },
+    };
   }
-  delete(id: any, i: any) {
+
+  private fetchTypeDeponses(): void {
+    this.loading = true;
+    this.typeDeponseService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (typeDeponses: TypeDeponse[]) => {
+          this.typeDeponses = typeDeponses;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+          this.configService.showErrorAlert(
+            "Une erreur s'est produite lors du chargement des types de dépenses."
+          );
+        },
+      });
+  }
+
+  delete(id: number, index: number): void {
     Swal.fire({
       title: 'Etes-vous sûr de vouloir supprimer?',
-      icon: 'error',
+      icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non'
+      confirmButtonText: 'Oui, supprimer',
+      cancelButtonText: 'Annuler',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.TypeDeponseService.delete(id).subscribe((data: any) => {
-          if (data == 500) {
-            this.configService.showErrorAlert('Erreur Les données ne sont pas supprimé');
-          }
-          if (data == 600) {
-            this.configService.showErrorAlert('Les données déjà liées avec d\'autres');
-          }
-          if (data == 404) {
-            this.configService.showErrorAlert('les données pas trouvé.');
-          }
-          if (data == 200) {
-            // Remove the deleted row from the DataTable
-            this.typeDeponses.splice(i, 1);
-            this.configService.showSuccessAlert('La suppression avec enregistrement effectuée.');
-          }
-        });
+        this.typeDeponseService
+          .delete(id)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe({
+            next: (response) => {
+              if (response.success) {
+                this.typeDeponses.splice(index, 1);
+                this.configService.showSuccessAlert(response.message || 'Suppression réussie.');
+              } else {
+                this.configService.showErrorAlert(response.message || 'Une erreur s’est produite.');
+              }
+            },
+            error: () => {
+              this.configService.showErrorAlert(
+                'Une erreur est survenue lors de la suppression.'
+              );
+            },
+          });
       }
-    })
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
-

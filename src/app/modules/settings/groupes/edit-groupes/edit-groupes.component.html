@@ -1,160 +1,270 @@
 <div class="main-content">
-    <div class="content-overlay"></div>
-    <div class="content-wrapper">
-        <div class="row">
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title" style="color:blue"><u>Modifier le groupe </u></h4>
+  <div class="content-overlay"></div>
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title" style="color: blue">
+              <u>Modifier le groupe </u>
+            </h4>
+          </div>
+          <div class="card-content">
+            <div class="card-body">
+              <form [formGroup]="form" (ngSubmit)="submit()">
+                <div class="row">
+                  <!-- Name -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="name"
+                      >Désignation <span style="color: red">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control form-control-rounded"
+                      id="name"
+                      placeholder="Entrez votre Désignation"
+                      name="name"
+                      required
+                      formControlName="name"
+                    />
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['name'].errors?.['required']"
+                    >
+                      Désignation est obligatoire!
                     </div>
-                    <div class="card-content">
-                        <div class="card-body">
-                            <form [formGroup]="form" (ngSubmit)="submit()">
-                                <div class="row">
-                                    <!-- Name -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="name">Désignation <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control form-control-rounded" id="name"
-                                            placeholder="Entrez votre Désignation" name="name" required
-                                            formControlName="name">
-                                        <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['name'].errors?.['required']">
-                                            Désignation est obligatoire!
-                                        </div>
-                                        <div class="text-danger"
-                                            *ngIf="f['name'].invalid && f['name'].errors?.['pattern']">
-                                            Désignation non valide Example(MATH 7 A).
-                                        </div>
-                                    </div>
-                                    <!-- Paiement Type -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="paiement_type">type de Paiement <span
-                                                style="color:red;">*</span></label>
-                                        <select (change)="getDatatypePaiement($event)" name="paiement_type"
-                                            id="paiement_type" class="form-control form-control-rounded"
-                                            formControlName="paiement_type" required>
-                                            <option value="">--- Sélectionner ---</option>
-                                            <option value="1">Paiement par pourcentage</option>
-                                            <option value="2">Salaire mensuel</option>
-                                            <option value="3">Honoraires</option>
-                                            <option value="4">Rétribution différée</option>
-                                        </select>
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['paiement_type'].errors?.['required']">
-                                            Type de Paiement est obligatoire?
-                                        </div>
-                                    </div>
-                                    <!-- Cycle ID -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="cycle_id">Cycle <span style="color:red;">*</span></label>
-                                        <select (change)="getDataCycles($event)" name="cycle_id" id="cycle_id"
-                                            class="form-control form-control-rounded" formControlName="cycle_id"
-                                            required>
-                                            <option value="">--- Sélectionner ---</option>
-                                            <option *ngFor="let data of cycles" [value]="data.id">{{data.name}}</option>
-                                        </select>
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['cycle_id'].errors?.['required']">
-                                            Cycle est obligatoire?
-                                        </div>
-                                    </div>
-                                    <!-- Level ID -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="level_id">Niveau <span style="color:red;">*</span></label>
-                                        <select (change)="getDataLevels($event)" name="level_id" id="level_id"
-                                            class="form-control form-control-rounded" formControlName="level_id"
-                                            required>
-                                            <option value="">--- Sélectionner ---</option>
-                                            <option *ngFor="let data of levels" [value]="data.id">{{data.name}}</option>
-                                        </select>
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['level_id'].errors?.['required']">
-                                            Level est obligatoire?
-                                        </div>
-                                    </div>
-                                    <!-- Matiere ID -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="matiere_id">Matiere <span style="color:red;">*</span></label>
-                                        <select (change)="getDataMatiers($event)" name="matiere_id" id="matiere_id"
-                                            class="form-control form-control-rounded" formControlName="matiere_id"
-                                            required>
-                                            <option value="">--- Sélectionner ---</option>
-                                            <option *ngFor="let data of matiers" [value]="data.id">{{data.name}}
-                                            </option>
-                                            <!-- Add options dynamically from your data -->
-                                        </select>
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['matiere_id'].errors?.['required']">
-                                            Matiere est obligatoire?
-                                        </div>
-                                    </div>
-                                    <!-- Teacher ID -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="teacher_id">Teacher <span style="color:red;">*</span></label>
-                                        <select (change)="getDataTeachers($event)" name="teacher_id" id="teacher_id"
-                                            class="form-control form-control-rounded" formControlName="teacher_id"
-                                            required>
-                                            <option value="">--- Sélectionner ---</option>
-                                            <option *ngFor="let data of teachers" [value]="data.teacher_id">
-                                                {{data.teacher_name}}</option>
-                                        </select>
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['teacher_id'].errors?.['required']">
-                                            Teacher est obligatoire?
-                                        </div>
-                                    </div>
-                                    <!-- Number of Classes -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="nbr_seance">Nombre de séances <span
-                                                style="color:red;">*</span></label>
-                                        <input type="text" class="form-control form-control-rounded" id="nbr_seance"
-                                            placeholder="Entrez le Nombre de séances" name="nbr_seance" required
-                                            formControlName="nbr_seance">
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['nbr_seance'].errors?.['required']">
-                                            Nombre de séances est obligatoire!
-                                        </div>
-                                        <div class="text-danger"
-                                            *ngIf="f['nbr_seance'].invalid && f['nbr_seance'].errors?.['pattern']">
-                                            Nombre de séances non valide Example(6).
-                                        </div>
-                                    </div>
-                                    <!-- Price -->
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="price">Prix/(%) <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control form-control-rounded" id="price"
-                                            placeholder="Entrez le Prix ou le % " name="price" required
-                                            formControlName="price">
-                                        <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['price'].errors?.['required']">
-                                            le Prix ou le % est obligatoire!
-                                        </div>
-                                        <div class="text-danger"
-                                            *ngIf="f['price'].invalid && f['price'].errors?.['pattern']">
-                                            le Prix ou le % non valide Example(50).
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12" style="text-align: center;">
-                                        <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+                    <div
+                      class="text-danger"
+                      *ngIf="f['name'].invalid && f['name'].errors?.['pattern']"
+                    >
+                      Désignation non valide Example(MATH 7 A).
                     </div>
+                  </div>
+                  <!-- Paiement Type -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="paiement_type"
+                      >type de Paiement <span style="color: red">*</span></label
+                    >
+                    <select
+                      (change)="getDatatypePaiement($event)"
+                      name="paiement_type"
+                      id="paiement_type"
+                      class="form-control form-control-rounded"
+                      formControlName="paiement_type"
+                      required
+                    >
+                      <option value="">--- Sélectionner ---</option>
+                      <option value="1">Paiement par pourcentage</option>
+                      <option value="2">Salaire mensuel</option>
+                      <option value="3">Honoraires</option>
+                      <option value="4">Rétribution différée</option>
+                    </select>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        submitted && f['paiement_type'].errors?.['required']
+                      "
+                    >
+                      Type de Paiement est obligatoire?
+                    </div>
+                  </div>
+                  <!-- Cycle ID -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="cycle_id"
+                      >Cycle <span style="color: red">*</span></label
+                    >
+                    <select
+                      (change)="getDataCycles($event)"
+                      name="cycle_id"
+                      id="cycle_id"
+                      class="form-control form-control-rounded"
+                      formControlName="cycle_id"
+                      required
+                    >
+                      <option value="">--- Sélectionner ---</option>
+                      <option *ngFor="let data of cycles" [value]="data.id">
+                        {{ data.name }}
+                      </option>
+                    </select>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['cycle_id'].errors?.['required']"
+                    >
+                      Cycle est obligatoire?
+                    </div>
+                  </div>
+                  <!-- Level ID -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="level_id"
+                      >Niveau <span style="color: red">*</span></label
+                    >
+                    <select
+                      (change)="getDataLevels($event)"
+                      name="level_id"
+                      id="level_id"
+                      class="form-control form-control-rounded"
+                      formControlName="level_id"
+                      required
+                    >
+                      <option value="">--- Sélectionner ---</option>
+                      <option *ngFor="let data of levels" [value]="data.id">
+                        {{ data.name }}
+                      </option>
+                    </select>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['level_id'].errors?.['required']"
+                    >
+                      Level est obligatoire?
+                    </div>
+                  </div>
+                  <!-- Matiere ID -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="matiere_id"
+                      >Matiere <span style="color: red">*</span></label
+                    >
+                    <select
+                      (change)="getDataMatiers($event)"
+                      name="matiere_id"
+                      id="matiere_id"
+                      class="form-control form-control-rounded"
+                      formControlName="matiere_id"
+                      required
+                    >
+                      <option value="">--- Sélectionner ---</option>
+                      <option *ngFor="let data of matiers" [value]="data.id">
+                        {{ data.name }}
+                      </option>
+                      <!-- Add options dynamically from your data -->
+                    </select>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['matiere_id'].errors?.['required']"
+                    >
+                      Matiere est obligatoire?
+                    </div>
+                  </div>
+                  <!-- Teacher ID -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="teacher_id"
+                      >Teacher <span style="color: red">*</span></label
+                    >
+                    <select
+                      (change)="getDataTeachers($event)"
+                      name="teacher_id"
+                      id="teacher_id"
+                      class="form-control form-control-rounded"
+                      formControlName="teacher_id"
+                      required
+                    >
+                      <option value="">--- Sélectionner ---</option>
+                      <option
+                        *ngFor="let data of affectTeacher"
+                        [value]="data.teacher_id"
+                      >
+                        {{ data.teacher_name }}
+                      </option>
+                    </select>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['teacher_id'].errors?.['required']"
+                    >
+                      Teacher est obligatoire?
+                    </div>
+                  </div>
+                  <!-- Number of Classes -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="nbr_seance"
+                      >Nombre de séances
+                      <span style="color: red">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control form-control-rounded"
+                      id="nbr_seance"
+                      placeholder="Entrez le Nombre de séances"
+                      name="nbr_seance"
+                      required
+                      formControlName="nbr_seance"
+                    />
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['nbr_seance'].errors?.['required']"
+                    >
+                      Nombre de séances est obligatoire!
+                    </div>
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        f['nbr_seance'].invalid &&
+                        f['nbr_seance'].errors?.['pattern']
+                      "
+                    >
+                      Nombre de séances non valide Example(6).
+                    </div>
+                  </div>
+                  <!-- Price -->
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="price"
+                      >Prix/(%) <span style="color: red">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control form-control-rounded"
+                      id="price"
+                      placeholder="Entrez le Prix ou le % "
+                      name="price"
+                      required
+                      formControlName="price"
+                    />
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['price'].errors?.['required']"
+                    >
+                      le Prix ou le % est obligatoire!
+                    </div>
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        f['price'].invalid && f['price'].errors?.['pattern']
+                      "
+                    >
+                      le Prix ou le % non valide Example(50).
+                    </div>
+                  </div>
+                  <div class="col-md-12" style="text-align: center">
+                    <br /><button
+                      class="btn btn-info"
+                      [disabled]="form.invalid"
+                    >
+                      ENREGISTRER
+                    </button>
+                  </div>
                 </div>
+              </form>
             </div>
-
+          </div>
         </div>
+      </div>
     </div>
-    <!--**********************************
+  </div>
+  <!--**********************************
         Content body end
     ***********************************-->
-    <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-        <p style="font-size: 20px; color: white">Loading...</p>
-    </ngx-spinner>
+  <ngx-spinner
+    bdColor="rgba(51,51,51,0.8)"
+    size="large"
+    color="#fff"
+    type="ball-scale-multiple"
+  >
+    <p style="font-size: 20px; color: white">Loading...</p>
+  </ngx-spinner>
+</div>

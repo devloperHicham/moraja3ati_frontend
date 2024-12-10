@@ -1,6 +1,6 @@
-export class Matiere {
-    id!: Number;
-    name!: String;
-    abr_name!: String;  
-    checked!: boolean; 
+export interface Matiere {
+    id: number;
+    name: string;
+    abr_name: string | null;
+    checked:boolean;
 }

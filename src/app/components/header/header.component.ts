@@ -1,24 +1,26 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
 import { HeaderService } from '../../services/header.service';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Header } from '../../model/header';
+import { ConfigService } from '../../services/config.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  styleUrl: './header.component.css',
 })
-export class HeaderComponent {
-  
+export class HeaderComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly headerService = inject(HeaderService);
 
-  public retard_paiement !: number;
-  public incomplet_paiement !: number;
-  public total_paiement !: number;
+  public retard_paiement!: number;
+  public incomplet_paiement!: number;
+  public total_paiement!: number;
 
+  constructor(private configService: ConfigService) {}
   ngOnInit(): void {
     this.getData(); //this for display data
   }
@@ -26,12 +28,25 @@ export class HeaderComponent {
   logout(): void {
     this.authService.logout();
   }
-
-  getData() {
-    this.headerService.getAll().subscribe((data) => {
-      this.retard_paiement = data.data.retard_paiement;
-      this.incomplet_paiement = data.data.incomplet_paiement;
-      this.total_paiement = (data.data.incomplet_paiement + data.data.retard_paiement);
+  getData(): void {
+    this.headerService.getAll().subscribe({
+      next: (data: Header | null) => {
+        if (data) {
+          this.retard_paiement = data.retard_paiement || 0;
+          this.incomplet_paiement = data.incomplet_paiement || 0;
+          this.total_paiement = this.incomplet_paiement + this.retard_paiement;
+        } else {
+          // Si data est null, gérer le cas ici si nécessaire
+          this.retard_paiement = 0;
+          this.incomplet_paiement = 0;
+          this.total_paiement = 0;
+        }
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des donnes.',
+        );
+      },
     });
   }
 }

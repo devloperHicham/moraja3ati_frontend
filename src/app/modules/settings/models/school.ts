@@ -1,11 +1,11 @@
-export class School {
-    id!: Number;
-    name!: String;
-    abr_name!: String;   
-    phone!: String;
-    email!: String;
-    address!: String;
-    system!: Number;
-    website!: String;
-    active!: Number;
+export interface School {
+    id: number;
+    name: string;
+    abr_name: string;   
+    phone: string;
+    email: string;
+    address: string;
+    system: number;
+    website: string;
+    active: number;
 }

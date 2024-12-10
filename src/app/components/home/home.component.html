@@ -1,159 +1,230 @@
 <!-- BEGIN : Main Content-->
 <div class="main-content">
-    <div class="content-overlay"></div>
-    <div class="content-wrapper">
-        <!--Statistics cards Starts-->
-        <div class="row">
-            <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                <div class="card gradient-purple-love">
-                    <div class="card-content">
-                        <div class="card-body py-0">
-                            <div class="media pb-1">
-                                <div class="media-body white text-left">
-                                    <h3 class="font-large-1 white mb-0">{{ activeStudents }}</h3>
-                                    <span>Total Étudiants existants</span>
-                                </div>
-                                <div class="media-right white text-right">
-                                    <i class="icon-user-following font-large-1"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  <div class="content-overlay"></div>
+  <div class="content-wrapper">
+    <!--Statistics cards Starts-->
+    <div class="row">
+      <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+        <div class="card gradient-purple-love">
+          <div class="card-content">
+            <div class="card-body py-0">
+              <div class="media pb-1">
+                <div class="media-body white text-left">
+                  <h3 class="font-large-1 white mb-0">
+                    {{ dashboardData?.active }}
+                  </h3>
+                  <span>Total Étudiants existants</span>
                 </div>
-            </div>
-            <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                <div class="card gradient-ibiza-sunset">
-                    <div class="card-content">
-                        <div class="card-body py-0">
-                            <div class="media pb-1">
-                                <div class="media-body white text-left">
-                                    <h3 class="font-large-1 white mb-0"> {{ inactiveStudents }}</h3>
-                                    <span>Total Étudiants quittés</span>
-                                </div>
-                                <div class="media-right white text-right">
-                                    <i class="icon-user-unfollow font-large-1"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="media-right white text-right">
+                  <i class="icon-user-following font-large-1"></i>
                 </div>
+              </div>
             </div>
-            <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                <div class="card gradient-mint">
-                    <div class="card-content">
-                        <div class="card-body py-0">
-                            <div class="media pb-1">
-                                <div class="media-body white text-left">
-                                    <h3 class="font-large-1 white mb-0">{{ caisse }} DH</h3>
-                                    <span>La caisse</span>
-                                </div>
-                                <div class="media-right white text-right">
-                                    <i class="icon-wallet font-large-1"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                <div class="card gradient-king-yna">
-                    <div class="card-content">
-                        <div class="card-body py-0">
-                            <div class="media pb-1">
-                                <div class="media-body white text-left">
-                                    <h3 class="font-large-1 white mb-0"> {{ deponse }} DH</h3>
-                                    <span>Déponse</span>
-                                </div>
-                                <div class="media-right white text-right">
-                                    <i class="icon-basket-loaded font-large-1"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-        <!--affichage cards start-->
-        <!--    """"""""""""""""""""""""""""""""""""""""""" collapse levels  """"""""""""""""""""""""""""""""""""""  -->
-        <!--    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""  -->
-        <section id="icon-accordion">
-            <div class="row">
-                <div class="col-12 col-xl-6">
-                    <div class="card collapse-icon accordion-icon-rotate">
-                        <div class="accordion" id="accordionExample2">
-                            <div class="card-header">
-                                <h4 class="card-title" style="color: red;">Étudiants Existants au Centre par Niveau</h4>
-                            </div>
-                            <div class="card-body">
-                                <div *ngFor="let data of cycleActives; let i = index">
-                                    <div style="height:55px;" class="card-header border-bottom pb-3" id="headingactive{{i}}">
-                                        <a data-toggle="collapse" href="#collapse{{i}}active" aria-expanded="true"
-                                            aria-controls="accordion11" class="card-title">{{data.name}} (Nombre Total : {{data.total_students}} )</a>
-                                    </div>
-                                    <div id="collapse{{i}}active" class="collapse" aria-labelledby="'headingactive' + i"
-                                        data-parent="#accordionExample2">
-                                        <div style="height:20px;" *ngFor="let datas of data.levels;" class="card-body">{{datas.name}} (Total : {{datas.students_count}} )</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+        <div class="card gradient-ibiza-sunset">
+          <div class="card-content">
+            <div class="card-body py-0">
+              <div class="media pb-1">
+                <div class="media-body white text-left">
+                  <h3 class="font-large-1 white mb-0">
+                    {{ dashboardData?.inactive }}
+                  </h3>
+                  <span>Total Étudiants quittés</span>
                 </div>
-                <div class="col-12 col-xl-6">
-                    <div class="card collapse-icon accordion-icon-rotate">
-                        <div class="accordion" id="accordionExample3">
-                            <div class="card-header">
-                                <h5 class="card-title" style="color: red;">Étudiants Qui Ont Quitté le Centre par Niveau</h5>
-                            </div>
-                            <div class="card-body">
-                                <div *ngFor="let data of cycleInactives; let i = index">
-                                    <div style="height:55px;" class="card-header border-bottom pb-3" id="headinginactive{{i}}">
-                                        <a data-toggle="collapse" href="#collapse{{i}}inactive" aria-expanded="true"
-                                            aria-controls="accordion12" class="card-title">{{data.name}} (Nombre Total : {{data.total_students}} )</a>
-                                    </div>
-                                    <div id="collapse{{i}}inactive" class="collapse" aria-labelledby="'headinginactive' + i"
-                                        data-parent="#accordionExample3">
-                                        <div style="height:20px;" *ngFor="let datas of data.levels;" class="card-body"> {{datas.name}} (Total : {{datas.students_count}} )</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="media-right white text-right">
+                  <i class="icon-user-unfollow font-large-1"></i>
                 </div>
+              </div>
             </div>
-        </section>
-        <!--Statistics cards Ends-->
-        <!--    """""""""""""""""""""""""""""""""""""""""""chart """"""""""""""""""""""""""""""""""""""""""""""""""  -->
-        <!--    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""  -->
-        <div class="row">
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header card-header-icon card-header-info">
-                        <div class="card-icon">
-                            <i class="material-icons"></i>
-                        </div>
-                        <h4 class="card-title">Statistiques Mensuelles des Paiements</h4>
-                    </div>
-                    <div class="card-body">
-                        <canvasjs-chart [options]="chartOptionPaiements" height="250" width="400"></canvasjs-chart>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header card-header-icon card-header-rose">
-                        <div class="card-icon">
-                        </div>
-                        <h4 class="card-title">Statistiques Mensuelles des Inscriptions</h4>
-                    </div>
-                    <div class="card-body">
-                        <canvasjs-chart [options]="chartOptionStudents" height="250" width="400"></canvasjs-chart>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-        <!--    """""""""""""""""""""""""""""""""""""""""""chart """"""""""""""""""""""""""""""""""""""""""""""""""  -->
-        <!--    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""  -->
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+        <div class="card gradient-mint">
+          <div class="card-content">
+            <div class="card-body py-0">
+              <div class="media pb-1">
+                <div class="media-body white text-left">
+                  <h3 class="font-large-1 white mb-0">
+                    {{ dashboardData?.caisse }} DH
+                  </h3>
+                  <span>La caisse</span>
+                </div>
+                <div class="media-right white text-right">
+                  <i class="icon-wallet font-large-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+        <div class="card gradient-king-yna">
+          <div class="card-content">
+            <div class="card-body py-0">
+              <div class="media pb-1">
+                <div class="media-body white text-left">
+                  <h3 class="font-large-1 white mb-0">
+                    {{ dashboardData?.deponse }} DH
+                  </h3>
+                  <span>Déponse</span>
+                </div>
+                <div class="media-right white text-right">
+                  <i class="icon-basket-loaded font-large-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+    <!--affichage cards start-->
+    <!--    """"""""""""""""""""""""""""""""""""""""""" collapse levels  """"""""""""""""""""""""""""""""""""""  -->
+    <!--    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""  -->
+    <section id="icon-accordion">
+      <div class="row">
+        <div class="col-12 col-xl-6">
+          <div class="card collapse-icon accordion-icon-rotate">
+            <div class="accordion" id="accordionExample2">
+              <div class="card-header">
+                <h4 class="card-title" style="color: red">
+                  Étudiants Existants au Centre par Niveau
+                </h4>
+              </div>
+              <div class="card-body">
+                <div
+                  *ngFor="
+                    let data of dashboardData?.cycleActives;
+                    let i = index
+                  "
+                >
+                  <div
+                    style="height: 55px"
+                    class="card-header border-bottom pb-3"
+                    id="headingactive{{ i }}"
+                  >
+                    <a
+                      data-toggle="collapse"
+                      href="#collapse{{ i }}active"
+                      aria-expanded="true"
+                      aria-controls="accordion11"
+                      class="card-title"
+                      >{{ data.name }} (Nombre Total :
+                      {{ data.total_students }} )</a
+                    >
+                  </div>
+                  <div
+                    id="collapse{{ i }}active"
+                    class="collapse"
+                    aria-labelledby="'headingactive' + i"
+                    data-parent="#accordionExample2"
+                  >
+                    <div
+                      style="height: 20px"
+                      *ngFor="let datas of data.levels"
+                      class="card-body"
+                    >
+                      {{ datas.name }} (Total : {{ datas.students_count }} )
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-xl-6">
+          <div class="card collapse-icon accordion-icon-rotate">
+            <div class="accordion" id="accordionExample3">
+              <div class="card-header">
+                <h5 class="card-title" style="color: red">
+                  Étudiants Qui Ont Quitté le Centre par Niveau
+                </h5>
+              </div>
+              <div class="card-body">
+                <div
+                  *ngFor="
+                    let data of dashboardData?.cycleInactives;
+                    let i = index
+                  "
+                >
+                  <div
+                    style="height: 55px"
+                    class="card-header border-bottom pb-3"
+                    id="headinginactive{{ i }}"
+                  >
+                    <a
+                      data-toggle="collapse"
+                      href="#collapse{{ i }}inactive"
+                      aria-expanded="true"
+                      aria-controls="accordion12"
+                      class="card-title"
+                      >{{ data.name }} (Nombre Total :
+                      {{ data.total_students }} )</a
+                    >
+                  </div>
+                  <div
+                    id="collapse{{ i }}inactive"
+                    class="collapse"
+                    aria-labelledby="'headinginactive' + i"
+                    data-parent="#accordionExample3"
+                  >
+                    <div
+                      style="height: 20px"
+                      *ngFor="let datas of data.levels"
+                      class="card-body"
+                    >
+                      {{ datas.name }} (Total : {{ datas.students_count }} )
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--Statistics cards Ends-->
+    <!--    """""""""""""""""""""""""""""""""""""""""""chart """"""""""""""""""""""""""""""""""""""""""""""""""  -->
+    <!--    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""  -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header card-header-icon card-header-info">
+            <div class="card-icon">
+              <i class="material-icons"></i>
+            </div>
+            <h4 class="card-title">Statistiques Mensuelles des Paiements</h4>
+          </div>
+          <div class="card-body">
+            <canvasjs-chart
+              [options]="chartOptionPaiements"
+              height="250"
+              width="400"
+            ></canvasjs-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header card-header-icon card-header-rose">
+            <div class="card-icon"></div>
+            <h4 class="card-title">Statistiques Mensuelles des Inscriptions</h4>
+          </div>
+          <div class="card-body">
+            <canvasjs-chart
+              [options]="chartOptionStudents"
+              height="250"
+              width="400"
+            ></canvasjs-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--    """""""""""""""""""""""""""""""""""""""""""chart """"""""""""""""""""""""""""""""""""""""""""""""""  -->
+    <!--    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""  -->
+  </div>
 </div>
 <!-- END : End Main Content-->

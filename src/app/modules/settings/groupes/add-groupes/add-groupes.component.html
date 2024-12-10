@@ -99,8 +99,8 @@
                                             class="form-control form-control-rounded" formControlName="teacher_id"
                                             required>
                                             <option value="">--- Sélectionner ---</option>
-                                            <option *ngFor="let data of teachers" [value]="data.teacher_id">
-                                                {{data.teacher_name}}</option>
+                                            <option *ngFor="let data of teachers" [value]="data.id">
+                                                {{data.full_name}}</option>
                                         </select>
                                         <!-- error -->
                                         <div class="text-danger"

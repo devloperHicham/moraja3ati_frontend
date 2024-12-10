@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { SharedModule } from '../../../share/shared.model';
 import DataTable from 'datatables.net-dt';
@@ -12,7 +12,7 @@ import { AlertService } from '../../../services/alert.service';
   templateUrl: './retard-paiement.component.html',
   styleUrl: './retard-paiement.component.css'
 })
-export class RetardPaiementComponent {
+export class RetardPaiementComponent implements OnInit {
   paiement: any = [];
   dtOptions: any = {};
 

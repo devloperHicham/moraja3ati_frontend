@@ -1,79 +1,131 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { NgxSpinnerService } from 'ngx-spinner';
-import DataTable from 'datatables.net-dt';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Config } from 'datatables.net';
 import { ConfigService } from '../../../../services/config.service';
 import { PayStudentService } from '../../services/pay-student.service';
 import { SharedModule } from '../../../../share/shared.model';
-import { ClasseService } from '../../services/classe.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import Swal from 'sweetalert2';
+import { Subject, takeUntil } from 'rxjs';
+import { PayStudent } from '../../models/pay-student';
+import { Student } from '../../models/student';
+import { StudentService } from '../../services/student.service';
 
 @Component({
   selector: 'app-historic-paiement-students',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './historic-paiement-students.component.html',
-  styleUrl: './historic-paiement-students.component.css'
+  styleUrl: './historic-paiement-students.component.css',
 })
-export class HistoricPaiementStudentsComponent {
+export class HistoricPaiementStudentsComponent implements OnInit, OnDestroy {
+  students: Student | null = null;
+  paiements: PayStudent[] = [];
+  dtOptions: Config = {};
+  loading = false;
+  private destroy$ = new Subject<void>();
 
-  id: string | null = null;
-  dtOptions: any = {};
-  paiements: any[] = [];
-  students: any | null = null;
-
-  constructor(private modalService: NgbModal, private classeService: ClasseService, private configService: ConfigService, private payStudentService: PayStudentService, private actRoute: ActivatedRoute, private router: Router, private spinner: NgxSpinnerService) { }
+  constructor(
+    private configService: ConfigService,
+    private payStudentService: PayStudentService,
+    private studentService: StudentService,
+    private actRoute: ActivatedRoute,
+  ) {}
 
   ngOnInit(): void {
-    this.id = this.actRoute.snapshot.paramMap.get('id');  //get id from route
-    this.getData(); //this for display data
+    this.initializeDataTableOptions();
+    this.fetchData();
+    this.fetchStudent();
   }
 
-  getData() {
-    let id = this.actRoute.snapshot.paramMap.get('id');
-    this.payStudentService.showNotActivePaiement(id).subscribe((data) => {
-      this.paiements = data.data.payments
-      this.students = data.data.students
-      if (this.paiements && this.paiements.length > 0) { // Check if data exists
-        setTimeout(() => {
-          new DataTable('#datatables', {
-            pagingType: 'full_numbers',
-            pageLength: 15,
-            processing: true,
-            lengthMenu: [15, 30, 45],
-            order: [[1, "desc"]]
-          });
-        }, 1)
-      }
+  private initializeDataTableOptions(): void {
+    this.dtOptions = {
+      pagingType: 'full_numbers',
+      pageLength: 15,
+      processing: true,
+      lengthMenu: [15, 30, 45],
+      order: [[1, 'desc']],
+      language: {
+        search: 'Rechercher:',
+        lengthMenu: 'Afficher _MENU_ entrées',
+        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+        paginate: {
+          first: 'Premier',
+          last: 'Dernier',
+          next: 'Suivant',
+          previous: 'Précédent',
+        },
+      },
+    };
+  }
+
+  private fetchData(): void {
+    this.loading = true;
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.payStudentService
+      .showNotActivePaiement(id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: PayStudent[]) => {
+          this.paiements = data || [];
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+          this.configService.showErrorAlert(
+            "Une erreur s'est produite lors du chargement des données.",
+          );
+        },
+      });
+  }
+  private fetchStudent(): void {
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.studentService.show(id).subscribe({
+      next: (data: Student | null) => {
+        this.students = data || null;
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          "Une erreur s'est produite lors du chargement des données.",
+        );
+      },
     });
   }
 
-  activePayments(id: any, i: any) {
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  active(id: number, index: number): void {
     Swal.fire({
       title: 'Etes-vous sûr de vouloir active?',
-      icon: 'error',
+      icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non'
+      confirmButtonText: 'Oui, active',
+      cancelButtonText: 'Annuler',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.payStudentService.active(id).subscribe((data: any) => {
-          if (data == 500) {
-            this.configService.showErrorAlert('Erreur Les données ne sont pas supprimé');
-          }
-          if (data == 404) {
-            this.configService.showErrorAlert('les données pas trouvé.');
-          }
-          if (data == 200) {
-            // Remove the deleted row from the DataTable
-            this.paiements.splice(i, 1);
-            this.configService.showSuccessAlert('L\'activation avec enregistrement effectuée.');
-          }
+        this.payStudentService.active(id).subscribe({
+          next: (response) => {
+            if (response.success) {
+              this.paiements.splice(index, 1);
+              this.configService.showSuccessAlert(
+                response.message || 'Action réussie.',
+              );
+            } else {
+              this.configService.showErrorAlert(
+                response.message || 'Une erreur s’est produite.',
+              );
+            }
+          },
+          error: () => {
+            this.configService.showErrorAlert(
+              'Une erreur est survenue lors de la suppression.',
+            );
+          },
         });
       }
-    })
+    });
   }
 }

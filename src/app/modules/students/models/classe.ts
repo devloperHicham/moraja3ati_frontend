@@ -1,10 +1,14 @@
-export class Classe {
-    id!: Number; 
-    matiere_id!: Number;
-    groupe_id!: Number;
-    teacher_id!: Number;
-    price!: Number;
-    date!: String;
-    session_id!: Number;
-    active!: String;
+export interface Classe {
+  id: number;
+  matiere_id: number;
+  groupe_id: number;
+  teacher_id: number;
+  price: number;
+  date: string;
+  session_id: number;
+  active: number;
+  groupe_name: string;
+  matiere_name: string;
+  teacher_name: string;
+  updated_at: string;
 }

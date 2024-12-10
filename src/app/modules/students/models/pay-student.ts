@@ -1,19 +1,24 @@
-export class PayStudent {
-    id!: Number; 
-    student_id!: Number; 
-    groupe_id!: Number; 
-    month_id!: Number; 
-    classe_id!: Number; 
-    date!: String; 
-    num!: Number; 
-    code!: String; 
-    price_net!: Number; 
-    price_get!: Number; 
-    price_reste!: Number; 
-    obs!: String; 
-    kind_payment!: Number; 
-    active!: Number; 
-    add_user!: Number; 
-    edit_user!: Number; 
-    delete_user!: Number; 
+export interface PayStudent {
+    id: number; 
+    student_id: number; 
+    groupe_id: number; 
+    month_id: number; 
+    classe_id: number; 
+    date: string; 
+    num: number; 
+    code: string; 
+    price_total : number;
+    price_net: number; 
+    price_get: number; 
+    price_reste: number; 
+    obs: string; 
+    kind_payment: number; 
+    student_name: string;
+    level_name: string;
+    month_name: string;
+    active: number; 
+    add_user: number; 
+    edit_user: number; 
+    delete_user: number; 
+    cancel: number;
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SharedModule } from '../../../share/shared.model';
@@ -14,7 +14,7 @@ import { AuthService } from '../../../auth/auth.service';
   templateUrl: './edit-password.component.html',
   styleUrl: './edit-password.component.css'
 })
-export class EditPasswordComponent {
+export class EditPasswordComponent implements OnInit {
   form!: FormGroup;
   submitted = false;
 

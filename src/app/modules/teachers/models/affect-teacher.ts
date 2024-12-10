@@ -1,10 +1,10 @@
-export class AffectTeacher {
-    id!: Number;
-    matiere_id!: Number;
-    teacher_id!: Number;   
-    teacher_name!: String;
-    matiere_name!: String;
-    school_id!: Number;
-    checked!:Boolean;
-    active!: Number;
+export interface AffectTeacher {
+    id: number;
+    matiere_id: number;
+    teacher_id: number;   
+    teacher_name: string;
+    matiere_name: string;
+    school_id: number;
+    checked:boolean;
+    active: number;
 }

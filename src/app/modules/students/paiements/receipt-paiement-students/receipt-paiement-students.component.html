@@ -5,8 +5,14 @@
     <!-- Media object starts -->
     <div class="row">
       <div class="col-12 col-sm-7">
-        <h4><u><span>Nom Etudient : </span><span style="color: blue;">{{ students ? students.full_name : ''
-              }}</span></u></h4>
+        <h4>
+          <u
+            ><span>Nom Etudient : </span
+            ><span style="color: blue">{{
+              students ? students.full_name : ""
+            }}</span></u
+          >
+        </h4>
       </div>
     </div>
     <!-- Media object ends -->
@@ -16,8 +22,11 @@
           <div class="card-content">
             <div class="card-body">
               <div class="col-md-6">
-                <h4 style="color: #21618c;" class="card-title"><strong>Liste des reçus de paiements</strong></h4>
-              </div><br>
+                <h4 style="color: #21618c" class="card-title">
+                  <strong>Liste des reçus de paiements</strong>
+                </h4>
+              </div>
+              <br />
               <div class="table-responsive">
                 <table id="datatables" class="table table-sm table-hover m-0">
                   <thead>
@@ -32,37 +41,49 @@
                   </thead>
                   <tbody>
                     <tr *ngFor="let data of paiements; let i = index">
-                      <td>{{data.date}}</td>
-                      <td>{{data.price_net}}</td>
-                      <td>{{data.price_get}}</td>
-                      <td>{{data.price_reste}}</td>
+                      <td>{{ data.date }}</td>
+                      <td>{{ data.price_net }}</td>
+                      <td>{{ data.price_get }}</td>
+                      <td>{{ data.price_reste }}</td>
                       <td>
-                        <span *ngIf="(data.price_net === data.price_get) && (data.active === 1)">
+                        <span
+                          *ngIf="
+                            data.price_net === data.price_get &&
+                            data.active === 1
+                          "
+                        >
                           <i class="fa fa-circle text-success me-1"></i>
                           Payé
                         </span>
                         <span
-                          *ngIf="(data.price_net != data.price_reste) && (data.price_reste != 0) && (data.active === 1)">
+                          *ngIf="
+                            data.price_net !== data.price_reste &&
+                            data.price_reste !== 0 &&
+                            data.active === 1
+                          "
+                        >
                           <i class="fa fa-circle text-warning me-1"></i>
                           Partiellement payé.
                         </span>
                       </td>
                       <td>
-                        <div class="d-flex" style="width:30px;">
-                          <button type="button" class="btn btn-info btn-sm mr-2" (click)="downloadRecu(data.id)"><i
-                              class="fa fa-download"></i>
+                        <div class="d-flex" style="width: 30px">
+                          <button
+                            type="button"
+                            class="btn btn-info btn-sm mr-2"
+                            (click)="downloadRecu(data.id)"
+                          >
+                            <i class="fa fa-download"></i>
                           </button>
                         </div>
                       </td>
                     </tr>
                   </tbody>
                 </table>
-                <div class="card" *ngIf="paiements.length == 0">
+                <div class="card" *ngIf="paiements.length === 0">
                   <div class="card-body">
                     <div class="col-md-12">
-                      <p>
-                        pas de données disponibles
-                      </p>
+                      <p>pas de données disponibles</p>
                     </div>
                   </div>
                 </div>

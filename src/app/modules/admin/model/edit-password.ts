@@ -1,5 +1,5 @@
-export class EditPassword {
-    old_password!: String;
-    new_password!: String;
-    fonfirm_password!: String;
+export interface EditPassword {
+    old_password: string;
+    new_password: string;
+    fonfirm_password: string;
 }

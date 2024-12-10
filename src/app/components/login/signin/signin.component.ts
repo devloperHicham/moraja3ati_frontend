@@ -46,7 +46,7 @@ export class SigninComponent implements OnInit {
     this.authSvc.login(this.form.value as Login).pipe(
       takeUntilDestroyed(this.destroyRef)
     ).subscribe({
-      next: response => {
+      next: response => { 
         if (response) {
           this.router.navigate(['/']);
           window.location.reload();  // This will force a full page refresh

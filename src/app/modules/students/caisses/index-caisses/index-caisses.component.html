@@ -19,11 +19,11 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngIf="sum_paiement > 0">
-                                        <td>{{ sum_paiement }} DH</td>
-                                        <td>{{ sum_fraisInscription }} DH</td>
+                                    <tr *ngIf="sumPaiement > 0">
+                                        <td>{{ sumPaiement }} DH</td>
+                                        <td>{{ sumFraisInscription}} DH</td>
                                         <td>
-                                            <a *ngIf="sum_paiement > 0" routerLink="/add-caisse-students"
+                                            <a *ngIf="sumPaiement > 0" routerLink="/add-caisse-students"
                                                 routerLinkActive="active"
                                                 class="btn btn-warning shadow btn-sm sharp me-1">
                                                 <i class="fa fa-eye"></i>
@@ -32,7 +32,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="card" *ngIf="sum_paiement == 0">
+                            <div class="card" *ngIf="sumPaiement === 0">
                                 <div class="card-body">
                                     <div class="col-md-12" style="text-align: center;">
                                         <p style="color: black;">

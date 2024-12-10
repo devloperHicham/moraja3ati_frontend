@@ -37,7 +37,6 @@ import { EditCaissesComponent } from './modules/students/caisses/edit-caisses/ed
 import { IndexPaiementStudentsComponent } from './modules/students/paiements/index-paiement-students/index-paiement-students.component';
 import { AddPaiementStudentsComponent } from './modules/students/paiements/add-paiement-students/add-paiement-students.component';
 import { EditPaiementStudentsComponent } from './modules/students/paiements/edit-paiement-students/edit-paiement-students.component';
-import { SignupComponent } from './components/login/signup/signup.component';
 import { authGuard } from './auth/auth.guard';
 import { SigninComponent } from './components/login/signin/signin.component';
 import { accountGuard } from './auth/account.guard';
@@ -71,7 +70,6 @@ export const routes: Routes = [
     { path: 'incomplet-paiements', title: 'incomplet paiement', component: IncompletPaiementComponent, canActivate: [authGuard]},
     //********************** * to `Login` * *********************** 
     { path: 'login', title: 'Authentification', component: SigninComponent, canActivate: [accountGuard]},
-    { path: 'signup', title: 'Register', component: SignupComponent, canActivate: [authGuard]},
     { path: 'edit-password', title: 'Modifier mot de passe', component: EditPasswordComponent, canActivate: [authGuard]},
     //********************** * users` * *********************** 
     { path: 'users', title: 'Utilisateurs', component: IndexUsersComponent, canActivate: [authGuard]},

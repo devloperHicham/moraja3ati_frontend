@@ -1,82 +1,101 @@
 <style>
-    table td.centered-cell {
-        text-align: center;
-        color: black;
-        font-size: 40px;
-    }
+  table td.centered-cell {
+    text-align: center;
+    color: black;
+    font-size: 40px;
+  }
 </style>
 <div class="page-wrapper">
-    <div class="content container-fluid">
+  <div class="content container-fluid">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+      <div class="row">
+        <div class="col-md-9">
+          <h3 class="card-title"><strong>Liste des étudiants</strong></h3>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <button
+            [disabled]="form.invalid"
+            type="submit"
+            class="btn btn-primary"
+          >
+            &ensp;&ensp;ENREGISTRER&ensp;&ensp;
+          </button>
+        </div>
+      </div>
 
-        <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
-            <div class="row">
-                <div class="col-md-9">
-                    <h3 class="card-title"><strong>Liste des étudiants</strong></h3>
-                </div>
-                <div class="col-md-3 text-md-end">
-                    <button [disabled]="form.invalid" type="submit"
-                        class="btn btn-primary">&ensp;&ensp;ENREGISTRER&ensp;&ensp;</button>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-sm-12">
-                    <div class="card ui-data-table">
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="datatable table table-stripped">
-                                    <thead>
-                                        <tr class="table-info">
-                                            <th style="text-align: center;width:5%;">
-                                                <div class="form-check custom-checkbox checkbox-info">
-                                                    <input type="checkbox" class="form-check-input"
-                                                        (change)="selectAll($event)">
-                                                </div>
-                                            </th>
-                                            <th><strong>Code</strong></th>
-                                            <th><strong>Nom d'étudiant(e)</strong></th>
-                                            <th><strong>Téléphone</strong></th>
-                                            <th><strong>Enseignant(e)</strong></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr *ngFor="let data of students; let i = index">
-                                            <td>
-                                                <div class="form-check custom-checkbox checkbox-info">
-                                                    <input name="student_id" (change)="onCheckboxChange($event)"
-                                                        [value]="data.student_id" id="student_id{{i}}" type="checkbox"
-                                                        class="form-check-input" [checked]="isAllSelected" required="">
-                                                    <label class="form-check-label" for="student_id{{i}}"></label>
-                                                </div>
-                                            </td>
-                                            <td>{{data.student_code}}</td>
-                                            <td>{{data.student_name}}</td>
-                                            <td>{{data.student_phone}}</td>
-                                            <td>{{data.teacher_name}}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                <div class="card" *ngIf="students.length == 0">
-                                    <div class="card-body">
-                                        <div class="col-md-12">
-                                            <p>
-                                                pas de données disponibles
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="card ui-data-table">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="datatable table table-stripped">
+                  <thead>
+                    <tr class="table-info">
+                      <th style="text-align: center; width: 5%">
+                        <div class="form-check custom-checkbox checkbox-info">
+                          <input
+                            type="checkbox"
+                            class="form-check-input"
+                            (change)="selectAll($event)"
+                          />
                         </div>
+                      </th>
+                      <th><strong>Code</strong></th>
+                      <th><strong>Nom d'étudiant(e)</strong></th>
+                      <th><strong>Téléphone</strong></th>
+                      <th><strong>Enseignant(e)</strong></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of absStudent; let i = index">
+                      <td>
+                        <div class="form-check custom-checkbox checkbox-info">
+                          <input
+                            name="student_id"
+                            (change)="onCheckboxChange($event)"
+                            [value]="data.student_id"
+                            id="student_id{{ i }}"
+                            type="checkbox"
+                            class="form-check-input"
+                            [checked]="isAllSelected"
+                            required=""
+                          />
+                          <label
+                            class="form-check-label"
+                            for="student_id{{ i }}"
+                          ></label>
+                        </div>
+                      </td>
+                      <td>{{ data.student_code }}</td>
+                      <td>{{ data.student_name }}</td>
+                      <td>{{ data.student_phone }}</td>
+                      <td>{{ data.teacher_name }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="card" *ngIf="absStudent.length === 0">
+                  <div class="card-body">
+                    <div class="col-md-12">
+                      <p>pas de données disponibles</p>
                     </div>
-
+                  </div>
                 </div>
+              </div>
             </div>
-        </form>
-    </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
 </div>
 <!--**********************************
     Content body end
 ***********************************-->
-<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-    <p style="font-size: 20px; color: white">Loading...</p>
+<ngx-spinner
+  bdColor="rgba(51,51,51,0.8)"
+  size="large"
+  color="#fff"
+  type="ball-scale-multiple"
+>
+  <p style="font-size: 20px; color: white">Loading...</p>
 </ngx-spinner>

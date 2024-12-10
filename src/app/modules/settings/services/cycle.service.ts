@@ -1,34 +1,97 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { Cycle } from '../models/cycle';
+import { ApiResponse } from '../../../model/api-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CycleService {
+  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.cycles}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'cycles', this.configService.httpOptions);
+  getAll(): Observable<Cycle[]> {
+    return this.http
+      .get<ApiResponse<Cycle[]>>(this.url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => {
+          console.error('Error fetching cycles.');
+          return of([]); // Fallback for errors
+        }),
+      );
   }
 
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'cycles/' + id, this.configService.httpOptions);
+  show(id: number): Observable<Cycle | null> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .get<ApiResponse<Cycle>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.data) {
+            throw new Error('Cycle data not found');
+          }
+          return response.data;
+        }),
+        catchError(() => {
+          console.error('Error fetching group.');
+          return of(null); // Retourner un objet Cycle vide en cas d'erreur
+        }),
+      );
   }
 
-  create(data: Cycle): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'cycles', data, this.configService.httpOptions);
+  create(data: Cycle): Observable<ApiResponse<void>> {
+    return this.http
+      .post<ApiResponse<void>>(this.url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          return response;
+        }),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'Une erreur est survenue. Veuillez réessayer.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  update(id:any, data: Cycle): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'cycles/' + id, data, this.configService.httpOptions);
+  update(id: number, data: Cycle): Observable<ApiResponse<void>> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          return response;
+        }),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'Une erreur est survenue. Veuillez réessayer.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'cycles/' + id, this.configService.httpOptions);
+  delete(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.url}/${id}`;
+
+    return this.http.delete<ApiResponse<void>>(url, this.configService.httpOptions).pipe(
+      map((response) => {
+        return response;
+      }),
+      catchError(() => {
+        return of({
+          success: false,
+          message: 'Une erreur est survenue. Veuillez réessayer.',
+        } as ApiResponse<void>);
+      }),
+    );
   }
 }
-

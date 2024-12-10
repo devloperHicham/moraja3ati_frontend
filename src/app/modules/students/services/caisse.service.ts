@@ -1,43 +1,63 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
-import { PayStudent } from '../models/pay-student';
+import { ApiResponse } from '../../../model/api-response';
+import { PayDetailStudent } from '../models/pay-detail-student';
+import { Caisse } from '../models/caisse';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CaisseService {
+  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.caisses}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'caisses', this.configService.httpOptions);
+  /**
+   * Fetch all caisse records.
+   */
+  getAll(): Observable<Caisse | null> {
+    return this.http
+      .get<ApiResponse<Caisse>>(this.url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || null),
+        catchError(() => {
+          console.error('Error fetching caisse records.');
+          return of(null);
+        }),
+      );
   }
-
-  show(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'caisses/1', this.configService.httpOptions);
+  show(): Observable<PayDetailStudent[] | null> {
+    const url = `${this.url}/1`; // i put 1 just for go to show in backend to get data from backend server and show to client server
+    return this.http
+      .get<ApiResponse<PayDetailStudent[]>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => {
+          console.error('Error fetching paiement-student details.');
+          return of([]);
+        }),
+      );
   }
-
-  create(data: PayStudent): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'caisses', data, this.configService.httpOptions);
-  }
-
-  update(id:any, data: PayStudent): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'caisses/' + id, data, this.configService.httpOptions);
-  }
-
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'caisses/' + id, this.configService.httpOptions);
-  }
-
+  /**
+   * Download the payment report for students.
+   */
   downloadRapport(): Observable<Blob> {
-    return this.http.post(this.configService.URL_API + 'download-rapportpaiement-students', {}, {
-      headers: new HttpHeaders({
-        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
-      }),
-      responseType: 'blob'
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.downloadRapportpaiementStudents}`;
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${localStorage.getItem('access_token')}`,
     });
+
+    return this.http.post(url, {}, { headers, responseType: 'blob' }).pipe(
+      catchError(() => {
+        console.error('Error downloading payment report.');
+        return of(new Blob());
+      }),
+    );
   }
 }
-

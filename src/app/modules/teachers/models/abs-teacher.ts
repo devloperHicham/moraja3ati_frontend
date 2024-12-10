@@ -1,9 +1,14 @@
-export class AbsTeacher {
-    id!: Number; 
-    teacher_id!: Number;
-    groupe_id!: Number;
-    school_id!: Number;
-    session_id!: Number;
-    date!: String;
-    active!: String;
+export interface AbsTeacher {
+    id: number; 
+    teacher_id: number;
+    groupe_id: number;
+    school_id: number;
+    session_id: number;
+    teacher_code: string;
+    teacher_phone: string;
+    teacher_name: string;
+    matiere_name: string;
+    groupe_name: string;
+    date: string;
+    active: string;
 }

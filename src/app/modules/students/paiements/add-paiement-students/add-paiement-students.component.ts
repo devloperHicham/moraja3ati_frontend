@@ -1,34 +1,52 @@
-import { Component } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SharedModule } from '../../../../share/shared.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ConfigService } from '../../../../services/config.service';
 import { ClasseService } from '../../services/classe.service';
 import { PayStudentService } from '../../services/pay-student.service';
+import { Classe } from '../../models/classe';
+import { ApiResponse } from '../../../../model/api-response';
 
 @Component({
   selector: 'app-add-paiement-students',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './add-paiement-students.component.html',
-  styleUrl: './add-paiement-students.component.css'
+  styleUrl: './add-paiement-students.component.css',
 })
-export class AddPaiementStudentsComponent {
+export class AddPaiementStudentsComponent implements OnInit {
   form!: FormGroup;
   submitted = false;
-  matiers: any[] = [];
-  sumMatiers: number = 0;
+  classes: Classe[] = [];
+  sumMatiers = 0;
 
-  constructor(private fb: FormBuilder, private classeService: ClasseService, private configService: ConfigService, private payStudentService: PayStudentService, private actRoute: ActivatedRoute, private router: Router, private spinner: NgxSpinnerService) { }
+  constructor(
+    private fb: FormBuilder,
+    private classeService: ClasseService,
+    private configService: ConfigService,
+    private payStudentService: PayStudentService,
+    private actRoute: ActivatedRoute,
+    private router: Router,
+    private spinner: NgxSpinnerService,
+  ) {}
 
   ngOnInit(): void {
-    let id = this.actRoute.snapshot.paramMap.get('id');
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.getDataMaiers(); //this for display data
     this.form = this.fb.group({
-      date: new FormControl(this.configService.getTodayDate(), [Validators.required]),
+      date: new FormControl(this.configService.getTodayDate(), [
+        Validators.required,
+      ]),
       student_id: new FormControl(id, [Validators.required]),
-      classe_id: this.fb.array([], Validators.required) // Initialize as FormArray // Initialize as FormArray 
+      classe_id: this.fb.array([], Validators.required), // Initialize as FormArray // Initialize as FormArray
     });
   }
   //@return response()
@@ -36,45 +54,72 @@ export class AddPaiementStudentsComponent {
     return this.form.controls;
   }
   //set data to insert in database
-  submit() {
+  submit(): void {
     this.submitted = true;
-    if (!this.form.valid) {
-      return false;
-    } else {
-      let student_id = this.actRoute.snapshot.paramMap.get('id');
-      this.spinner.show();/** spinner starts on init */
-      return this.payStudentService.create(this.form.value).subscribe((res: any) => {
-        if (res == 500) {
-          this.configService.showErrorAlert('Erreur Les données ne sont pas enregistrées');
-        }
-        if (res == 404) {
-          this.configService.showErrorAlert('Error verifier type de la saise ou Déja exist');
-        }
-        if (res == 200) {
-          this.configService.showSuccessAlert('Enregistrement effectuée.');
-          //this route for go back to index after insert data
-          this.router.navigateByUrl(`paiement-students/${student_id}`);
-        }
-      })
+    if (this.form.invalid) {
+      this.configService.showErrorAlert(
+        'Veuillez corriger les erreurs dans le formulaire.',
+      );
+      return;
     }
-  }
 
-  getDataMaiers() {
-    this.sumMatiers = 0;
-    let student_id = this.actRoute.snapshot.paramMap.get('id');
-    // Récupérer le nom complet de student
-    this.classeService.show(student_id).subscribe((data: any) => {
-      this.matiers = data.data;
-      // Accumulate the price of each matier
-      this.matiers.forEach((matier: any) => {
-        this.sumMatiers += Number(matier.price) || 0;
-      });
+    this.spinner.show(); /** spinner starts on init */
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.payStudentService.update(id, this.form.value).subscribe({
+      next: (res: ApiResponse<void>) => {
+        this.spinner.hide();
+        if (res.success) {
+          this.configService.showSuccessAlert(res.message || 'Action réussie.');
+          this.router.navigateByUrl(`paiement-students/${id}`);
+        } else {
+          this.configService.showErrorAlert(
+            res.message || 'Une erreur s’est produite.',
+          );
+        }
+      },
+      error: () => {
+        this.spinner.hide();
+        this.configService.showErrorAlert(
+          "Une erreur est survenue lors de l'enregistrement.",
+        );
+      },
     });
   }
-
-  getDataDates(val: any): void {
-    const id = val.target.value;
-    //date.get('date')?.setValue(id);
+  getDataMaiers(): void {
+    this.sumMatiers = 0;
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.classeService.showByStudentID(id).subscribe({
+      next: (data: Classe[]) => {
+        this.classes = data;
+        // Accumulate the price of each matier
+        this.classes.forEach((classe: Classe) => {
+          this.sumMatiers += Number(classe.price) || 0;
+        });
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des donnes.',
+        );
+      },
+    });
+  }
+  getMatiers(): void {
+    this.sumMatiers = 0;
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.classeService.showByStudentID(id).subscribe({
+      next: (data: Classe[]) => {
+        this.classes = data;
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des matières.',
+        );
+      },
+    });
+  }
+  getDataDates(event: Event): void {
+    const id = event.target as HTMLInputElement;
+    this.form.get('date')?.setValue(id);
   }
 
   // Method to get today's date
@@ -83,17 +128,23 @@ export class AddPaiementStudentsComponent {
   }
 
   // In your component class
-  onCheckboxChange(event: any) {
-    const isChecked = event.target.checked;
-    const matiereId = event.target.value;
+  onCheckboxChange(event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+    const isChecked = checkbox.checked;
+    const groupeId = checkbox.value;
     const matiereIdArray = this.form.get('classe_id') as FormArray;
 
     if (isChecked) {
-      // Add matiere ID to the form array
-      matiereIdArray.push(this.fb.control(matiereId));
+      if (
+        !matiereIdArray.controls.some((control) => control.value === groupeId)
+      ) {
+        matiereIdArray.push(this.fb.control(groupeId));
+      }
     } else {
-      // Remove matiere ID from the form array
-      const index = matiereIdArray.controls.findIndex((control: AbstractControl) => control.value === matiereId);
+      // Remove the group ID from the array if it exists
+      const index = matiereIdArray.controls.findIndex(
+        (control) => control.value === groupeId,
+      );
       if (index !== -1) {
         matiereIdArray.removeAt(index);
       }

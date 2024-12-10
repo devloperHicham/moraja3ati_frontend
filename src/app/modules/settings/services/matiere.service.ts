@@ -1,33 +1,111 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { Matiere } from '../models/matiere';
+import { ApiResponse } from '../../../model/api-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MatiereService {
+  private readonly endpoint = `${this.configService.URL_API}${this.configService.ENDPOINTS.matieres}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'matiers', this.configService.httpOptions);
+  /**
+   * Fetch all matieres.
+   * @returns Observable<Matiere[]>
+   */
+  getAll(): Observable<Matiere[]> {
+    return this.http
+      .get<ApiResponse<Matiere[]>>(this.endpoint, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => {
+          console.error('Error fetching matieres:');
+          return of([]);
+        }),
+      );
   }
 
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'matiers/' + id, this.configService.httpOptions);
+  /**
+   * Fetch a specific matiere by ID.
+   * @param id - Matiere ID
+   * @returns Observable<Matiere | null>
+   */
+  show(id: number): Observable<Matiere | null> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .get<ApiResponse<Matiere>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || null),
+        catchError(() => {
+          return of(null);
+        }),
+      );
   }
 
-  create(data: Matiere): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'matiers', data, this.configService.httpOptions);
+  /**
+   * Create a new matiere.
+   * @param data - Matiere data
+   * @returns Observable<ApiResponse<void>>
+   */
+  create(data: Matiere): Observable<ApiResponse<void>> {
+    return this.http
+      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while creating the matiere. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  update(id:any, data: Matiere): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'matiers/' + id, data, this.configService.httpOptions);
+  /**
+   * Update an existing matiere.
+   * @param id - Matiere ID
+   * @param data - Updated matiere data
+   * @returns Observable<ApiResponse<void>>
+   */
+  update(id: number, data: Matiere): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while updating the matiere. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'matiers/' + id, this.configService.httpOptions);
+  /**
+   * Delete a matiere by ID.
+   * @param id - Matiere ID
+   * @returns Observable<ApiResponse<void>>
+   */
+  delete(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .delete<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while deleting the matiere. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 }

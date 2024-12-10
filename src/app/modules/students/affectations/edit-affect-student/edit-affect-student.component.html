@@ -20,7 +20,7 @@
                                 </div>
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group local-forms">
-                                        <label>Groupe <span class="login-danger">*</span></label>
+                                        <label for="new_groupe_id">Groupe <span class="login-danger">*</span></label>
                                         <select data-live-search="true" name="new_groupe_id" id="single-select"
                                             class="form-control" formControlName="new_groupe_id" required>
                                             <option value="">--- Sélectionner ---</option>
@@ -69,7 +69,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let data of students; let i = index">
+                                        <tr *ngFor="let data of affectStudent; let i = index">
                                             <td style="text-align: center;width:5%;">
                                                 <div class="form-check custom-checkbox checkbox-info">
                                                     <input name="student_id" (change)="onCheckboxChange($event)"
@@ -94,7 +94,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <div class="card" *ngIf="students.length == 0">
+                                <div class="card" *ngIf="affectStudent.length === 0">
                                     <div class="card-body">
                                         <div class="col-md-12" style="text-align: center;">
                                             <p>

@@ -1,4 +1,4 @@
-export class Login {
-    email!: String;
-    password!: String;
+export interface Login {
+    email: string;
+    password: string;
 }

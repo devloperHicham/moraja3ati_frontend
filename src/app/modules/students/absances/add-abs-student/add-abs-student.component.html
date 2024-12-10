@@ -24,7 +24,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngFor="let data of students; let i = index">
+                                    <tr *ngFor="let data of absStudent; let i = index">
                                         <td>{{i+1}}</td>
                                         <td>{{data.student_code}}</td>
                                         <td>{{data.student_name}}</td>
@@ -42,7 +42,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="card" *ngIf="students.length == 0">
+                            <div class="card" *ngIf="absStudent.length === 0">
                                 <div class="card-body">
                                     <div class="col-md-12">
                                         <p>

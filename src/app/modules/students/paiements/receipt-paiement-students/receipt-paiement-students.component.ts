@@ -1,68 +1,122 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { NgxSpinnerService } from 'ngx-spinner';
-import DataTable from 'datatables.net-dt';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Config } from 'datatables.net';
 import { ConfigService } from '../../../../services/config.service';
 import { PayStudentService } from '../../services/pay-student.service';
 import { SharedModule } from '../../../../share/shared.model';
-import { ClasseService } from '../../services/classe.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import Swal from 'sweetalert2';
-import { data } from 'jquery';
+import { Subject, takeUntil } from 'rxjs';
+import { Student } from '../../models/student';
+import { PayStudent } from '../../models/pay-student';
+import { StudentService } from '../../services/student.service';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-receipt-paiement-students',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './receipt-paiement-students.component.html',
-  styleUrl: './receipt-paiement-students.component.css'
+  styleUrl: './receipt-paiement-students.component.css',
 })
-export class ReceiptPaiementStudentsComponent {
+export class ReceiptPaiementStudentsComponent implements OnInit, OnDestroy {
+  students: Student | null = null;
+  paiements: PayStudent[] = [];
+  dtOptions: Config = {};
+  loading = false;
+  private destroy$ = new Subject<void>();
 
-  id: string | null = null;
-  dtOptions: any = {};
-  paiements: any[] = [];
-  students: any | null = null;
-
-  constructor(private modalService: NgbModal, private classeService: ClasseService, private configService: ConfigService, private payStudentService: PayStudentService, private actRoute: ActivatedRoute, private router: Router, private spinner: NgxSpinnerService) { }
+  constructor(
+    private configService: ConfigService,
+    private payStudentService: PayStudentService,
+    private studentService: StudentService,
+    private actRoute: ActivatedRoute,
+    private spinner: NgxSpinnerService,
+  ) {}
 
   ngOnInit(): void {
-    this.getData(); //this for display data
+    this.initializeDataTableOptions();
+    this.fetchData();
+    this.fetchStudent();
   }
 
-  getData() {
-    let student_id = this.actRoute.snapshot.paramMap.get('id');
-    this.payStudentService.showRecuPaiement(student_id).subscribe((data: any) => {
-      this.paiements = data.data.payments;
-      this.students = data.data.students
-      if (this.paiements && this.paiements.length > 0) { // Check if data exists
-        setTimeout(() => {
-          new DataTable('#datatables', {
-            pagingType: 'full_numbers',
-            pageLength: 15,
-            processing: true,
-            lengthMenu: [15, 30, 45],
-            order: [[1, "desc"]]
-          });
-        }, 1)
-      }
-    });
-  }
-
-  downloadRecu(id: any) {
-    this.spinner.show();/** spinner starts on init */
-    this.payStudentService.downloadReceiptpayments(id).subscribe({
-      next: (data: Blob) => {
-        const file = new Blob([data], { type: 'application/pdf' });
-        const fileURL = URL.createObjectURL(file);
-        window.open(fileURL);
-        this.spinner.hide();/** spinner starts on init */
+  private initializeDataTableOptions(): void {
+    this.dtOptions = {
+      pagingType: 'full_numbers',
+      pageLength: 15,
+      processing: true,
+      lengthMenu: [15, 30, 45],
+      order: [[1, 'desc']],
+      language: {
+        search: 'Rechercher:',
+        lengthMenu: 'Afficher _MENU_ entrées',
+        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+        paginate: {
+          first: 'Premier',
+          last: 'Dernier',
+          next: 'Suivant',
+          previous: 'Précédent',
+        },
       },
-      error: (error) => {
-        this.spinner.hide();/** spinner starts on init */
-        this.configService.showErrorAlert('Erreur lors du téléchargement du Réçu:');
-        // Handle error here, such as displaying an error message to the user  
-      }
+    };
+  }
+
+  private fetchData(): void {
+    this.loading = true;
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.payStudentService
+      .showRecuPaiement(id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: PayStudent[]) => {
+          this.paiements = data || [];
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+          this.configService.showErrorAlert(
+            "Une erreur s'est produite lors du chargement des données.",
+          );
+        },
+      });
+  }
+  private fetchStudent(): void {
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.studentService.show(id).subscribe({
+      next: (data: Student | null) => {
+        this.students = data || null;
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          "Une erreur s'est produite lors du chargement des données.",
+        );
+      },
     });
+  }
+  downloadRecu(id: number): void {
+    this.spinner.show(); // Démarrage du spinner
+    this.payStudentService.downloadReceiptPayments(id).subscribe({
+      next: (data: Blob | null) => {
+        if (data) {
+          const file = new Blob([data], { type: 'application/pdf' });
+          const fileURL = URL.createObjectURL(file);
+          window.open(fileURL);
+        } else {
+          this.configService.showErrorAlert(
+            'Aucune donnée reçue pour le téléchargement du réçu.',
+          );
+        }
+        this.spinner.hide(); // Arrêt du spinner
+      },
+      error: () => {
+        this.spinner.hide(); // Arrêt du spinner en cas d'erreur
+        this.configService.showErrorAlert(
+          'Erreur lors du téléchargement du Réçu.',
+        );
+      },
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

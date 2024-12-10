@@ -1,23 +1,30 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { ConfigService } from './config.service';
+import { ApiResponse } from '../model/api-response';
+import { Header } from '../model/header';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class HeaderService {
+  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.headerPaiementStudents}`;
 
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
-
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'header-paiement-students', this.configService.httpOptions);
-  }
-
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'cycles/' + id, this.configService.httpOptions);
+  getAll(): Observable<Header | null> {
+    return this.http
+      .get<ApiResponse<Header>>(this.url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || null),
+        catchError(() => {
+          console.error('Error fetching data');
+          return of(null); // Return an empty array on error
+        }),
+      );
   }
 }
-
-

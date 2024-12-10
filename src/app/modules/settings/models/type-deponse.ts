@@ -1,2 +1,4 @@
-export class TypeDeponse {
+export interface TypeDeponse {
+  id: number;
+  name: string;
 }

@@ -43,7 +43,7 @@
                                                     title="Modifier" class="btn btn-success btn-sm mr-2">
                                                     <i class="icon-note"></i>
                                                 </a>
-                                                <button *ngIf="data.active == 1" (click)="delete(data.id, i)"
+                                                <button *ngIf="data.active === 1" (click)="delete(data.id, i)"
                                                     title="Supprimer" class="btn btn-danger btn-sm  mr-2">
                                                     <i class="fa fa-times"></i>
                                                 </button>
@@ -51,7 +51,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <div class="card" *ngIf="schools.length == 0">
+                                <div class="card" *ngIf="schools.length === 0">
                                     <div class="card-body">
                                         <div class="col-md-12">
                                             <p>

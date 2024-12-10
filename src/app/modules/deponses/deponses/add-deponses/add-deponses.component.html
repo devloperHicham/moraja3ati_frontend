@@ -1,126 +1,217 @@
 <!-- add-deponse.component.html -->
 <div class="page-wrapper">
-    <div class="content container-fluid">
-        <div class="row">
-            <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
-                <div class="col-xl-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="mb-0">Ajouter une Dépense</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="type_deponse_id">Type de Dépense <span
-                                            style="color:red;">*</span></label>
-                                    <select (change)="system($event)" name="type_deponse_id" id="type_deponse_id"
-                                        class="form-control form-control-rounded" formControlName="type_deponse_id"
-                                        required>
-                                        <option value="">--- Sélectionner ---</option>
-                                        <option *ngFor="let data of typeDeponses" [value]="data.id">{{data.name}}
-                                        </option>
-                                    </select>
-                                    <div class="text-danger"
-                                        *ngIf="submitted && f['type_deponse_id'].errors?.['required']">
-                                        Type de Dépense est obligatoire!
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="date">Date <span style="color:red;">*</span></label>
-                                    <input type="date" class="form-control form-control-rounded" id="date"
-                                        formControlName="date">
-                                    <div class="text-danger" *ngIf="submitted && f['date'].errors?.['required']">
-                                        Date est obligatoire!
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="benefit">Bénéficiaire <span style="color:red;">*</span></label>
-                                    <input type="text" class="form-control form-control-rounded" id="benefit"
-                                        placeholder="Entrez le nom du bénéficiaire" formControlName="benefit">
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['benefit'].errors?.['required']">
-                                        Bénéficiaire est obligatoire!
-                                    </div>
-                                    <div class="text-danger"
-                                        *ngIf="f['benefit'].invalid && f['benefit'].errors?.['pattern']">
-                                        Bénéficiaire non valide Example(Khalid Khalid).
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="price">Montant <span style="color:red;">*</span></label>
-                                    <input type="number" class="form-control form-control-rounded" id="price"
-                                        placeholder="Entrez le montant" formControlName="price">
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['price'].errors?.['required']">
-                                        Montant est obligatoire!
-                                    </div>
-                                    <div class="text-danger"
-                                        *ngIf="f['price'].invalid && f['price'].errors?.['pattern']">
-                                        Montant non valide Example(100).
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="kind_payment">Mode de Paiement <span style="color:red;">*</span></label>
-                                    <select class="form-control form-control-rounded" id="kind_payment"
-                                        name="kind_payment" formControlName="kind_payment" required>
-                                        <option value="">--- Sélectionner ---</option>
-                                        <option value="1">Espèce</option>
-                                        <option value="2">Virement</option>
-                                        <option value="3">Chèque</option>
-                                    </select>
-                                    <!-- error -->
-                                    <div class="text-danger"
-                                        *ngIf="submitted && f['kind_payment'].errors?.['required']">
-                                        Sexe est obligatoire!
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="code_viresment_cheque">Code Virement/Chèque</label>
-                                    <input type="text" class="form-control form-control-rounded"
-                                        id="code_viresment_cheque" placeholder="Entrez le code virement/chèque"
-                                        formControlName="code_viresment_cheque">
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="motif">Motif <span style="color:red;">*</span></label>
-                                    <textarea placeholder="Entrez Motif" class="form-control form-control-rounded"
-                                        id="motif" name="motif" formControlName="motif" rows="5"></textarea>
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['motif'].errors?.['required']">
-                                        Motif est obligatoire!
-                                    </div>
-                                    <div class="text-danger"
-                                        *ngIf="f['motif'].invalid && f['motif'].errors?.['pattern']">
-                                        Motif non valide Example(paiement pour Recharge).
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="image">Pièce Jointe (jpeg,png,jpg,gif,pdf|max:2MB)</label>
-                                    <input type="file" class="form-control form-control-rounded" id="image"
-                                        (change)="onFileChange($event)">
-                                    <div class="text-danger" *ngIf="f['image'].errors?.['pattern']">
-                                        Format non valide. Formats acceptés: jpg, jpeg, png, gif, pdf.
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12 text-center">
-                                    <button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  <div class="content container-fluid">
+    <div class="row">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="mb-0">Ajouter une Dépense</h4>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                  <label for="type_deponse_id"
+                    >Type de Dépense <span style="color: red">*</span></label
+                  >
+                  <select
+                    (change)="system($event)"
+                    name="type_deponse_id"
+                    id="type_deponse_id"
+                    class="form-control form-control-rounded"
+                    formControlName="type_deponse_id"
+                    required
+                  >
+                    <option value="">--- Sélectionner ---</option>
+                    <option *ngFor="let data of typeDeponses" [value]="data.id">
+                      {{ data.name }}
+                    </option>
+                  </select>
+                  <div
+                    class="text-danger"
+                    *ngIf="
+                      submitted && f['type_deponse_id'].errors?.['required']
+                    "
+                  >
+                    Type de Dépense est obligatoire!
+                  </div>
                 </div>
-            </form>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="date"
+                    >Date <span style="color: red">*</span></label
+                  >
+                  <input
+                    type="date"
+                    class="form-control form-control-rounded"
+                    id="date"
+                    formControlName="date"
+                  />
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['date'].errors?.['required']"
+                  >
+                    Date est obligatoire!
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="benefit"
+                    >Bénéficiaire <span style="color: red">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-rounded"
+                    id="benefit"
+                    placeholder="Entrez le nom du bénéficiaire"
+                    formControlName="benefit"
+                  />
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['benefit'].errors?.['required']"
+                  >
+                    Bénéficiaire est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="
+                      f['benefit'].invalid && f['benefit'].errors?.['pattern']
+                    "
+                  >
+                    Bénéficiaire non valide Example(Khalid Khalid).
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="price"
+                    >Montant <span style="color: red">*</span></label
+                  >
+                  <input
+                    type="number"
+                    class="form-control form-control-rounded"
+                    id="price"
+                    placeholder="Entrez le montant"
+                    formControlName="price"
+                  />
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['price'].errors?.['required']"
+                  >
+                    Montant est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="f['price'].invalid && f['price'].errors?.['pattern']"
+                  >
+                    Montant non valide Example(100).
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="kind_payment"
+                    >Mode de Paiement <span style="color: red">*</span></label
+                  >
+                  <select
+                    class="form-control form-control-rounded"
+                    id="kind_payment"
+                    name="kind_payment"
+                    formControlName="kind_payment"
+                    required
+                  >
+                    <option value="">--- Sélectionner ---</option>
+                    <option value="1">Espèce</option>
+                    <option value="2">Virement</option>
+                    <option value="3">Chèque</option>
+                  </select>
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['kind_payment'].errors?.['required']"
+                  >
+                    Sexe est obligatoire!
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="code_viresment_cheque"
+                    >Code Virement/Chèque</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-rounded"
+                    id="code_viresment_cheque"
+                    placeholder="Entrez le code virement/chèque"
+                    formControlName="code_viresment_cheque"
+                  />
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="motif"
+                    >Motif <span style="color: red">*</span></label
+                  >
+                  <textarea
+                    placeholder="Entrez Motif"
+                    class="form-control form-control-rounded"
+                    id="motif"
+                    name="motif"
+                    formControlName="motif"
+                    rows="5"
+                  ></textarea>
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['motif'].errors?.['required']"
+                  >
+                    Motif est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="f['motif'].invalid && f['motif'].errors?.['pattern']"
+                  >
+                    Motif non valide Example(paiement pour Recharge).
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="image"
+                    >Pièce Jointe (jpeg,png,jpg,gif,pdf|max:2MB)</label
+                  >
+                  <input
+                    type="file"
+                    class="form-control form-control-rounded"
+                    id="image"
+                    (change)="onFileChange($event)"
+                  />
+                  <div
+                    class="text-danger"
+                    *ngIf="f['image'].errors?.['pattern']"
+                  >
+                    Format non valide. Formats acceptés: jpg, jpeg, png, gif,
+                    pdf.
+                  </div>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <button class="btn btn-info" [disabled]="form.invalid">
+                    ENREGISTRER
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </form>
     </div>
+  </div>
 </div>
 
-<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-    <p style="font-size: 20px; color: white">Loading...</p>
+<ngx-spinner
+  bdColor="rgba(51,51,51,0.8)"
+  size="large"
+  color="#fff"
+  type="ball-scale-multiple"
+>
+  <p style="font-size: 20px; color: white">Loading...</p>
 </ngx-spinner>

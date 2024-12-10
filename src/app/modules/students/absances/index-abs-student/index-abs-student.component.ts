@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SharedModule } from '../../../../share/shared.model';
-import DataTable from 'datatables.net-dt';
 import { ConfigService } from '../../../../services/config.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { GroupeService } from '../../../settings/services/groupe.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DataService } from '../../../../services/data.service';
 import { AbsStudentService } from '../../services/abs-student.service';
+import { Groupe } from '../../../settings/models/groupe';
 
 @Component({
   selector: 'app-index-abs-student',
@@ -16,10 +16,10 @@ import { AbsStudentService } from '../../services/abs-student.service';
   templateUrl: './index-abs-student.component.html',
   styleUrl: './index-abs-student.component.css'
 })
-export class IndexAbsStudentComponent {
+export class IndexAbsStudentComponent implements OnInit {
   submitted = false;
   form!: FormGroup;
-  groupes: any = [];
+  groupes: Groupe[] = [];
 
   constructor(private absStudentService: AbsStudentService, private fb: FormBuilder, private dataService: DataService, private groupeService: GroupeService, private actRoute: ActivatedRoute, private configService: ConfigService, private router: Router, private spinner: NgxSpinnerService) { }
 
@@ -46,27 +46,35 @@ export class IndexAbsStudentComponent {
   //set data to insert in database
   submit(): void {
     this.submitted = true;
-    if (!this.form.valid) {
+    if (this.form.invalid) {
+      this.configService.showErrorAlert(
+        'Veuillez corriger les erreurs dans le formulaire.',
+      );
       this.router.navigateByUrl('/abs-students');
-    } else {
-      let id = this.form.value['groupe_id'];
-      // Set the values in the service
-      this.dataService.setGroupeId(this.form.value['groupe_id']);
-      this.dataService.setDate(this.form.value['date']);
-      this.router.navigateByUrl('/edit-abs-students/' + id);
     }
+    const id = this.form.value['groupe_id'];
+    // Set the values in the service
+    this.dataService.setGroupeId(this.form.value['groupe_id']);
+    this.dataService.setDate(this.form.value['date']);
+    this.router.navigateByUrl('/edit-abs-students/' + id);
   }
-
+ 
   // Method to get all groupes
   getGroupes(): void {
-    this.groupeService.getActiveGrp().subscribe((dataGroupe: any) => {
-      this.groupes = dataGroupe.data;
+    this.groupeService.getActiveGrp().subscribe({
+      next: (data: Groupe[]) => {
+        this.groupes = data;
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des donnes.',
+        );
+      },
     });
   }
-
   downloadExcel() {
-    let groupeId = this.form.value.groupe_id;
-    let date = this.form.value.date;
+    const groupeId = this.form.value.groupe_id;
+    const date = this.form.value.date;
 
     if (groupeId && date) {
       this.absStudentService.downloadExcel(groupeId, date).subscribe(
@@ -82,7 +90,7 @@ export class IndexAbsStudentComponent {
           window.URL.revokeObjectURL(downloadURL);
           
         },
-        (error) => {
+        () => {
           this.configService.showErrorAlert('Erreur lors du téléchargement du fichier Excel.');
         }
       );

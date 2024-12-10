@@ -1,133 +1,177 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SharedModule } from '../../../../share/shared.model';
-import DataTable from 'datatables.net-dt';
+import { Config } from 'datatables.net';
 import { ConfigService } from '../../../../services/config.service';
-import { AffectStudentService } from '../../services/affect-student.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { GroupeService } from '../../../settings/services/groupe.service';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DataService } from '../../../../services/data.service';
 import { AbsStudentService } from '../../services/abs-student.service';
+import { ApiResponse } from '../../../../model/api-response';
+import { AbsStudent } from '../../models/abs-student';
+import { Subject, takeUntil } from 'rxjs';
+import { Groupe } from '../../../settings/models/groupe';
 
 @Component({
   selector: 'app-edit-abs-student',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './edit-abs-student.component.html',
-  styleUrl: './edit-abs-student.component.css'
+  styleUrl: './edit-abs-student.component.css',
 })
-export class EditAbsStudentComponent {
+export class EditAbsStudentComponent implements OnInit {
   form!: FormGroup;
   submitted = false;
-  students: any = [];
-  groupes: any = [];
-  dtOptions: any = {};
+  absStudent: AbsStudent[] = [];
+  dtOptions: Config = {};
+  loading = false;
+  groupes: Groupe[] = [];
   groupId!: number;
   date!: string;
-  isAllSelected: boolean = false;
+  isAllSelected = false;
+  private destroy$ = new Subject<void>();
 
-  constructor(private fb: FormBuilder, private absStudentService:AbsStudentService, private dataService: DataService, private groupeService: GroupeService, private affectStudentService: AffectStudentService, private actRoute: ActivatedRoute, private configService: ConfigService, private router: Router, private spinner: NgxSpinnerService) { }
+  constructor(
+    private fb: FormBuilder,
+    private absStudentService: AbsStudentService,
+    private dataService: DataService,
+    private actRoute: ActivatedRoute,
+    private configService: ConfigService,
+    private router: Router,
+    private spinner: NgxSpinnerService,
+  ) {}
 
   ngOnInit(): void {
     this.groupId = this.dataService.getGroupeId();
     this.date = this.dataService.getDate();
     this.initializeForm();
-    this.getdata();
+    this.initializeDataTableOptions();
+    this.fetchdata();
   }
-  //@return response()
   initializeForm(): void {
-    let id = this.actRoute.snapshot.paramMap.get('id');
     this.form = this.fb.group({
       groupe_id: [this.groupId],
-      student_id: this.fb.array([], [Validators.required]), // Initialize as FormArray // Initialize as FormArray 
+      student_id: this.fb.array([], [Validators.required]), // Initialize as FormArray // Initialize as FormArray
       date: [this.date],
     });
   }
+  private initializeDataTableOptions(): void {
+    this.dtOptions = {
+      pagingType: 'full_numbers',
+      pageLength: 15,
+      processing: true,
+      lengthMenu: [15, 30, 45],
+      order: [[1, 'desc']],
+      language: {
+        search: 'Rechercher:',
+        lengthMenu: 'Afficher _MENU_ entrées',
+        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+        paginate: {
+          first: 'Premier',
+          last: 'Dernier',
+          next: 'Suivant',
+          previous: 'Précédent',
+        },
+      },
+    };
+  }
+
+  private fetchdata(): void {
+    this.loading = true;
+    this.absStudentService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: AbsStudent[]) => {
+          this.absStudent = data;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+          this.configService.showErrorAlert(
+            "Une erreur s'est produite lors du chargement des data.",
+          );
+        },
+      });
+  }
+
   //@return response()
   get f() {
     return this.form.controls;
   }
-  getdata() {
-    let id = this.actRoute.snapshot.paramMap.get('id');
-    this.affectStudentService.show(id).subscribe((data: any) => {
-      this.students = data.data;
-      if (this.students && this.students.length > 0) { // Check if data exists
-        setTimeout(() => {
-          new DataTable('#datatables', {
-            pagingType: 'full_numbers',
-            pageLength: 15,
-            processing: true,
-            lengthMenu: [15, 30, 45],
-            order: [[1, "desc"]]
-          });
-        }, 1)
-      }
-    });
-  }
 
   //set data to insert in database
-  submit() {
+  submit(): void {
     this.submitted = true;
-    if (!this.form.valid) {
-      return false;
-    } else {
-      console.log(this.form.value);
-      let id = this.actRoute.snapshot.paramMap.get('id');
-      //this.spinner.show();/** spinner starts on init */
-      return this.absStudentService.create(this.form.value).subscribe((res: any) => {
-        if (res == 500) {
-          this.configService.showErrorAlert('Erreur Les données ne sont pas enregistrées');
-        }
-        if (res == 404) {
-          this.configService.showErrorAlert('Error verifier type de la saise ou Déja exist');
-        }
-        if (res == 200) {
-          this.configService.showSuccessAlert('Enregistrement effectuée');
-          //this route for go back to index after insert data
-          this.router.navigateByUrl('/abs-students');
-        }
-      })
+    if (this.form.invalid) {
+      this.configService.showErrorAlert(
+        'Veuillez corriger les erreurs dans le formulaire.',
+      );
+      return;
     }
+
+    this.spinner.show(); /** spinner starts on init */
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
+    this.absStudentService.update(id, this.form.value).subscribe({
+      next: (res: ApiResponse<void>) => {
+        this.spinner.hide();
+        if (res.success) {
+          this.configService.showSuccessAlert(res.message || 'Action réussie.');
+          this.router.navigateByUrl('abs-students');
+        } else {
+          this.configService.showErrorAlert(
+            res.message || 'Une erreur s’est produite.',
+          );
+        }
+      },
+      error: () => {
+        this.spinner.hide();
+        this.configService.showErrorAlert(
+          "Une erreur est survenue lors de l'enregistrement.",
+        );
+      },
+    });
   }
-  // In your component class
-  onCheckboxChange(event: any) {
-    const isChecked = event.target.checked;
-    const studentId = event.target.value;
-    const studentIdArray = this.form.get('student_id') as FormArray;
+  onCheckboxChange(event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+    const isChecked = checkbox.checked;
+    const groupeId = checkbox.value;
+    const groupeIdArray = this.form.get('student_id') as FormArray;
 
     if (isChecked) {
-      // Add student ID to the form array
-      studentIdArray.push(this.fb.control(studentId));
+      if (
+        !groupeIdArray.controls.some((control) => control.value === groupeId)
+      ) {
+        groupeIdArray.push(this.fb.control(groupeId));
+      }
     } else {
-      // Remove student ID from the form array
-      const index = studentIdArray.controls.findIndex((control: AbstractControl) => control.value === studentId);
+      // Remove the group ID from the array if it exists
+      const index = groupeIdArray.controls.findIndex(
+        (control) => control.value === groupeId,
+      );
       if (index !== -1) {
-        studentIdArray.removeAt(index);
+        groupeIdArray.removeAt(index);
       }
     }
   }
-  selectAll(event: any) {
-    const isChecked = event.target.checked;
-    const studentIdArray = this.form.get('student_id') as FormArray;
+  selectAll(event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+    const isChecked = checkbox.checked;
+    const groupeIdArray = this.form.get('student_id') as FormArray;
     this.isAllSelected = isChecked;
 
     if (isChecked) {
-      // Get currently selected student IDs
-      const selectedIds = studentIdArray.value.map((id: any) => id.toString());
-
-      // Add all student IDs that are not already selected
-      this.students.forEach((student: any) => {
-        const id = student.student_id.toString();
-        if (!selectedIds.includes(id)) {
-          studentIdArray.push(this.fb.control(id));
+      const selectedIds = new Set(groupeIdArray.value as string[]);
+      // Add all groupe IDs that are not already selected
+      this.groupes.forEach((groupe: { id: number }) => {
+        const id = groupe.id.toString();
+        if (!selectedIds.has(id)) {
+          groupeIdArray.push(this.fb.control(id));
         }
       });
     } else {
       // Clear the form array
-      while (studentIdArray.length !== 0) {
-        studentIdArray.removeAt(0);
-      }
+      groupeIdArray.clear();
     }
   }
 }

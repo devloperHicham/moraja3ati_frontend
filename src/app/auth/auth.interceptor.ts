@@ -7,7 +7,7 @@ import { switchMap } from 'rxjs/operators';
 export const IS_PUBLIC = new HttpContextToken(() => false);
 
 // Authorization header function
-const addAuthorizationHeader = (req: HttpRequest<any>) => {
+const addAuthorizationHeader = (req: HttpRequest<unknown>) => {
   const token = localStorage.getItem('access_token');
   return req.clone({
     headers: req.headers.set('Authorization', `Bearer ${token || ''}`)

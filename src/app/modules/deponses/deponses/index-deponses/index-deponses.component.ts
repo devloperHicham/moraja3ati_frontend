@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { SharedModule } from '../../../../share/shared.model';
 import DataTable from 'datatables.net-dt';
@@ -12,7 +12,7 @@ import { DeponseService } from '../../services/deponse.service';
   templateUrl: './index-deponses.component.html',
   styleUrl: './index-deponses.component.css'
 })
-export class IndexDeponsesComponent {
+export class IndexDeponsesComponent implements OnInit {
   deponses: any = [];
   dtOptions: any = {};
 

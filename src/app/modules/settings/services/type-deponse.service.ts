@@ -1,33 +1,92 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { catchError, map, Observable, of } from 'rxjs';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
 import { TypeDeponse } from '../models/type-deponse';
+import { ApiResponse } from '../../../model/api-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TypeDeponseService {
+  private readonly endpoint = `${this.configService.URL_API}${this.configService.ENDPOINTS.typeDeponse}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    public http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'type-deponses', this.configService.httpOptions);
+  getAll(): Observable<TypeDeponse[]> {
+    return this.http
+      .get<ApiResponse<TypeDeponse[]>>(this.endpoint, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => {
+          console.error('Error fetching type deponses.');
+          return of([]); // Fallback with an empty array
+        }),
+      );
   }
 
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'type-deponses/' + id, this.configService.httpOptions);
+  show(id: number): Observable<TypeDeponse | null> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .get<ApiResponse<TypeDeponse>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.data) {
+            throw new Error('Type Deponse not found');
+          }
+          return response.data;
+        }),
+        catchError(() => {
+          console.error(`Error fetching Type Deponse with ID`);
+          return of(null); // Return null if the resource isn't found
+        }),
+      );
   }
 
-  create(data: TypeDeponse): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'type-deponses', data, this.configService.httpOptions);
+  create(data: TypeDeponse): Observable<ApiResponse<void>> {
+    return this.http
+      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while creating the type deponse. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  update(id:any, data: TypeDeponse): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'type-deponses/' + id, data, this.configService.httpOptions);
+  update(id: number, data: TypeDeponse): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while updating the type deponse. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'type-deponses/' + id, this.configService.httpOptions);
+  delete(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .delete<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while deleting the type deponse. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 }

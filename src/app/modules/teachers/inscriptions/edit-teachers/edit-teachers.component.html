@@ -2,167 +2,278 @@
     Content body start
 ***********************************-->
 <div class="page-wrapper">
-    <div class="content container-fluid">
-        <div class="row">
-            <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
-                <div class="col-xl-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="mb-0">Modifier un enseignant(e)</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="full_name">Nom complet <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control form-control-rounded" id="full_name"
-                                            placeholder="Entrez le nom complet" name="full_name"
-                                            formControlName="full_name">
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['full_name'].errors?.['required']">
-                                            Nom complet est obligatoire!
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="email">Email</label>
-                                        <input type="email" class="form-control form-control-rounded" id="email"
-                                            placeholder="Entrez l'email" name="email" formControlName="email">
-                                        <!-- error -->
-                                        <div class="text-danger"
-                                            *ngIf="f['email'].invalid && f['email'].errors?.['pattern']">
-                                            Email non valide Example("example&#64;gmail.com").
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="sexe">Sexe <span style="color:red;">*</span></label>
-                                        <select class="form-control form-control-rounded" id="sexe" name="sexe"
-                                            formControlName="sexe" required>
-                                            <option [value]="">--- Sélectionner ---</option>
-                                            <option [value]="1">Masculin</option>
-                                            <option [value]="2">Féminin</option>
-                                        </select>
-                                        <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['sexe'].errors?.['required']">
-                                            Sexe est obligatoire!
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="phone">Téléphone <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control form-control-rounded" id="phone"
-                                            placeholder="Entrez le téléphone" name="phone" formControlName="phone">
-                                        <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['phone'].errors?.['required']">
-                                            Téléphone est obligatoire!
-                                        </div>
-                                        <div class="text-danger"
-                                            *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']">
-                                            Téléphone non valide Example(0650607080).
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="date_fonction">Date d'entrée en fonction <span
-                                                style="color:red;">*</span></label>
-                                        <input type="date" class="form-control form-control-rounded" id="date_fonction"
-                                            name="date_fonction" formControlName="date_fonction" required>
-                                        <!-- Erreur -->
-                                        <div class="text-danger"
-                                            *ngIf="submitted && f['date_fonction'].errors?.['required']">
-                                            Date d'entrée en fonction est obligatoire!
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="active">Status <span style="color:red;">*</span></label>
-                                        <select class="form-control form-control-rounded" id="active" name="active"
-                                            formControlName="active" required>
-                                            <option [value]="">--- Sélectionner ---</option>
-                                            <option [value]="1">Actif</option>
-                                            <option [value]="0">Non actif</option>
-                                        </select>
-
-                                        <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['active'].errors?.['required']">
-                                            active est obligatoire!
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label for="address">Adresse <span style="color:red;">*</span></label>
-                                        <textarea placeholder="Entrez l'adresse"
-                                            class="form-control form-control-rounded" id="address" name="address"
-                                            formControlName="address" rows="5"></textarea>
-                                        <!-- error -->
-                                        <div class="text-danger" *ngIf="submitted && f['address'].errors?.['required']">
-                                            Adresse est obligatoire!
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 form-group mb-3">
-                                        <label class="form-label text-primary">Photo<span
-                                                class="required"></span></label>
-                                        <div class="avatar-upload">
-                                            <div class="avatar-preview">
-                                                <div id="imagePreview"
-                                                    [style.background-image]="imageData ? 'url(' + imageData + ')' : ''">
-                                                </div>
-                                            </div>
-                                            <div class="change-btn mt-1">
-                                                <input (change)="onFileChange($event)" formControlName="image"
-                                                    type='file' class="form-control d-none" id="imageUpload"
-                                                    accept="image/*">
-                                                <label for="imageUpload"
-                                                    class="dlab-upload mb-0 btn btn-primary btn-sm">Choisir
-                                                    un fichier</label>
-                                                <a href="javascript:void(0);"
-                                                    class="btn btn-danger light remove-img ms-2 btn-sm">Supprimer</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+  <div class="content container-fluid">
+    <div class="row">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="mb-0">Modifier un enseignant(e)</h4>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="row">
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="full_name"
+                      >Nom complet <span style="color: red">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control form-control-rounded"
+                      id="full_name"
+                      placeholder="Entrez le nom complet"
+                      name="full_name"
+                      formControlName="full_name"
+                    />
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['full_name'].errors?.['required']"
+                    >
+                      Nom complet est obligatoire!
                     </div>
-                </div>
-                <div class="col-xl-12 col-lg-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="mb-0">Ajouter des matières</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div *ngFor="let data of matiers;" class="col-xl-2 col-xxl-4 col-4">
-                                    <div class="form-check custom-checkbox mb-3">
-                                        <input (change)="onCheckboxChange($event)" [value]="data.id"
-                                            id="matiere_id_{{data.id}}" name="matiere_id" type="checkbox"
-                                            class="form-check-input" [checked]="data.checked">
-                                        <label class="form-check-label"
-                                            for="matiere_id_{{data.id}}">{{data.name}}</label>
-                                    </div>
-                                </div>
-                            </div>
+                  </div>
 
-                            <!-- Error -->
-                            <div class="text-danger" *ngIf="submitted && f['matiere_id'].errors?.['required']">
-                                Matière est obligatoire!
-                            </div>
-                            <div class="col-md-12" style="text-align: center;">
-                                <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
-                            </div>
-                        </div>
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="email">Email</label>
+                    <input
+                      type="email"
+                      class="form-control form-control-rounded"
+                      id="email"
+                      placeholder="Entrez l'email"
+                      name="email"
+                      formControlName="email"
+                    />
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        f['email'].invalid && f['email'].errors?.['pattern']
+                      "
+                    >
+                      Email non valide Example("example&#64;gmail.com").
                     </div>
-                </div>
+                  </div>
 
-            </form>
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="sexe"
+                      >Sexe <span style="color: red">*</span></label
+                    >
+                    <select
+                      class="form-control form-control-rounded"
+                      id="sexe"
+                      name="sexe"
+                      formControlName="sexe"
+                      required
+                    >
+                      <option [value]="">--- Sélectionner ---</option>
+                      <option [value]="1">Masculin</option>
+                      <option [value]="2">Féminin</option>
+                    </select>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['sexe'].errors?.['required']"
+                    >
+                      Sexe est obligatoire!
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="phone"
+                      >Téléphone <span style="color: red">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control form-control-rounded"
+                      id="phone"
+                      placeholder="Entrez le téléphone"
+                      name="phone"
+                      formControlName="phone"
+                    />
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['phone'].errors?.['required']"
+                    >
+                      Téléphone est obligatoire!
+                    </div>
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        f['phone'].invalid && f['phone'].errors?.['pattern']
+                      "
+                    >
+                      Téléphone non valide Example(0650607080).
+                    </div>
+                  </div>
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="date_fonction"
+                      >Date d'entrée en fonction
+                      <span style="color: red">*</span></label
+                    >
+                    <input
+                      type="date"
+                      class="form-control form-control-rounded"
+                      id="date_fonction"
+                      name="date_fonction"
+                      formControlName="date_fonction"
+                      required
+                    />
+                    <!-- Erreur -->
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        submitted && f['date_fonction'].errors?.['required']
+                      "
+                    >
+                      Date d'entrée en fonction est obligatoire!
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="active"
+                      >Status <span style="color: red">*</span></label
+                    >
+                    <select
+                      class="form-control form-control-rounded"
+                      id="active"
+                      name="active"
+                      formControlName="active"
+                      required
+                    >
+                      <option [value]="">--- Sélectionner ---</option>
+                      <option [value]="1">Actif</option>
+                      <option [value]="0">Non actif</option>
+                    </select>
+
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['active'].errors?.['required']"
+                    >
+                      active est obligatoire!
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="address"
+                      >Adresse <span style="color: red">*</span></label
+                    >
+                    <textarea
+                      placeholder="Entrez l'adresse"
+                      class="form-control form-control-rounded"
+                      id="address"
+                      name="address"
+                      formControlName="address"
+                      rows="5"
+                    ></textarea>
+                    <!-- error -->
+                    <div
+                      class="text-danger"
+                      *ngIf="submitted && f['address'].errors?.['required']"
+                    >
+                      Adresse est obligatoire!
+                    </div>
+                  </div>
+                  <div class="col-md-6 form-group mb-3">
+                    <label for="photoo" class="form-label text-primary"
+                      >Photo<span class="required"></span
+                    ></label>
+                    <div id="photoo" class="avatar-upload">
+                      <div class="avatar-preview">
+                        <div
+                          id="imagePreview"
+                          [style.background-image]="
+                            imageData ? 'url(' + imageData + ')' : ''
+                          "
+                        ></div>
+                      </div>
+                      <div class="change-btn mt-1">
+                        <input
+                          (change)="onFileChange($event)"
+                          formControlName="image"
+                          type="file"
+                          class="form-control d-none"
+                          id="imageUpload"
+                          accept="image/*"
+                        />
+                        <label
+                          for="imageUpload"
+                          class="dlab-upload mb-0 btn btn-primary btn-sm"
+                          >Choisir un fichier</label
+                        >
+                        <a
+                          href="javascript:void(0);"
+                          class="btn btn-danger light remove-img ms-2 btn-sm"
+                          >Supprimer</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+        <div class="col-xl-12 col-lg-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="mb-0">Ajouter des matières</h4>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div
+                  *ngFor="let data of matiers"
+                  class="col-xl-2 col-xxl-4 col-4"
+                >
+                  <div class="form-check custom-checkbox mb-3">
+                    <input
+                      (change)="onCheckboxChange($event)"
+                      [value]="data.id"
+                      id="matiere_id_{{ data.id }}"
+                      name="matiere_id"
+                      type="checkbox"
+                      class="form-check-input"
+                      [checked]="data.checked"
+                    />
+                    <label
+                      class="form-check-label"
+                      for="matiere_id_{{ data.id }}"
+                      >{{ data.name }}</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Error -->
+              <div
+                class="text-danger"
+                *ngIf="submitted && f['matiere_id'].errors?.['required']"
+              >
+                Matière est obligatoire!
+              </div>
+              <div class="col-md-12" style="text-align: center">
+                <br /><button class="btn btn-info" [disabled]="form.invalid">
+                  ENREGISTRER
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
     </div>
+  </div>
 </div>
 
 <!--**********************************
     Content body end
 ***********************************-->
-<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-    <p style="font-size: 20px; color: white">Loading...</p>
+<ngx-spinner
+  bdColor="rgba(51,51,51,0.8)"
+  size="large"
+  color="#fff"
+  type="ball-scale-multiple"
+>
+  <p style="font-size: 20px; color: white">Loading...</p>
 </ngx-spinner>

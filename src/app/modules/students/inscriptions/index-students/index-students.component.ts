@@ -1,81 +1,122 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import Swal from 'sweetalert2';
 import { SharedModule } from '../../../../share/shared.model';
-import DataTable from 'datatables.net-dt';
 import { ConfigService } from '../../../../services/config.service';
 import { StudentService } from '../../services/student.service';
-import { ClasseService } from '../../services/classe.service';
-import { ActivatedRoute } from '@angular/router';
+import { Student } from '../../models/student';
+import { Classe } from '../../models/classe';
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { BadgeModule } from 'primeng/badge';
+import DataTable from 'datatables.net-dt';
 
 @Component({
   selector: 'app-index-students',
   standalone: true,
-  imports: [SharedModule],
+  imports: [SharedModule, TableModule, ButtonModule, DialogModule, BadgeModule],
   templateUrl: './index-students.component.html',
-  styleUrl: './index-students.component.css'
+  styleUrl: './index-students.component.css',
 })
-export class IndexStudentsComponent {
-  students: any = [];
-  matiers: any[] = [];
-  dtOptions: any = {};
+export class IndexStudentsComponent implements OnInit {
+  students = signal<Student[]>([]);
+  classes = signal<Classe[]>([]);
 
-  constructor(private studentService: StudentService, private configService: ConfigService, private actRoute: ActivatedRoute, private classeService: ClasseService) { }
+  constructor(
+    private studentService: StudentService,
+    private configService: ConfigService,
+  ) {}
 
   ngOnInit(): void {
-    this.getdata();
+    this.fetchStudents();
   }
 
-  getdata() {
-    this.studentService.getAll().subscribe((data: any) => {
-      this.students = data.data; // Sort data by ID in descending order
-      if (this.students && this.students.length > 0) { // Check if data exists
-        setTimeout(() => {
-          new DataTable('#datatables', {
-            pagingType: 'full_numbers',
-            pageLength: 15,
-            processing: true,
-            lengthMenu: [15, 30, 45],
-            order: [[1, "desc"]]
-          });
-        }, 1)
-      }
+  private initializeDataTableOptions(): void {
+    setTimeout(() => {
+      new DataTable('#datatables', {
+        pagingType: 'full_numbers',
+        pageLength: 15,
+        processing: true,
+        lengthMenu: [15, 30, 45],
+        order: [[1, 'desc']],
+        language: {
+          search: 'Rechercher:',
+          lengthMenu: 'Afficher _MENU_ entrées',
+          info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+          paginate: {
+            first: 'Premier',
+            last: 'Dernier',
+            next: 'Suivant',
+            previous: 'Précédent',
+          },
+        },
+      });
+    }, 1);
+  }
+
+  private fetchStudents(): void {
+    this.studentService.getAll().subscribe({
+      next: (data: Student[]) => {
+        if (data.length > 0) {
+          this.initializeDataTableOptions();
+          this.students.set(data);
+        }
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          "Une erreur s'est produite lors du chargement des données.",
+        );
+      },
     });
   }
 
   // Récupérer les matiers complet de student
-  showMatiers(id: any) {
-    this.classeService.show(id).subscribe((data: any) => {
-      this.matiers = data.data;
+  showMatiers(id: number): void {
+    this.studentService.classe(id).subscribe({
+      next: (data: Classe[]) => {
+        this.classes.set(data);
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des donnes.',
+        );
+      },
     });
   }
-  delete(id: any, i: any) {
+  delete(id: number, index: number): void {
     Swal.fire({
       title: 'Etes-vous sûr de vouloir supprimer?',
-      icon: 'error',
+      icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non'
+      confirmButtonText: 'Oui, supprimer',
+      cancelButtonText: 'Annuler',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.studentService.delete(id).subscribe((data: any) => {
-          if (data == 500) {
-            this.configService.showErrorAlert('Erreur Les données ne sont pas supprimé');
-          }
-          if (data == 600) {
-            this.configService.showErrorAlert('Les données déjà liées avec d\'autres');
-          }
-          if (data == 404) {
-            this.configService.showErrorAlert('les données pas trouvé.');
-          }
-          if (data == 200) {
-            // Remove the deleted row from the DataTable
-            this.students.splice(i, 1);
-            this.configService.showSuccessAlert('La suppression avec enregistrement effectuée.');
-          }
+        this.studentService.delete(id).subscribe({
+          next: (response) => {
+            if (response.success) {
+              const updatedStudents = [...this.students()];
+              updatedStudents.splice(index, 1); // Removes the student at index 1
+              this.students.set(updatedStudents);
+
+              this.configService.showSuccessAlert(
+                response.message || 'Action réussie.',
+              );
+            } else {
+              this.configService.showErrorAlert(
+                response.message || 'Une erreur s’est produite.',
+              );
+            }
+          },
+          error: () => {
+            this.configService.showErrorAlert(
+              'Une erreur est survenue lors de la suppression.',
+            );
+          },
         });
       }
-    })
+    });
   }
 }

@@ -2,88 +2,148 @@
     Content body start
 ***********************************-->
 <div class="page-wrapper">
-    <div class="content container-fluid">
-        <div class="row">
-            <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
-                <div class="col-xl-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="mb-0">Modifier un rappel</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="full_name">Nom complet <span style="color:red;">*</span></label>
-                                    <input type="text" class="form-control form-control-rounded" id="full_name"
-                                        placeholder="Entrez le nom complet" name="full_name"
-                                        formControlName="full_name">
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['full_name'].errors?.['required']">
-                                        Nom complet est obligatoire!
-                                    </div>
-                                    <div class="text-danger"
-                                        *ngIf="f['full_name'].invalid && f['full_name'].errors?.['pattern']">
-                                        Nom complet non valide Example(Hicham Amir).
-                                    </div>
-                                </div>
-
-                                <!-- Level ID -->
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="level_id">Niveau <span style="color:red;">*</span></label>
-                                    <select name="level_id" id="level_id" class="form-control form-control-rounded"
-                                        formControlName="level_id" required>
-                                        <option value="">--- Sélectionner ---</option>
-                                        <option *ngFor="let data of levels" [value]="data.id">{{data.name}}
-                                        </option>
-                                    </select>
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['level_id'].errors?.['required']">
-                                        Niveau est obligatoire?
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="phone">Téléphone <span style="color:red;">*</span></label>
-                                    <input type="text" class="form-control form-control-rounded" id="phone"
-                                        placeholder="Entrez le téléphone" name="phone" formControlName="phone">
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['phone'].errors?.['required']">
-                                        Téléphone est obligatoire!
-                                    </div>
-                                    <div class="text-danger"
-                                        *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']">
-                                        Téléphone non valide Example(0650607080).
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 form-group mb-3">
-                                    <label for="obs">Obsérvation <span style="color:red;">*</span></label>
-                                    <textarea placeholder="Entrez l'Obsérvation"
-                                        class="form-control form-control-rounded" id="obs" name="obs"
-                                        formControlName="obs" rows="5"></textarea>
-                                    <!-- error -->
-                                    <div class="text-danger" *ngIf="submitted && f['obs'].errors?.['required']">
-                                        Obsérvation est obligatoire!
-                                    </div>
-                                    <div class="text-danger" *ngIf="f['obs'].invalid && f['obs'].errors?.['pattern']">
-                                        Observation non valide. Exemple : (consulter pour inscrire en anglais).
-                                    </div>
-                                </div>
-                                <div class="col-md-12" style="text-align: center;">
-                                    <br><button class="btn btn-info" [disabled]="form.invalid">ENREGISTRER</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  <div class="content container-fluid">
+    <div class="row">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="mb-0">Modifier un rappel</h4>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                  <label for="full_name"
+                    >Nom complet <span style="color: red">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-rounded"
+                    id="full_name"
+                    placeholder="Entrez le nom complet"
+                    name="full_name"
+                    formControlName="full_name"
+                  />
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['full_name'].errors?.['required']"
+                  >
+                    Nom complet est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="
+                      f['full_name'].invalid &&
+                      f['full_name'].errors?.['pattern']
+                    "
+                  >
+                    Nom complet non valide Example(Hicham Amir).
+                  </div>
                 </div>
-            </form>
+
+                <!-- Level ID -->
+                <div class="col-md-6 form-group mb-3">
+                  <label for="level_id"
+                    >Niveau <span style="color: red">*</span></label
+                  >
+                  <select
+                    name="level_id"
+                    id="level_id"
+                    class="form-control form-control-rounded"
+                    formControlName="level_id"
+                    required
+                  >
+                    <option value="">--- Sélectionner ---</option>
+                    <option *ngFor="let data of levels" [value]="data.id">
+                      {{ data.name }}
+                    </option>
+                  </select>
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['level_id'].errors?.['required']"
+                  >
+                    Niveau est obligatoire?
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="phone"
+                    >Téléphone <span style="color: red">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-rounded"
+                    id="phone"
+                    placeholder="Entrez le téléphone"
+                    name="phone"
+                    formControlName="phone"
+                  />
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['phone'].errors?.['required']"
+                  >
+                    Téléphone est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="f['phone'].invalid && f['phone'].errors?.['pattern']"
+                  >
+                    Téléphone non valide Example(0650607080).
+                  </div>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                  <label for="obs"
+                    >Obsérvation <span style="color: red">*</span></label
+                  >
+                  <textarea
+                    placeholder="Entrez l'Obsérvation"
+                    class="form-control form-control-rounded"
+                    id="obs"
+                    name="obs"
+                    formControlName="obs"
+                    rows="5"
+                  ></textarea>
+                  <!-- error -->
+                  <div
+                    class="text-danger"
+                    *ngIf="submitted && f['obs'].errors?.['required']"
+                  >
+                    Obsérvation est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="f['obs'].invalid && f['obs'].errors?.['pattern']"
+                  >
+                    Observation non valide. Exemple : (consulter pour inscrire
+                    en anglais).
+                  </div>
+                </div>
+                <div class="col-md-12" style="text-align: center">
+                  <br /><button class="btn btn-info" [disabled]="form.invalid">
+                    ENREGISTRER
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </form>
     </div>
+  </div>
 </div>
 
 <!--**********************************
     Content body end
 ***********************************-->
-<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-    <p style="font-size: 20px; color: white">Loading...</p>
+<ngx-spinner
+  bdColor="rgba(51,51,51,0.8)"
+  size="large"
+  color="#fff"
+  type="ball-scale-multiple"
+>
+  <p style="font-size: 20px; color: white">Loading...</p>
 </ngx-spinner>

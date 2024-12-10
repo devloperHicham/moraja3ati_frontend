@@ -1,12 +1,12 @@
-export class Deponse {
-    id!: Number; 
-    type_deponse_id!: Number; 
-    date!: String; 
-    benefit!: String; 
-    price!: Number; 
-    motif!: String; 
-    kind_payment!: Number; 
-    code_viresment_cheque!: Number; 
-    image!: String; 
-    code!: String; 
+export interface Deponse {
+    id: number; 
+    type_deponse_id: number; 
+    date: string; 
+    benefit: string; 
+    price: number; 
+    motif: string; 
+    kind_payment: number; 
+    code_viresment_cheque: number; 
+    image: string; 
+    code: string; 
 }

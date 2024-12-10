@@ -44,7 +44,9 @@
               "src/app-assets/css/themes/layout-dark.min.css",
               "src/app-assets/css/plugins/switchery.min.css",
               "src/app-assets/css/pages/dashboard1.min.css",
-              "src/assets/css/style.css"
+              "src/assets/css/style.css",
+              "node_modules/ag-grid-community/styles/ag-grid.css",
+              "node_modules/ag-grid-community/styles/ag-theme-alpine.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -57,7 +59,8 @@
               "src/app-assets/js/customizer.min.js",
               "src/app-assets/js/scroll-top.min.js",
               "src/app-assets/js/components-modal.min.js",
-              "src/assets/js/scripts.js"
+              "src/assets/js/scripts.js",
+              "node_modules/jquery/dist/jquery.min.js"
             ]
           },
           "configurations": {
@@ -120,11 +123,23 @@
             ],
             "scripts": []
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
   },
   "cli": {
-    "analytics": "f8111981-591e-4625-9de2-478cca196213"
+    "analytics": "f8111981-591e-4625-9de2-478cca196213",
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }

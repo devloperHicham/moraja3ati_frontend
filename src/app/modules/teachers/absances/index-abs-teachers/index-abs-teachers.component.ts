@@ -1,122 +1,172 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SharedModule } from '../../../../share/shared.model';
-import DataTable from 'datatables.net-dt';
 import { ConfigService } from '../../../../services/config.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { GroupeService } from '../../../settings/services/groupe.service';
+import { Router } from '@angular/router';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { DataService } from '../../../../services/data.service';
 import { AbsTeacherService } from '../../services/abs-teacher.service';
+import { Groupe } from '../../../settings/models/groupe';
+import { Config } from 'datatables.net';
+import { Subject, takeUntil } from 'rxjs';
+import { AbsTeacher } from '../../models/abs-teacher';
+import { ApiResponse } from '../../../../model/api-response';
 
 @Component({
   selector: 'app-index-abs-teachers',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './index-abs-teachers.component.html',
-  styleUrl: './index-abs-teachers.component.css'
+  styleUrl: './index-abs-teachers.component.css',
 })
-export class IndexAbsTeachersComponent {
+export class IndexAbsTeachersComponent implements OnInit, OnDestroy {
   form!: FormGroup;
+  absTeachers: AbsTeacher[] = [];
   submitted = false;
-  groupes: any[] = [];
-  dtOptions: any = {};
-  date!: string;
-  isAllSelected: boolean = false;
+  groupes: Groupe[] = [];
+  dtOptions: Config = {};
+  date: string | null = '';
+  isAllSelected = false;
+  loading = false;
+  private destroy$ = new Subject<void>();
 
-  constructor(private fb: FormBuilder, private absTeacherService: AbsTeacherService, private groupeService: GroupeService, private actRoute: ActivatedRoute, private configService: ConfigService, private router: Router, private spinner: NgxSpinnerService) { }
+  constructor(
+    private fb: FormBuilder,
+    private absTeacherService: AbsTeacherService,
+    private configService: ConfigService,
+    private router: Router,
+    private spinner: NgxSpinnerService,
+  ) {}
 
   ngOnInit(): void {
-    this.getdata();
+    this.initializeDataTableOptions();
+    this.fetchAbsTeachers();
     this.form = this.fb.group({
-      groupe_id: this.fb.array([], [Validators.required]), // Initialize as FormArray // Initialize as FormArray 
-      date: ['', [Validators.required]]
+      groupe_id: this.fb.array([], [Validators.required]), // Initialize as FormArray // Initialize as FormArray
+      date: ['', [Validators.required]],
     });
   }
   //@return response()
   get f() {
     return this.form.controls;
   }
-  getdata() {
-    this.absTeacherService.getAll().subscribe((data: any) => {
-      this.groupes = data.data;
-      if (this.groupes && this.groupes.length > 0) { // Check if data exists
-        setTimeout(() => {
-          new DataTable('#datatables', {
-            pagingType: 'full_numbers',
-            pageLength: 15,
-            processing: true,
-            lengthMenu: [15, 30, 45],
-            order: [[1, "desc"]]
-          });
-        }, 1)
-      }
-    });
+  private initializeDataTableOptions(): void {
+    this.dtOptions = {
+      pagingType: 'full_numbers',
+      pageLength: 15,
+      processing: true,
+      lengthMenu: [15, 30, 45],
+      order: [[1, 'desc']],
+      language: {
+        search: 'Rechercher:',
+        lengthMenu: 'Afficher _MENU_ entrées',
+        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+        paginate: {
+          first: 'Premier',
+          last: 'Dernier',
+          next: 'Suivant',
+          previous: 'Précédent',
+        },
+      },
+    };
+  }
+  private fetchAbsTeachers(): void {
+    this.loading = true;
+    this.absTeacherService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: AbsTeacher[]) => {
+          this.absTeachers = data;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+          this.configService.showErrorAlert(
+            "Une erreur s'est produite lors du chargement des données.",
+          );
+        },
+      });
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   //set data to insert in database
-  submit() {
+  submit(): void {
     this.submitted = true;
-    if (!this.form.valid) {
-      return false;
-    } else {
-      this.spinner.show();
-      //this.spinner.show();/** spinner starts on init */
-      return this.absTeacherService.create(this.form.value).subscribe((res: any) => {
-        if (res == 500) {
-          this.configService.showErrorAlert('Erreur Les données ne sont pas enregistrées');
-        }
-        if (res == 404) {
-          this.configService.showErrorAlert('Error verifier type de la saise ou Déja exist');
-        }
-        if (res == 200) {
-          this.configService.showSuccessAlert('Enregistrement effectuée');
-          //this route for go back to index after insert data
-          this.router.navigateByUrl('/add-abs-teachers');
-        }
-      })
+    if (this.form.invalid) {
+      this.configService.showErrorAlert(
+        'Veuillez corriger les erreurs dans le formulaire.',
+      );
+      return;
     }
+    this.spinner.show();
+    this.absTeacherService.create(this.form.value).subscribe({
+      next: (res: ApiResponse<void>) => {
+        this.spinner.hide();
+        if (res.success) {
+          this.configService.showSuccessAlert(res.message || 'Action réussie.');
+          this.router.navigateByUrl('levels');
+        } else {
+          this.configService.showErrorAlert(
+            res.message || 'Une erreur s’est produite.',
+          );
+        }
+      },
+      error: () => {
+        this.spinner.hide();
+        this.configService.showErrorAlert(
+          "Une erreur est survenue lors de l'enregistrement.",
+        );
+      },
+    });
   }
-
-  // In your component class
-  onCheckboxChange(event: any) {
-    const isChecked = event.target.checked;
-    const groupeId = event.target.value;
+  onCheckboxChange(event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+    const isChecked = checkbox.checked;
+    const groupeId = checkbox.value;
     const groupeIdArray = this.form.get('groupe_id') as FormArray;
 
     if (isChecked) {
-      // Add groupe ID to the form array
-      groupeIdArray.push(this.fb.control(groupeId));
+      if (
+        !groupeIdArray.controls.some((control) => control.value === groupeId)
+      ) {
+        groupeIdArray.push(this.fb.control(groupeId));
+      }
     } else {
-      // Remove groupe ID from the form array
-      const index = groupeIdArray.controls.findIndex((control: AbstractControl) => control.value === groupeId);
+      // Remove the group ID from the array if it exists
+      const index = groupeIdArray.controls.findIndex(
+        (control) => control.value === groupeId,
+      );
       if (index !== -1) {
         groupeIdArray.removeAt(index);
       }
     }
   }
-
-  selectAll(event: any) {
-    const isChecked = event.target.checked;
+  selectAll(event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+    const isChecked = checkbox.checked;
     const groupeIdArray = this.form.get('groupe_id') as FormArray;
     this.isAllSelected = isChecked;
 
     if (isChecked) {
-      // Get currently selected groupe IDs
-      const selectedIds = groupeIdArray.value.map((id: any) => id.toString());
-
+      const selectedIds = new Set(groupeIdArray.value as string[]);
       // Add all groupe IDs that are not already selected
-      this.groupes.forEach((groupe: any) => {
+      this.groupes.forEach((groupe: { id: number }) => {
         const id = groupe.id.toString();
-        if (!selectedIds.includes(id)) {
+        if (!selectedIds.has(id)) {
           groupeIdArray.push(this.fb.control(id));
         }
       });
     } else {
       // Clear the form array
-      while (groupeIdArray.length !== 0) {
-        groupeIdArray.removeAt(0);
-      }
+      groupeIdArray.clear();
     }
   }
 }

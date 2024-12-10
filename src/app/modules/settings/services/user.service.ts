@@ -1,37 +1,123 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { catchError, map, Observable, of } from 'rxjs';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
 import { User } from '../models/user';
+import { ApiResponse } from '../../../model/api-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
+  private readonly endpoint = `${this.configService.URL_API}${this.configService.ENDPOINTS.users}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    public http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'users', this.configService.httpOptions);
+  getAll(): Observable<User[]> {
+    return this.http
+      .get<ApiResponse<User[]>>(this.endpoint, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => {
+          console.error('Error fetching users.');
+          return of([]); // Return empty array on error
+        }),
+      );
   }
 
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'users/' + id, this.configService.httpOptions);
+  show(id: number): Observable<User | null> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .get<ApiResponse<User>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.data) {
+            throw new Error('User not found');
+          }
+          return response.data;
+        }),
+        catchError(() => {
+          console.error(`Error fetching user with ID`);
+          return of(null); // Return null if the user isn't found
+        }),
+      );
   }
 
-  create(data: User): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'users', data, this.configService.httpOptions);
+  create(data: User): Observable<ApiResponse<void>> {
+    return this.http
+      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to create user');
+          }
+          return response;
+        }),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'Error creating user',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  update(id:any, data: User): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'users/' + id, data, this.configService.httpOptions);
+  update(id: number, data: User): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to update user');
+          }
+          return response;
+        }),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'Error updating user',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'users/' + id, this.configService.httpOptions);
+  delete(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .delete<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to delete user');
+          }
+          return response;
+        }),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'Error deleting user',
+          } as ApiResponse<void>);
+        }),
+      );
   }
-//this for switch between users by id 
-  session(id: number): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'sessions/' + id, this.configService.httpOptions);
+
+  // Method to switch between users by ID
+  session(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.endpoint}/${id}`;
+    return this.http
+      .get<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'Error switching users',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 }

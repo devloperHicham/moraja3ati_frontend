@@ -3,42 +3,152 @@ import { Injectable } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
 import { Observable } from 'rxjs';
 import { Groupe } from '../models/groupe';
+import { Level } from '../models/level';
+import { ApiResponse } from '../../../model/api-response';
+import { catchError, map } from 'rxjs/operators';
+import { handleError } from '../../../services/config.service';  // Adjust the import path
+import { AffectTeacher } from '../../teachers/models/affect-teacher';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class GroupeService {
+  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.cycles}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'groupes', this.configService.httpOptions);
-  }
-  getActiveGrp(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'grp-active', this.configService.httpOptions);
-  }
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'groupes/' + id, this.configService.httpOptions);
-  }
-
-  create(data: Groupe): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'groupes', data, this.configService.httpOptions);
-  }
-
-  update(id: any, data: Groupe): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'groupes/' + id, data, this.configService.httpOptions);
-  }
-
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'groupes/' + id, this.configService.httpOptions);
+  /**
+   * Fetch all groups.
+   * @returns Observable<Groupe[]>
+   */
+  getAll(): Observable<Groupe[]> {
+    return this.http
+      .get<ApiResponse<Groupe[]>>(this.url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => handleError('Error fetching groups.', [])),
+      );
   }
 
-  level(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'grp-levels/' + id, this.configService.httpOptions);
+  /**
+   * Fetch all active groups.
+   * @returns Observable<Groupe[]>
+   */
+  getActiveGrp(): Observable<Groupe[]> {
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.activeGroups}`;
+    return this.http
+      .get<ApiResponse<Groupe[]>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => handleError('Error fetching active groups.', [])),
+      );
   }
 
-  teacher(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'grp-teachers/' + id, this.configService.httpOptions);
+  /**
+   * Fetch a single group by ID.
+   * @param id - Group ID
+   * @returns Observable<Groupe>
+   */
+  show(id: number): Observable<Groupe | null> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .get<ApiResponse<Groupe>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || null),
+        catchError(() => handleError('Error fetching group.', null)),
+      );
+  }
+
+  /**
+   * Create a new group.
+   * @param data - Group data
+   * @returns Observable<ApiResponse<void>>
+   */
+  create(data: Groupe): Observable<ApiResponse<void>> {
+    return this.http
+      .post<ApiResponse<void>>(this.url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to create group');
+          }
+          return response;
+        }),
+        catchError(() => handleError('Failed to create group', { success: false, message: 'Une erreur est survenue. Veuillez réessayer.' })),
+      );
+  }
+
+  /**
+   * Update an existing group.
+   * @param id - Group ID
+   * @param data - Updated group data
+   * @returns Observable<ApiResponse<void>>
+   */
+  update(id: number, data: Groupe): Observable<ApiResponse<void>> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to update group');
+          }
+          return response;
+        }),
+        catchError(() => handleError('Failed to update group', { success: false, message: 'Une erreur est survenue. Veuillez réessayer.' })),
+      );
+  }
+
+  /**
+   * Delete a group by ID.
+   * @param id - Group ID
+   * @returns Observable<ApiResponse<void>>
+   */
+  delete(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .delete<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to delete group');
+          }
+          return response;
+        }),
+        catchError(() => handleError('Failed to delete group', { success: false, message: 'Une erreur est survenue. Veuillez réessayer.' })),
+      );
+  }
+
+  /**
+   * Fetch the level associated with a group.
+   * @param id - Group ID
+   * @returns Observable<Level>
+   */
+  level(id: number): Observable<Level[] | null> {
+    const url = `${this.configService.URL_API}${id}${this.configService.ENDPOINTS.grpLevel}`;
+    return this.http
+      .get<ApiResponse<Level[]>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || null),
+        catchError(() => handleError('Level data not found', null)),
+      );
+  }
+
+  /**
+   * Fetch the teacher associated with a group.
+   * @param id - Group ID
+   * @returns Observable<Teacher>
+   */
+  teacher(id: number): Observable<AffectTeacher[] | null> {
+    const url = `${this.configService.URL_API}${id}${this.configService.ENDPOINTS.grpTeachers}`;
+    return this.http
+      .get<ApiResponse<AffectTeacher[]>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || null),
+        catchError(() => handleError('Teacher data not found', null)),
+      );
   }
 }
-

@@ -34,7 +34,7 @@
                             <div class="row">
                                 <div class="col-12 col-sm-6">
                                     <div class="form-group local-forms">
-                                        <label>La Date <span class="login-danger">*</span></label>
+                                        <label for="date">La Date <span class="login-danger">*</span></label>
                                         <input type="date" class="form-control form-control-sm" id="date"
                                             placeholder="Entrez la date " formControlName="date" name="date" required
                                             [value]="">
@@ -96,7 +96,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
-                                                <div class="card" *ngIf="groupes.length == 0">
+                                                <div class="card" *ngIf="groupes.length === 0">
                                                     <div class="card-body">
                                                         <div class="col-md-12">
                                                             <p>

@@ -1,64 +1,113 @@
 <nav class="navbar navbar-expand-lg navbar-light header-navbar navbar-fixed">
-	<div class="container-fluid navbar-wrapper">
-		<div class="navbar-header d-flex">
-			<div class="navbar-toggle menu-toggle d-xl-none d-block float-left align-items-center justify-content-center"
-				data-toggle="collapse"><i class="ft-menu font-medium-3"></i></div>
-		</div>
-		<div class="navbar-container">
-			<div class="collapse navbar-collapse d-block" id="navbarSupportedContent">
-				<ul class="navbar-nav">
-					<li class="dropdown nav-item">
-						<a class="nav-link dropdown-toggle dropdown-notification p-0 mt-2" href="javascript:;"
-							data-toggle="dropdown"><i class="icon-docs font-medium-3"></i><span
-								class="notification badge badge-pill badge-danger">{{ incomplet_paiement }} </span></a>
+  <div class="container-fluid navbar-wrapper">
+    <div class="navbar-header d-flex">
+      <div
+        class="navbar-toggle menu-toggle d-xl-none d-block float-left align-items-center justify-content-center"
+        data-toggle="collapse"
+      >
+        <i class="ft-menu font-medium-3"></i>
+      </div>
+    </div>
+    <div class="navbar-container">
+      <div class="collapse navbar-collapse d-block" id="navbarSupportedContent">
+        <ul class="navbar-nav">
+          <li class="dropdown nav-item">
+            <a
+              class="nav-link dropdown-toggle dropdown-notification p-0 mt-2"
+              href="#"
+              data-toggle="dropdown"
+              ><i class="icon-docs font-medium-3"></i
+              ><span class="notification badge badge-pill badge-danger"
+                >{{ incomplet_paiement }}
+              </span></a
+            >
 
-						<div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
-							aria-labelledby="dropdownBasic1">
-							<a class="dropdown-item" routerLink="/incomplet-paiements" routerLinkActive="active">
-								<div class="d-flex align-items-center"><i
-										class="ft-arrow-right submenu-icon"></i>&nbsp;&nbsp;<span>(<strong>{{
-											incomplet_paiement }}</strong>)&nbsp;
-										Incomplet de paiement</span></div>
-							</a>
-							<div class="dropdown-divider"></div>
-						</div>
-					</li>
-					<li class="dropdown nav-item">
-						<a class="nav-link dropdown-toggle dropdown-notification p-0 mt-2" href="javascript:;"
-							data-toggle="dropdown"><i class="ft-bell font-medium-3"></i><span
-								class="notification badge badge-pill badge-danger">{{ retard_paiement }}</span></a>
+            <div
+              class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
+              aria-labelledby="dropdownBasic1"
+            >
+              <a
+                class="dropdown-item"
+                routerLink="/incomplet-paiements"
+                routerLinkActive="active"
+              >
+                <div class="d-flex align-items-center">
+                  <i class="ft-arrow-right submenu-icon"></i>&nbsp;&nbsp;<span
+                    >(<strong>{{ incomplet_paiement }}</strong
+                    >)&nbsp; Incomplet de paiement</span
+                  >
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+            </div>
+          </li>
+          <li class="dropdown nav-item">
+            <a
+              class="nav-link dropdown-toggle dropdown-notification p-0 mt-2"
+              href="#"
+              data-toggle="dropdown"
+              ><i class="ft-bell font-medium-3"></i
+              ><span class="notification badge badge-pill badge-danger">{{
+                retard_paiement
+              }}</span></a
+            >
 
-						<div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
-							aria-labelledby="dropdownBasic1">
-							<a class="dropdown-item" routerLink="/retard-paiements" routerLinkActive="active">
-								<div class="d-flex align-items-center"><i
-										class="ft-arrow-right submenu-icon"></i>&nbsp;&nbsp;<span>(<strong>{{
-											retard_paiement}} </strong>)&nbsp;
-										retard de paiement</span></div>
-							</a>
-							<div class="dropdown-divider"></div>
-						</div>
-					</li>
-					<li class="dropdown nav-item mr-1"><a
-							class="nav-link dropdown-toggle user-dropdown d-flex align-items-end" id="dropdownBasic2"
-							href="javascript:;" data-toggle="dropdown">
-							<i class="icon-settings"></i></a>
-						<div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
-							aria-labelledby="dropdownBasic2">
-							<a class="dropdown-item" routerLink="/edit-password">
-								<div class="d-flex align-items-center"><i class="ft-edit mr-2"></i><span>Modifier
-										password</span></div>
-							</a>
-							<div class="dropdown-divider"></div>
-							<a class="dropdown-item" (click)="logout()">
-								<div class="d-flex align-items-center"><i
-										class="ft-power mr-2"></i><span>Déconnexion</span></div>
-							</a>
-						</div>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
+            <div
+              class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
+              aria-labelledby="dropdownBasic1"
+            >
+              <a
+                class="dropdown-item"
+                routerLink="/retard-paiements"
+                routerLinkActive="active"
+              >
+                <div class="d-flex align-items-center">
+                  <i class="ft-arrow-right submenu-icon"></i>&nbsp;&nbsp;<span
+                    >(<strong>{{ retard_paiement }} </strong>)&nbsp; retard de
+                    paiement</span
+                  >
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+            </div>
+          </li>
+          <li class="dropdown nav-item mr-1">
+            <a
+              class="nav-link dropdown-toggle user-dropdown d-flex align-items-end"
+              id="dropdownBasic2"
+              href="#"
+              data-toggle="dropdown"
+            >
+              <i class="icon-settings"></i
+            ></a>
+            <div
+              class="dropdown-menu text-left dropdown-menu-right m-0 pb-0"
+              aria-labelledby="dropdownBasic2"
+            >
+              <a class="dropdown-item" routerLink="/edit-password">
+                <div class="d-flex align-items-center">
+                  <i class="ft-edit mr-2"></i><span>Modifier password</span>
+                </div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a
+                class="dropdown-item"
+                (click)="logout()"
+                tabindex="0"
+                role="button"
+                (keyup.enter)="logout()"
+                (keyup.space)="logout()"
+                aria-label="Déconnexion"
+              >
+                <div class="d-flex align-items-center">
+                  <i class="ft-power mr-2"></i><span>Déconnexion</span>
+                </div>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </nav>
 <!-- Navbar (Header) Ends-->

@@ -1,39 +1,132 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { catchError, map, Observable, of } from 'rxjs';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
 import { User } from '../model/user';
 import { EditPassword } from '../model/edit-password';
+import { ApiResponse } from '../../../model/api-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
+  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.users}`;
 
-  constructor(public http: HttpClient, private configService: ConfigService) { }
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {}
 
-  getAll(): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'users', this.configService.httpOptions);
+  /**
+   * Fetch all users.
+   */
+  getAll(): Observable<User[]> {
+    return this.http
+      .get<ApiResponse<User[]>>(this.url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response.data || []),
+        catchError(() => {
+          console.error('Error fetching users.');
+          return of([]);
+        }),
+      );
   }
 
-  show(id: any): Observable<any> {
-    return this.http.get(this.configService.URL_API + 'users/' + id, this.configService.httpOptions);
+  /**
+   * Fetch a single user by ID.
+   * @param id - The ID of the user.
+   */
+  show(id: number): Observable<User | null> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .get<ApiResponse<User>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.data) {
+            throw new Error('User data not found.');
+          }
+          return response.data;
+        }),
+        catchError(() => {
+          console.error('Error fetching user.');
+          return of(null);
+        }),
+      );
   }
 
-  create(data: User): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'users', data, this.configService.httpOptions);
+  /**
+   * Create a new user.
+   * @param data - The user object to create.
+   */
+  create(data: User): Observable<ApiResponse<void>> {
+    return this.http
+      .post<ApiResponse<void>>(this.url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  update(id:any, data: User): Observable<any> {
-    return this.http.put(this.configService.URL_API + 'users/' + id, data, this.configService.httpOptions);
+  /**
+   * Update an existing user.
+   * @param id - The ID of the user.
+   * @param data - The updated user data.
+   */
+  update(id: number, data: User): Observable<ApiResponse<void>> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete(this.configService.URL_API + 'users/' + id, this.configService.httpOptions);
+  /**
+   * Delete a user by ID.
+   * @param id - The ID of the user.
+   */
+  delete(id: number): Observable<ApiResponse<void>> {
+    const url = `${this.url}/${id}`;
+    return this.http
+      .delete<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred. Please try again.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 
-  editPassword(data: EditPassword): Observable<any> {
-    return this.http.post(this.configService.URL_API + 'edit-password', data, this.configService.httpOptions);
+  /**
+   * Edit the password of a user.
+   * @param data - The object containing password details.
+   */
+  editPassword(data: EditPassword): Observable<ApiResponse<void>> {
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.editPassword}`;
+    return this.http
+      .post<ApiResponse<void>>(url, data, this.configService.httpOptions)
+      .pipe(
+        map((response) => response),
+        catchError(() => {
+          return of({
+            success: false,
+            message: 'An error occurred while updating the password.',
+          } as ApiResponse<void>);
+        }),
+      );
   }
 }
-
