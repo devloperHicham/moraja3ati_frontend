@@ -1,11 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { TeacherService } from '../../services/teacher.service';
 import { ConfigService } from '../../../../services/config.service';
 import { SharedModule } from '../../../../share/shared.model';
-import { Config } from 'datatables.net';
 import Swal from 'sweetalert2';
 import { Teacher } from '../../models/teacher';
-import { Subject, takeUntil } from 'rxjs';
+import DataTable from 'datatables.net-dt';
 
 @Component({
   selector: 'app-index-teachers',
@@ -14,11 +13,8 @@ import { Subject, takeUntil } from 'rxjs';
   templateUrl: './index-teachers.component.html',
   styleUrls: ['./index-teachers.component.css'],
 })
-export class IndexTeachersComponent implements OnInit, OnDestroy {
+export class IndexTeachersComponent implements OnInit {
   teachers: Teacher[] = [];
-  dtOptions: Config = {};
-  loading = false;
-  private destroy$ = new Subject<void>();
 
   constructor(
     private teacherService: TeacherService,
@@ -26,48 +22,44 @@ export class IndexTeachersComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.initializeDataTableOptions();
-    this.fetchTeachers();
+    this.fetchSchools();
   }
 
   private initializeDataTableOptions(): void {
-    this.dtOptions = {
-      pagingType: 'full_numbers',
-      pageLength: 15,
-      processing: true,
-      lengthMenu: [15, 30, 45],
-      order: [[1, 'desc']],
-      language: {
-        search: 'Rechercher:',
-        lengthMenu: 'Afficher _MENU_ entrées',
-        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
-        paginate: {
-          first: 'Premier',
-          last: 'Dernier',
-          next: 'Suivant',
-          previous: 'Précédent',
-        },
-      },
-    };
-  }
-
-  private fetchTeachers(): void {
-    this.loading = true;
-    this.teacherService
-      .getAll()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: Teacher[]) => {
-          this.teachers = data;
-          this.loading = false;
-        },
-        error: () => {
-          this.loading = false;
-          this.configService.showErrorAlert(
-            "Une erreur s'est produite lors du chargement des données.",
-          );
+    setTimeout(() => {
+      new DataTable('#datatables', {
+        pagingType: 'full_numbers',
+        pageLength: 15,
+        processing: true,
+        lengthMenu: [15, 30, 45],
+        order: [[1, 'desc']],
+        language: {
+          search: 'Rechercher:',
+          lengthMenu: 'Afficher _MENU_ entrées',
+          info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
+          paginate: {
+            first: 'Premier',
+            last: 'Dernier',
+            next: 'Suivant',
+            previous: 'Précédent',
+          },
         },
       });
+    }, 1);
+  }
+
+  private fetchSchools(): void {
+    this.teacherService.getAll().subscribe({
+      next: (data: Teacher[]) => {
+        this.initializeDataTableOptions();
+        this.teachers = data;
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des donnes.',
+        );
+      },
+    });
   }
 
   delete(id: number, index: number): void {
@@ -81,34 +73,26 @@ export class IndexTeachersComponent implements OnInit, OnDestroy {
       cancelButtonText: 'Annuler',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.teacherService
-          .delete(id)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-            next: (response) => {
-              if (response.success) {
-                this.teachers.splice(index, 1);
-                this.configService.showSuccessAlert(
-                  response.message || 'Action réussie.',
-                );
-              } else {
-                this.configService.showErrorAlert(
-                  response.message || 'Une erreur s’est produite.',
-                );
-              }
-            },
-            error: () => {
-              this.configService.showErrorAlert(
-                'Une erreur est survenue lors de la suppression.',
+        this.teacherService.delete(id).subscribe({
+          next: (response) => {
+            if (response.success) {
+              this.teachers.splice(index, 1);
+              this.configService.showSuccessAlert(
+                response.message || 'Action réussie.',
               );
-            },
-          });
+            } else {
+              this.configService.showErrorAlert(
+                response.message || 'Une erreur s’est produite.',
+              );
+            }
+          },
+          error: () => {
+            this.configService.showErrorAlert(
+              'Une erreur est survenue lors de la suppression.',
+            );
+          },
+        });
       }
     });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 }

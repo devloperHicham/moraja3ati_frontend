@@ -83,6 +83,7 @@ export class IndexStudentsComponent implements OnInit {
       },
     });
   }
+  
   delete(id: number, index: number): void {
     Swal.fire({
       title: 'Etes-vous sûr de vouloir supprimer?',

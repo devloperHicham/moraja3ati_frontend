@@ -1,11 +1,9 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { Subject, takeUntil } from 'rxjs';
 import { SharedModule } from '../../../../share/shared.model';
 import { ConfigService } from '../../../../services/config.service';
 import { TypeDeponseService } from '../../services/type-deponse.service';
 import { TypeDeponse } from '../../models/type-deponse'; // Assuming a model for TypeDeponse
-import { Config } from 'datatables.net';
 
 @Component({
   selector: 'app-index-type-deponses',
@@ -14,11 +12,8 @@ import { Config } from 'datatables.net';
   templateUrl: './index-type-deponses.component.html',
   styleUrls: ['./index-type-deponses.component.css'],
 })
-export class IndexTypeDeponsesComponent implements OnInit, OnDestroy {
+export class IndexTypeDeponsesComponent implements OnInit {
   typeDeponses: TypeDeponse[] = [];
-  dtOptions: Config = {};
-  loading = false;
-  private destroy$ = new Subject<void>();
 
   constructor(
     private typeDeponseService: TypeDeponseService,
@@ -26,48 +21,20 @@ export class IndexTypeDeponsesComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.initializeDataTableOptions();
-    this.fetchTypeDeponses();
+    this.fetchSchools();
   }
 
-  private initializeDataTableOptions(): void {
-    this.dtOptions = {
-      pagingType: 'full_numbers',
-      pageLength: 15,
-      processing: true,
-      lengthMenu: [15, 30, 45],
-      order: [[1, 'desc']],
-      language: {
-        search: 'Rechercher:',
-        lengthMenu: 'Afficher _MENU_ entrées',
-        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
-        paginate: {
-          first: 'Premier',
-          last: 'Dernier',
-          next: 'Suivant',
-          previous: 'Précédent',
-        },
+  private fetchSchools(): void {
+    this.typeDeponseService.getAll().subscribe({
+      next: (data: TypeDeponse[]) => {
+        this.typeDeponses = data;
       },
-    };
-  }
-
-  private fetchTypeDeponses(): void {
-    this.loading = true;
-    this.typeDeponseService
-      .getAll()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (typeDeponses: TypeDeponse[]) => {
-          this.typeDeponses = typeDeponses;
-          this.loading = false;
-        },
-        error: () => {
-          this.loading = false;
-          this.configService.showErrorAlert(
-            "Une erreur s'est produite lors du chargement des types de dépenses."
-          );
-        },
-      });
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des donnes.',
+        );
+      },
+    });
   }
 
   delete(id: number, index: number): void {
@@ -81,30 +48,26 @@ export class IndexTypeDeponsesComponent implements OnInit, OnDestroy {
       cancelButtonText: 'Annuler',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.typeDeponseService
-          .delete(id)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-            next: (response) => {
-              if (response.success) {
-                this.typeDeponses.splice(index, 1);
-                this.configService.showSuccessAlert(response.message || 'Suppression réussie.');
-              } else {
-                this.configService.showErrorAlert(response.message || 'Une erreur s’est produite.');
-              }
-            },
-            error: () => {
-              this.configService.showErrorAlert(
-                'Une erreur est survenue lors de la suppression.'
+        this.typeDeponseService.delete(id).subscribe({
+          next: (response) => {
+            if (response.success) {
+              this.typeDeponses.splice(index, 1);
+              this.configService.showSuccessAlert(
+                response.message || 'Action réussie.',
               );
-            },
-          });
+            } else {
+              this.configService.showErrorAlert(
+                response.message || 'Une erreur s’est produite.',
+              );
+            }
+          },
+          error: () => {
+            this.configService.showErrorAlert(
+              'Une erreur est survenue lors de la suppression.',
+            );
+          },
+        });
       }
     });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 }

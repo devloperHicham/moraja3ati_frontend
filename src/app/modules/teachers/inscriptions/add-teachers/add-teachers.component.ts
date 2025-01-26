@@ -101,8 +101,8 @@ export class AddTeachersComponent implements OnInit {
       formData.append('image', this.selectedImage);
     }
     // Append matiere_id values individually
-    this.form.value.matiere_id.forEach((matiereId: FormGroup) => {
-      formData.append('matiere_id[]', matiereId.value);
+    this.form.value.matiere_id.forEach((matiereId: string) => {
+      formData.append('matiere_id[]', matiereId);
     });
     this.teacherService.create(formData).subscribe({
       next: (res: ApiResponse<void>) => {
@@ -124,10 +124,6 @@ export class AddTeachersComponent implements OnInit {
       },
     });
   }
-  system(val: Event): void {
-    const target = val.target as HTMLSelectElement;
-    this.form.get('system')?.setValue(target.value);
-  }
 
   getMatiers(): void {
     this.matiereService.getAll().subscribe({
@@ -141,6 +137,7 @@ export class AddTeachersComponent implements OnInit {
       },
     });
   }
+
   // Function to handle image upload and set it to the form control
   onFileChange(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -151,18 +148,19 @@ export class AddTeachersComponent implements OnInit {
       console.warn('Aucun fichier sélectionné.');
     }
   }
+
   // In your component class
   onCheckboxChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
+    const input = event.target as HTMLInputElement; // Ensure proper type casting
     const isChecked = input.checked;
     const matiereId = input.value;
     const matiereIdArray = this.form.get('matiere_id') as FormArray;
 
     if (isChecked) {
-      // Ajouter l'ID de la matière dans le tableau
+      // Add matiere ID to the form array
       matiereIdArray.push(this.fb.control(matiereId));
     } else {
-      // Supprimer l'ID de la matière du tableau
+      // Remove matiere ID from the form array
       const index = matiereIdArray.controls.findIndex(
         (control: AbstractControl) => control.value === matiereId,
       );

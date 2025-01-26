@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {
+  AbstractControl,
   FormArray,
   FormBuilder,
   FormControl,
@@ -40,7 +41,7 @@ export class AddPaiementStudentsComponent implements OnInit {
 
   ngOnInit(): void {
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
-    this.getDataMaiers(); //this for display data
+    this.getDataMatieres(); //this for display data
     this.form = this.fb.group({
       date: new FormControl(this.configService.getTodayDate(), [
         Validators.required,
@@ -49,10 +50,12 @@ export class AddPaiementStudentsComponent implements OnInit {
       classe_id: this.fb.array([], Validators.required), // Initialize as FormArray // Initialize as FormArray
     });
   }
+
   //@return response()
   get f() {
     return this.form.controls;
   }
+
   //set data to insert in database
   submit(): void {
     this.submitted = true;
@@ -62,10 +65,9 @@ export class AddPaiementStudentsComponent implements OnInit {
       );
       return;
     }
-
     this.spinner.show(); /** spinner starts on init */
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
-    this.payStudentService.update(id, this.form.value).subscribe({
+    this.payStudentService.create(this.form.value).subscribe({
       next: (res: ApiResponse<void>) => {
         this.spinner.hide();
         if (res.success) {
@@ -85,13 +87,14 @@ export class AddPaiementStudentsComponent implements OnInit {
       },
     });
   }
-  getDataMaiers(): void {
+
+  getDataMatieres(): void {
     this.sumMatiers = 0;
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.classeService.showByStudentID(id).subscribe({
       next: (data: Classe[]) => {
         this.classes = data;
-        // Accumulate the price of each matier
+        // Accumulate the price of each matiere
         this.classes.forEach((classe: Classe) => {
           this.sumMatiers += Number(classe.price) || 0;
         });
@@ -103,7 +106,8 @@ export class AddPaiementStudentsComponent implements OnInit {
       },
     });
   }
-  getMatiers(): void {
+
+  getMatieres(): void {
     this.sumMatiers = 0;
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.classeService.showByStudentID(id).subscribe({
@@ -117,6 +121,7 @@ export class AddPaiementStudentsComponent implements OnInit {
       },
     });
   }
+
   getDataDates(event: Event): void {
     const id = event.target as HTMLInputElement;
     this.form.get('date')?.setValue(id);
@@ -129,21 +134,18 @@ export class AddPaiementStudentsComponent implements OnInit {
 
   // In your component class
   onCheckboxChange(event: Event): void {
-    const checkbox = event.target as HTMLInputElement;
-    const isChecked = checkbox.checked;
-    const groupeId = checkbox.value;
+    const input = event.target as HTMLInputElement; // Ensure proper type casting
+    const isChecked = input.checked;
+    const matiereId = input.value;
     const matiereIdArray = this.form.get('classe_id') as FormArray;
 
     if (isChecked) {
-      if (
-        !matiereIdArray.controls.some((control) => control.value === groupeId)
-      ) {
-        matiereIdArray.push(this.fb.control(groupeId));
-      }
+      // Add matiere ID to the form array
+      matiereIdArray.push(this.fb.control(matiereId));
     } else {
-      // Remove the group ID from the array if it exists
+      // Remove matiere ID from the form array
       const index = matiereIdArray.controls.findIndex(
-        (control) => control.value === groupeId,
+        (control: AbstractControl) => control.value === matiereId,
       );
       if (index !== -1) {
         matiereIdArray.removeAt(index);

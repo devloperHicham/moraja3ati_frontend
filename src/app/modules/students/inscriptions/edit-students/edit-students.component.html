@@ -56,6 +56,12 @@
                   <!-- error -->
                   <div
                     class="text-danger"
+                    *ngIf="submitted && f['email'].errors?.['required']"
+                  >
+                    Email est obligatoire!
+                  </div>
+                  <div
+                    class="text-danger"
                     *ngIf="f['email'].invalid && f['email'].errors?.['pattern']"
                   >
                     Email non valide Example("example&#64;gmail.com").
@@ -100,10 +106,7 @@
                     required
                   >
                     <option value="">--- Sélectionner ---</option>
-                    <option
-                      *ngFor="let data of cycles; let i = index"
-                      [value]="data.id"
-                    >
+                    <option *ngFor="let data of cycles" [value]="data.id">
                       {{ data.name }}
                     </option>
                   </select>
@@ -190,12 +193,9 @@
                   </div>
                   <div
                     class="text-danger"
-                    *ngIf="
-                      f['full_name'].invalid &&
-                      f['full_name'].errors?.['pattern']
-                    "
+                    *ngIf="f['price'].invalid && f['price'].errors?.['pattern']"
                   >
-                    Frais d'inscription non valide Example(0 ou 150).
+                    Frais d'inscription non valide Example(00 or 50).
                   </div>
                 </div>
 
@@ -214,7 +214,6 @@
                     <option value="1" selected>Actif</option>
                     <option value="0">Non actif</option>
                   </select>
-
                   <!-- error -->
                   <div
                     class="text-danger"
@@ -225,9 +224,7 @@
                 </div>
 
                 <div class="col-md-6 form-group mb-3">
-                  <label for="address"
-                    >Adresse <span style="color: red">*</span></label
-                  >
+                  <label for="address">Adresse</label>
                   <textarea
                     placeholder="Entrez l'adresse"
                     class="form-control form-control-rounded"
@@ -243,22 +240,33 @@
                   >
                     Adresse est obligatoire!
                   </div>
+                  <div
+                    class="text-danger"
+                    *ngIf="
+                      f['address'].invalid && f['address'].errors?.['pattern']
+                    "
+                  >
+                    Adresse non valide Example(Sect nahda NO 150 laayayda salé
+                    ).
+                  </div>
                 </div>
 
                 <div class="col-md-6 form-group mb-3">
-                  <label for="photo_" class="form-label text-primary"
+                  <label for="div_photo" class="form-label text-primary"
                     >Photo<span class="required"></span
                   ></label>
-                  <div id="photo_" class="avatar-upload">
-                    <div class="avatar-preview">
-                      <div
-                        id="imagePreview"
-                        [style.background-image]="
-                          imageData
-                            ? 'url(' + imageData + ')'
-                            : 'url(assets/template/images/no-img-avatar.png)'
+                  <div id="div_photo" class="avatar-upload">
+                    <div *ngIf="imageData">
+                      <img
+                        [src]="imageData"
+                        style="
+                          width: 80px;
+                          height: 80px;
+                          object-fit: cover;
+                          border-radius: 50%;
                         "
-                      ></div>
+                        alt="Teacher Image"
+                      />
                     </div>
                     <div class="change-btn mt-1">
                       <input
@@ -274,9 +282,7 @@
                         class="dlab-upload mb-0 btn btn-primary btn-sm"
                         >Choisir un fichier</label
                       >
-                      <a
-                        href="javascript:void(0);"
-                        class="btn btn-danger light remove-img ms-2 btn-sm"
+                      <a class="btn btn-danger light remove-img ms-2 btn-sm"
                         >Supprimer</a
                       >
                     </div>
@@ -295,14 +301,14 @@
             </div>
             <div class="card-body">
               <!--column-->
-              <div class="col-xl-12" data-wow-delay="1.5s">
+              <div class="col-xl-12">
                 <div class="table-responsive">
                   <table id="myTable" class="table table-sm table-hover m-0">
                     <thead class="thead-light">
                       <tr>
                         <th style="width: 80px">#</th>
                         <th>Groupe</th>
-                        <th>matière</th>
+                        <th>Matière</th>
                         <th>Enseignant(e)</th>
                         <th>Montant</th>
                         <th>Date</th>
@@ -312,7 +318,7 @@
                     </thead>
                     <tbody>
                       <!-- this for display matiers -->
-                      <tr *ngFor="let data of classes; let i = index">
+                      <tr *ngFor="let data of classes(); let i = index">
                         <td>{{ i + 1 }}</td>
                         <td>{{ data.groupe_name }}</td>
                         <td>{{ data.matiere_name }}</td>
@@ -347,15 +353,22 @@
                               <i class="fa fa-times"></i>
                             </button>
                           </div>
-                          <span *ngIf="data.active === 0">
-                            {{ data.updated_at.slice(0, 10) }}
-                          </span>
+                          <div
+                            *ngIf="data.active === 0"
+                            class="d-flex"
+                            style="width: 30px"
+                          >
+                            <span>
+                              Supprimé
+                              {{ data?.updated_at | date: "dd-MM-yyyy" }}
+                            </span>
+                          </div>
                         </td>
                       </tr>
                       <!-- this for new row matiers -->
                       <tr *ngFor="let row of subjectData; let i = index">
-                        <td style="text-align: left">..</td>
-                        <td style="width: 20%">
+                        <td style="text-align: left">...</td>
+                        <td>
                           <select
                             data-live-search="true"
                             (change)="getDataGroupes($event, i)"
@@ -364,7 +377,7 @@
                             class="form-control form-control-sm"
                             required
                           >
-                            <option value="">- Sélectionner -</option>
+                            <option value="">--- Sélectionner ---</option>
                             <option
                               *ngFor="let group of groupes"
                               [value]="group.id"
@@ -373,7 +386,7 @@
                             </option>
                           </select>
                         </td>
-                        <td style="width: 20%">
+                        <td>
                           <select
                             name="matiere_id"
                             id="matiere_id{{ i }}"
@@ -381,14 +394,14 @@
                             required
                           >
                             <option
-                              *ngFor="let matiere of matiers"
+                              *ngFor="let matiere of matieres[i]"
                               [value]="matiere.id"
                             >
                               {{ matiere.name }}
                             </option>
                           </select>
                         </td>
-                        <td style="width: 20%">
+                        <td>
                           <select
                             name="teacher_id"
                             id="teacher_id{{ i }}"
@@ -396,14 +409,14 @@
                             required
                           >
                             <option
-                              *ngFor="let teacher of teachers"
+                              *ngFor="let teacher of teachers[i]"
                               [value]="teacher.id"
                             >
                               {{ teacher.full_name }}
                             </option>
                           </select>
                         </td>
-                        <td style="width: 20%">
+                        <td>
                           <input
                             (change)="getDataPrices($event, i)"
                             type="number"
@@ -416,7 +429,7 @@
                             required
                           />
                         </td>
-                        <td style="width: 20%">
+                        <td>
                           <input
                             (change)="getDataDates($event, i)"
                             type="date"
@@ -428,12 +441,12 @@
                             [value]="getTodayDate()"
                           />
                         </td>
-                        <td style="text-align: left">..</td>
+                        <td style="text-align: left">...</td>
                         <td>
                           <button
+                            class="btn btn-danger btn-sm"
                             (click)="removeRow(i)"
-                            type="button"
-                            class="btn btn-danger btn-sm mr-2"
+                            (keydown.enter)="removeRow(i)"
                           >
                             <i class="fa fa-times"></i>
                           </button>
@@ -459,7 +472,7 @@
                 </div>
               </div>
               <!--/column-->
-              <div style="text-align: center" class="col-md-12">
+              <div class="col-md-12" style="text-align: center">
                 <br /><button class="btn btn-info" [disabled]="form.invalid">
                   ENREGISTRER
                 </button>
@@ -479,6 +492,7 @@
   size="large"
   color="#fff"
   type="ball-scale-multiple"
+  aria-live="polite"
 >
   <p style="font-size: 20px; color: white">Loading...</p>
 </ngx-spinner>

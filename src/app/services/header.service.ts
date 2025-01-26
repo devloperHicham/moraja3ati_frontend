@@ -20,10 +20,15 @@ export class HeaderService {
     return this.http
       .get<ApiResponse<Header>>(this.url, this.configService.httpOptions)
       .pipe(
-        map((response) => response.data || null),
+        map((response) => {
+          if (!response.data) {
+            throw new Error('User data not found.');
+          }
+          return response.data;
+        }),
         catchError(() => {
-          console.error('Error fetching data');
-          return of(null); // Return an empty array on error
+          console.error('Error fetching user.');
+          return of(null);
         }),
       );
   }

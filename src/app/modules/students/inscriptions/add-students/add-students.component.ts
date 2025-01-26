@@ -34,8 +34,8 @@ export class AddStudentsComponent implements OnInit {
   cycles: Cycle[] = [];
   levels: Level[] = [];
   groupes: Groupe[] = [];
-  matiers: MatiereStudent[] = [];
-  teachers: TeacherStudent[] = [];
+  matieres: MatiereStudent[][] = [];
+  teachers: TeacherStudent[][] = [];
   affectTeacher: AffectTeacher[] = [];
   selectedImage: File | null = null;
 
@@ -94,7 +94,7 @@ export class AddStudentsComponent implements OnInit {
       cycle_id: ['', [Validators.required]],
       level_id: ['', [Validators.required]],
       image: [''],
-      matiere_id: this.fb.array([]),
+      matiere_id: this.fb.array([]), 
       teacher_id: this.fb.array([]),
       groupe_id: this.fb.array([]),
       price_classe: this.fb.array([]),
@@ -131,7 +131,7 @@ export class AddStudentsComponent implements OnInit {
 
   submit(): void {
     this.submitted = true;
-    if (this.form.invalid && this.subjectData.length === 0) {
+    if (this.form.invalid || this.subjectData.length === 0) {
       this.configService.showErrorAlert(
         'Veuillez corriger les erreurs dans le formulaire.',
       );
@@ -191,7 +191,7 @@ export class AddStudentsComponent implements OnInit {
         this.spinner.hide();
         if (res.success) {
           this.configService.showSuccessAlert(res.message || 'Action réussie.');
-          this.router.navigateByUrl('cycles');
+          this.router.navigateByUrl('students');
         } else {
           this.configService.showErrorAlert(
             res.message || 'Une erreur s’est produite.',
@@ -215,9 +215,11 @@ export class AddStudentsComponent implements OnInit {
       this.selectedImage = input.files[0];
     }
   }
+
   getDataGroupes(event: Event, index: number): void {
     const val = event.target as HTMLInputElement;
     const id = parseInt(val.value);
+
     // Fetch data for the selected groupe including price and date
     this.groupeService.show(id).subscribe({
       next: (data: Groupe | null) => {
@@ -225,24 +227,30 @@ export class AddStudentsComponent implements OnInit {
           this.router.navigateByUrl('students');
           return;
         }
-        /* const matiere = {
+
+        const matiere = {
           id: data.matiere_id,
           name: data.matiere_name,
         };
+
         const teacher = {
           id: data.teacher_id,
           full_name: data.teacher_name,
         };
-        this.matiers[index] = [matiere]; // Assuming matiers is an array of arrays
-        this.teachers[index] = [teacher]; // Assuming teachers is an array of arrays
-*/
+
+        // Assuming you have matiers and teachers as 2D arrays
+        this.matieres[index] = [matiere];
+        this.teachers[index] = [teacher];
+
         // Update the form group for the specified row index
         const rowFormGroup = this.subjectData.at(index);
         if (rowFormGroup) {
-          rowFormGroup.get('groupe_id')?.setValue(id);
-          rowFormGroup.get('matiere_id')?.setValue(data.matiere_id);
-          rowFormGroup.get('teacher_id')?.setValue(data.teacher_id);
-          rowFormGroup.get('date')?.setValue(this.configService.getTodayDate());
+          rowFormGroup.patchValue({
+            groupe_id: data.id,
+            matiere_id: data.matiere_id,
+            teacher_id: data.teacher_id,
+            date: this.configService.getTodayDate(),
+          });
         }
       },
       error: () => {
@@ -252,9 +260,10 @@ export class AddStudentsComponent implements OnInit {
       },
     });
   }
+
   getDataDates(val: Event, rowIndex: number): void {
     const target = val.target as HTMLInputElement;
-    const id = parseInt(target.value);
+    const id = target.value;
     // Update the form group for the specified row index
     const rowFormDate = this.subjectData.at(rowIndex);
     if (rowFormDate) {
@@ -303,7 +312,7 @@ export class AddStudentsComponent implements OnInit {
   getGroupes(): void {
     this.groupeService.getAll().subscribe({
       next: (data: Groupe[] | null) => {
-        this.cycles = data || [];
+        this.groupes = data || [];
       },
       error: () => {
         this.configService.showErrorAlert(

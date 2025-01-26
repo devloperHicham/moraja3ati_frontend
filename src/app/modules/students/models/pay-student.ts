@@ -21,4 +21,5 @@ export interface PayStudent {
     edit_user: number; 
     delete_user: number; 
     cancel: number;
+    updated_at: string;
 }

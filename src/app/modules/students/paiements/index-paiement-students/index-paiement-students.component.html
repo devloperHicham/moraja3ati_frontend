@@ -6,12 +6,12 @@
     <div class="row">
       <div class="col-12 col-sm-7">
         <h4>
-          <u
-            ><span>Nom Etudient : </span
-            ><span style="color: blue">{{
-              students ? students.full_name : ""
-            }}</span></u
-          >
+          <u>
+            <span>Nom Etudient : </span>
+            <span style="color: blue">{{
+              students() ? students()?.full_name : ""
+            }}</span>
+          </u>
         </h4>
       </div>
       <div
@@ -24,21 +24,28 @@
           aria-label="Ajouter un nouveau paiement"
         >
           + Nouveau</a
-        >&nbsp;
+        > 
+        <a
+          [routerLink]="['/annuler-paiement-students', id]"
+          routerLinkActive="active"
+          class="btn btn-sm btn-warning px-3 py-1"
+          aria-label="Annulation de paiement"
+          ><i class="fa fa-trash"></i> Annulation</a
+        > 
         <a
           [routerLink]="['/historic-paiement-students', id]"
           routerLinkActive="active"
-          class="btn btn-sm btn-warning px-3 py-1"
+          class="btn btn-sm btn-success px-3 py-1"
           aria-label="Historique de paiement"
           ><i class="icon-docs"></i> Historique</a
-        >&nbsp;
+        > 
         <a
           [routerLink]="['/receipt-paiement-students', id]"
           routerLinkActive="active"
           class="btn btn-sm btn-secondary px-3 py-1"
           aria-label="Télécharger réçu des paiements"
           ><i class="icon-cloud-upload"></i> Télécharger</a
-        >&nbsp;
+        > 
       </div>
     </div>
     <!-- Media object ends -->
@@ -54,7 +61,7 @@
               </div>
               <br />
               <div class="table-responsive">
-                <table id="datatables" class="table table-sm table-hover m-0">
+                <table class="table table-sm table-hover m-0">
                   <thead>
                     <tr class="table-info">
                       <th>Mois</th>
@@ -65,17 +72,17 @@
                       <th>Action</th>
                     </tr>
                   </thead>
-                  <tbody *ngIf="paiements.length > 0">
-                    <tr *ngFor="let data of paiements; let i = index">
-                      <td>{{ data.month_name }}</td>
-                      <td>{{ data.price_net }}</td>
-                      <td>{{ data.price_get }}</td>
-                      <td>{{ data.price_reste }}</td>
+                  <tbody>
+                    <tr *ngFor="let data of paiements(); let i = index">
+                      <td>{{ data?.month_name }}</td>
+                      <td>{{ data?.price_net }}</td>
+                      <td>{{ data?.price_get }}</td>
+                      <td>{{ data?.price_reste }}</td>
                       <td>
                         <span
                           *ngIf="
-                            data.price_net === data.price_get &&
-                            data.active === 1
+                            data?.price_net === data?.price_get &&
+                            data?.active === 1
                           "
                         >
                           <i class="fa fa-circle text-success me-1"></i>
@@ -83,8 +90,8 @@
                         </span>
                         <span
                           *ngIf="
-                            data.price_net === data.price_reste &&
-                            data.active === 1
+                            data?.price_net === data?.price_reste &&
+                            data?.active === 1
                           "
                         >
                           <i class="fa fa-circle text-danger me-1"></i>
@@ -92,39 +99,39 @@
                         </span>
                         <span
                           *ngIf="
-                            data.price_net !== data.price_reste &&
-                            data.price_reste !== 0 &&
-                            data.active === 1
+                            data?.price_net != data?.price_reste &&
+                            data?.price_reste != 0 &&
+                            data?.active === 1
                           "
                         >
                           <i class="fa fa-circle text-warning me-1"></i>
                           Partiellement payé.
                         </span>
-                        <span *ngIf="data.cancel === 1 && data.active === 0">
+                        <span *ngIf="data?.active === 0">
                           <i class="fa fa-circle text-secondary me-1"></i>
-                          Annuler.
+                          Annuler le : {{data?.updated_at}}
                         </span>
                       </td>
                       <td>
                         <div class="d-flex" style="width: 25px">
                           <a
-                            routerLink="/edit-paiement-students/{{ data.id }}"
-                            *ngIf="data.price_net !== data.price_get"
+                            routerLink="/edit-paiement-students/{{ data?.id }}"
+                            *ngIf="data?.price_net !== data?.price_get"
                             class="btn btn-success btn-sm mr-2"
                             ><i class="fa fa-pencil"></i
                           ></a>
 
                           <button
-                            *ngIf="data.price_net === data.price_reste"
+                            *ngIf="data?.price_net === data?.price_reste"
                             type="button"
                             class="btn btn-dark shadow btn-sm mr-2"
-                            (click)="valide(data.id, i)"
+                            (click)="valide(data.id)"
                           >
                             <i class="fa fa-check"></i>
                           </button>
 
                           <button
-                            *ngIf="data.price_net === data.price_reste"
+                            *ngIf="data?.price_net === data?.price_reste"
                             type="button"
                             class="btn btn-danger btn-sm mr-2"
                             (click)="delete(data.id, i)"
@@ -136,7 +143,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <div class="card" *ngIf="paiements.length === 0">
+                <div class="card" *ngIf="paiements()?.length === 0">
                   <div class="card-body">
                     <div class="col-md-12">
                       <p>pas de données disponibles</p>

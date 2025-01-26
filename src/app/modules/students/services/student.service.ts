@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { ApiResponse } from '../../../model/api-response';
 import { Student } from '../models/student';
@@ -26,92 +26,57 @@ export class StudentService {
       .get<ApiResponse<Student[]>>(this.url, this.configService.httpOptions)
       .pipe(
         map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching students.');
-          return of([]);
-        }),
+        catchError(this.configService.handleError<Student[]>('getAll')),
       );
   }
 
-  /**
-   * Fetch a single student by ID.
-   * @param id - The ID of the student.
-   */
-  show(id: number): Observable<Student | null> {
+  show(id: number): Observable<Student> {
     const url = `${this.url}/${id}`;
     return this.http
       .get<ApiResponse<Student>>(url, this.configService.httpOptions)
       .pipe(
-        map((response) => response.data || null),
-        catchError(() => {
-          console.error('Error fetching student.');
-          return of(null);
+        map((response) => {
+          if (!response.data) {
+            throw new Error('Student not found');
+          }
+          return response.data;
         }),
+        catchError(this.configService.handleError<Student>('show')),
       );
   }
 
-  /**
-   * Create a new student entry.
-   * @param data - The form data for the student.
-   */
   create(data: FormData): Observable<ApiResponse<void>> {
     return this.http.post<ApiResponse<void>>(this.url, data).pipe(
-      catchError(() => {
-        console.error('Error creating student.');
-        return of({
-          success: false,
-          message: 'Failed to create student.',
-        } as ApiResponse<void>);
-      }),
+      map((response) => response),
+      catchError(this.configService.handleError<ApiResponse<void>>('create')),
     );
   }
 
-  /**
-   * Update an existing student entry.
-   * @param id - The ID of the student to update.
-   * @param data - The updated form data.
-   */
   update(id: number, data: FormData): Observable<ApiResponse<void>> {
     const url = `${this.url}/${id}?_method=PUT`;
     return this.http.post<ApiResponse<void>>(url, data).pipe(
-      catchError(() => {
-        console.error('Error updating student.');
-        return of({
-          success: false,
-          message: 'Failed to update student.',
-        } as ApiResponse<void>);
-      }),
+      map((response) => response),
+      catchError(this.configService.handleError<ApiResponse<void>>('update')),
     );
   }
 
-  /**
-   * Delete a student entry by ID.
-   * @param id - The ID of the student to delete.
-   */
   delete(id: number): Observable<ApiResponse<void>> {
     const url = `${this.url}/${id}`;
     return this.http
       .delete<ApiResponse<void>>(url, this.configService.httpOptions)
       .pipe(
-        catchError(() => {
-          console.error('Error deleting student.');
-          return of({
-            success: false,
-            message: 'Failed to delete student.',
-          } as ApiResponse<void>);
-        }),
+        map((response) => response),
+        catchError(this.configService.handleError<ApiResponse<void>>('delete')),
       );
   }
+
   classe(id: number): Observable<Classe[]> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.students}/${id}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.classes}/${id}`;
     return this.http
       .get<ApiResponse<Classe[]>>(url, this.configService.httpOptions)
       .pipe(
         map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching data.');
-          return of([]);
-        }),
+        catchError(this.configService.handleError<Classe[]>('classes')),
       );
   }
 }

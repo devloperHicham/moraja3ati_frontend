@@ -1,8 +1,8 @@
-import { HttpHeaders } from '@angular/common/http';
+import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 
 const access_token = localStorage.getItem('access_token');
 
@@ -22,11 +22,12 @@ export class ConfigService {
     matieres: 'matiers',
     cycles: 'cycles',
     schools: 'schools',
-    typeDeponse: 'type-depenses',
+    typeDeponse: 'type-deponses',
     users: 'users',
     alertRetardPaiement: 'alert-retard-paiement',
     alertIncompletPaiement: 'alert-incomplet-paiement',
     headerPaiementStudents: 'header-paiement-students',
+    refresh: 'refresh',
     home: 'home',
     editPassword: 'edit-password',
     credits: 'credits',
@@ -56,6 +57,7 @@ export class ConfigService {
     teachers: 'teachers',
     grpTeachers: 'grp-teachers',
     grpLevel: 'grp-level',
+    login:'auth/login',
   };
   constructor(private spinner: NgxSpinnerService) {}
 
@@ -84,7 +86,7 @@ export class ConfigService {
       icon: 'error',
       title: message,
       showConfirmButton: false,
-      timer: 1500,
+      timer: 2000,
     });
     this.spinner.hide();
   }
@@ -95,7 +97,7 @@ export class ConfigService {
       icon: 'success',
       title: message,
       showConfirmButton: false,
-      timer: 1500,
+      timer: 2000,
     });
     this.spinner.hide();
   }
@@ -107,6 +109,13 @@ export class ConfigService {
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
+  }
+
+  public handleError<T>(operation = 'operation') {
+    return (error: HttpErrorResponse): Observable<T> => {
+        console.error(`${operation} failed: ${error.message}`);
+        return throwError(() => new Error(error.message));
+    };
   }
 }
 

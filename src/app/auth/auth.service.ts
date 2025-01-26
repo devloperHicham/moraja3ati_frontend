@@ -1,129 +1,99 @@
-import {
-  DestroyRef,
-  Injectable,
-  inject,
-  signal,
-  WritableSignal,
-} from '@angular/core';
-import { HttpClient, HttpContext, HttpHeaders } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { Observable, catchError, of, tap, throwError } from 'rxjs';
-import { JwtHelperService } from '@auth0/angular-jwt';
-import { IS_PUBLIC } from './auth.interceptor';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { User } from '../modules/settings/models/user';
-import { LoginResponse } from '../model/login-response.type';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, catchError, map, of } from 'rxjs';
 import { Login } from '../model/login';
-import { LoginSuccess } from '../model/login-success';
+import { Router } from '@angular/router';
 import { ConfigService } from '../services/config.service';
-import { NgxSpinnerService } from 'ngx-spinner';
+import { JwtHelperService } from '@auth0/angular-jwt';
+import { LoginResponse } from '../model/login-response.type';
+import { LoginSuccess } from '../model/login-success';
+import { User } from '../modules/admin/model/user';
 
 @Injectable({
   providedIn: 'root',
 })
+
 export class AuthService {
-  private readonly http = inject(HttpClient);
-  private readonly router = inject(Router);
+  private isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
   private readonly jwtHelper = inject(JwtHelperService);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly configService = inject(ConfigService);
-  private readonly CONTEXT = {
-    context: new HttpContext().set(IS_PUBLIC, true),
-  };
-  private readonly spinner = inject(NgxSpinnerService);
-  private readonly TOKEN_EXPIRY_THRESHOLD_MINUTES = 5;
 
-  get user(): WritableSignal<User | null> {
-    const token = localStorage.getItem('access_token');
-    return signal(token ? this.jwtHelper.decodeToken(token) : null);
-  }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private configService: ConfigService,
+  ) {}
 
-  isAuthenticated(): boolean {
-    return !this.jwtHelper.isTokenExpired();
-  }
-
-  login(body: Login): Observable<LoginResponse | null> {
+  login(credentials: Login): Observable<LoginResponse> {
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.login}`;
     return this.http
-      .post<LoginResponse>(
-        `${this.configService.URL_API}auth/login`,
-        body,
-        this.CONTEXT,
-      )
+      .post<LoginResponse>(url, credentials, this.configService.httpOptions)
       .pipe(
-        tap((data) => {
-          const loginSuccessData = data as LoginSuccess;
-          this.storeTokens(loginSuccessData);
-          this.scheduleTokenRefresh(loginSuccessData.access_token);
+        map((response) => {
+          const loginSuccessData = response as LoginSuccess;
+          // Save token and update state on successful login
+          localStorage.setItem('access_token', loginSuccessData.access_token);
+          this.isAuthenticatedSubject.next(true);
+          this.getUserInfoFromToken(loginSuccessData.access_token);
+          this.router.navigate(['/']).then(() => {
+             window.location.reload(); // As a last resort, refresh the page
+          });
+          return response; // Ensure the response is returned
         }),
-        catchError(() => throwError(() => new Error('Login failed.'))),
+        catchError(() => {
+          console.error('Error during login.');
+          return of(); // Return null on error
+        }),
       );
   }
 
   logout(): void {
-    const refresh_token = localStorage.getItem('refresh_token');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${refresh_token}`,
-    });
-
-    this.http
-      .post<LoginResponse>(
-        `${this.configService.URL_API}auth/logout`,
-        { refresh_token },
-        { headers },
-      )
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        localStorage.removeItem('access_token');
-        localStorage.removeItem('refresh_token');
-        this.router.navigateByUrl('login');
-      });
+    localStorage.removeItem('access_token');
+    this.isAuthenticatedSubject.next(false);
+    this.router.navigate(['/login']);
   }
 
-  storeTokens(data: LoginSuccess): void {
-    localStorage.setItem('access_token', data.access_token);
-    localStorage.setItem('refresh_token', data.refresh_token);
+  isAuthenticated(): boolean {
+    const token = localStorage.getItem('access_token');
+    return token ? !this.jwtHelper.isTokenExpired(token) : false;
   }
 
-  refreshToken(): Observable<LoginResponse | null> {
-    const refresh_token = localStorage.getItem('refresh_token');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${refresh_token}`,
-    });
-    if (!refresh_token) {
-      return of();
-    }
-
+  refreshToken(): Observable<LoginResponse> {
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.refresh}`;
     return this.http
-      .post<LoginResponse>(
-        `${this.configService.URL_API}auth/refresh`,
-        { refresh_token },
-        { headers },
-      )
+      .post<LoginResponse>(url, {}, this.configService.httpOptions)
       .pipe(
-        catchError(() => of()),
-        tap((data) => {
-          const loginSuccessData = data as LoginSuccess;
-          this.storeTokens(loginSuccessData);
-          this.scheduleTokenRefresh(loginSuccessData.access_token);
+        map((response) => {
+          const refreshedToken = response as LoginSuccess;
+          localStorage.setItem('access_token', refreshedToken.access_token);
+          this.isAuthenticatedSubject.next(true);
+          return response;
+        }),
+        catchError((error) => {
+          console.error('Error refreshing token:', error);
+          this.logout();
+          return of();
         }),
       );
   }
-
-  scheduleTokenRefresh(token: string): void {
-    const expirationTime = this.jwtHelper
-      .getTokenExpirationDate(token)
-      ?.getTime();
-    const refreshTime = expirationTime
-      ? expirationTime - this.TOKEN_EXPIRY_THRESHOLD_MINUTES * 60 * 1000
-      : Date.now();
-    const refreshInterval = refreshTime - Date.now();
-
-    if (refreshInterval > 0) {
-      setTimeout(() => {
-        this.refreshToken()
-          .pipe(takeUntilDestroyed(this.destroyRef))
-          .subscribe();
-      }, refreshInterval);
+  private getUserInfoFromToken(token: string): User | null {
+    try {
+      const decodedToken = this.jwtHelper.decodeToken(token);
+      //  Use 'sub' as it's often used for user identifier, or use the correct name for your user id
+      return decodedToken
+        ? {
+            id: 0,
+            name: decodedToken.name,
+            email: decodedToken.email,
+            password: '',
+            role_id: decodedToken.role_id,
+            school_id: decodedToken.school_id,
+            school_name: '',
+            active: 0,
+          }
+        : null; // return null if the token can't be decoded
+    } catch (error) {
+      console.error('Error decoding token:', error);
+      return null;
     }
   }
 }

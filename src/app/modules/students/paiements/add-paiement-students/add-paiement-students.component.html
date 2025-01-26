@@ -39,14 +39,13 @@
                           >Date <span style="color: red">*</span></label
                         >
                         <input
-                          (change)="getDataDates($event)"
                           type="date"
                           class="form-control form-control-rounded"
                           id="date"
                           placeholder="Entrez la date "
                           name="date"
                           formControlName="date"
-                          [value]="getTodayDate()"
+                          [value]=""
                           required
                         />
                         <!-- error -->

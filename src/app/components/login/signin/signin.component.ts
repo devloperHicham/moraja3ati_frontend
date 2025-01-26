@@ -1,64 +1,64 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { Component, OnInit } from '@angular/core';
 import { SharedModule } from '../../../share/shared.model'; // Fix import name
 import { AuthService } from '../../../auth/auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ConfigService } from '../../../services/config.service';
-import { Login } from '../../../model/login';
-import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-signin',
   standalone: true,
   imports: [SharedModule],
   templateUrl: './signin.component.html',
-  styleUrls: ['./signin.component.css']
+  styleUrls: ['./signin.component.css'],
 })
 export class SigninComponent implements OnInit {
-  private readonly authSvc = inject(AuthService);
-  private readonly formBuilder = inject(FormBuilder);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly configService = inject(ConfigService);
-  private readonly spinner = inject(NgxSpinnerService);
-  private readonly router = inject(Router);
   form!: FormGroup;
+  isLoading = false;
+  submitted = false;
+  errorMessage: string | null = null;
 
-  ngOnInit() {
-    this.buildForm();
-  }
+  constructor(
+    private formBuilder: FormBuilder,
+    private authService: AuthService,
+    private configService: ConfigService,
+    private spinner: NgxSpinnerService,
+    private router: Router,
+  ) {}
 
-  buildForm(): void {
+  ngOnInit(): void {
     this.form = this.formBuilder.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
 
-  submit() {
-    this.spinner.show();
-    if (!this.form.valid) {
+  //@return response()
+  get f() {
+    return this.form.controls;
+  }
+
+  //set data to insert in database
+  submit(): void {
+    this.submitted = true;
+    if (this.form.invalid) {
       this.configService.showErrorAlert('Erreur de Connexion');
-      this.spinner.hide();
       return;
     }
-
-    this.authSvc.login(this.form.value as Login).pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe({
-      next: response => { 
-        if (response) {
-          this.router.navigate(['/']);
-          window.location.reload();  // This will force a full page refresh
-        } else {
-          this.configService.showErrorAlert('Erreur : Login ou Mot de passe incorrect');
-        }
-        this.spinner.hide();
+    
+    this.isLoading = true;
+    this.spinner.show();
+    this.authService.login(this.form.value).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.errorMessage = null;
       },
       error: () => {
-        this.configService.showErrorAlert('Erreur de Connexion');
         this.spinner.hide();
-      }
+        this.isLoading = false;
+        this.configService.showErrorAlert('Erreur de Connexion');
+      },
     });
   }
 }

@@ -1,79 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html class="loading" lang="en">
-<!-- BEGIN : Head-->
+  <!-- BEGIN : Head-->
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="author" content="DexignLab">
-    <meta name="robots" content="">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="DexignLab" />
+    <meta name="robots" content="" />
     <!-- Mobile Specific -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
-    <title>Moraja3ati : Application de Gestion Scolaire et de l'Éducation</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=0"
+    />
+    <title>
+      Moraja3ati : Application de Gestion Scolaire et de l'Éducation
+    </title>
     <!-- Add any required stylesheets or external libraries here -->
-</head>
+  </head>
 
-<body class="vertical-layout vertical-menu 1-column auth-page navbar-sticky blank-page" data-menu="vertical-menu"
-    data-col="1-column">
+  <body
+    class="vertical-layout vertical-menu 1-column auth-page navbar-sticky blank-page"
+    data-menu="vertical-menu"
+    data-col="1-column"
+  >
     <!-- ////////////////////////////////////////////////////////////////////////////-->
     <div class="wrapper">
-        <div class="main-panel">
-            <!-- BEGIN : Main Content-->
-            <div class="main-content">
-                <div class="content-overlay"></div>
-                <div class="content-wrapper">
-                    <!--Login Page Starts-->
+      <div class="main-panel">
+        <!-- BEGIN : Main Content-->
+        <div class="main-content">
+          <div class="content-overlay"></div>
+          <div class="content-wrapper">
+            <!--Login Page Starts-->
 
-                    <form [formGroup]="form" (ngSubmit)="submit()">
-                        <section id="login" class="auth-height">
-                            <div class="row full-height-vh m-0">
-                                <div class="col-12 d-flex align-items-center justify-content-center">
-                                    <div class="card overflow-hidden">
-                                        <div class="card-content">
-                                            <div class="card-body auth-img">
-                                                <div class="row m-0">
-                                                    <div
-                                                        class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center auth-img-bg p-3">
-                                                        <img src="assets/img/gallery/login.png" alt="" class="img-fluid"
-                                                            width="300" height="230">
-                                                    </div>
-                                                    <div class="col-lg-6 col-12 px-4 py-3">
-                                                        <h4 class="mb-2 card-title">CONNECTION</h4>
-                                                        <p>Bienvenue à nouveau, veuillez vous connecter à votre compte.
-                                                        </p>
-                                                        <input autocomplete="off" id="email" type="text" name="email"
-                                                            class="form-control mb-3" formControlName="email"
-                                                            placeholder="E-mail..." required="true">
-                                                        <input autocomplete="off" id="password" type="password"
-                                                            name="password" class="form-control mb-2"
-                                                            formControlName="password" placeholder="Mot de Passe..."
-                                                            required="true">
-                                                        <div class="modal-footer justify-content-center">
-                                                            <button [disabled]="form.invalid"
-                                                                class="btn btn-primary btn-block">Connexion</button>
-                                                        </div>
-                                                        <hr>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+            <form [formGroup]="form" (ngSubmit)="submit()">
+              <section id="login" class="auth-height">
+                <div class="row full-height-vh m-0">
+                  <div
+                    class="col-12 d-flex align-items-center justify-content-center"
+                  >
+                    <div class="card overflow-hidden">
+                      <div class="card-content">
+                        <div class="card-body auth-img">
+                          <div class="row m-0">
+                            <div
+                              class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center auth-img-bg p-3"
+                            >
+                              <img
+                                src="assets/img/gallery/login.png"
+                                alt=""
+                                class="img-fluid"
+                                width="300"
+                                height="230"
+                              />
                             </div>
-                        </section>
-                    </form>
-                    <!--Login Page Ends-->
+                            <div class="col-lg-6 col-12 px-4 py-3">
+                              <h4 class="mb-2 card-title">CONNECTION</h4>
+                              <p>
+                                Bienvenue à nouveau, veuillez vous connecter à
+                                votre compte.
+                              </p>
+                              <input
+                                autocomplete="off"
+                                id="email"
+                                type="text"
+                                name="email"
+                                class="form-control mb-3"
+                                formControlName="email"
+                                placeholder="E-mail..."
+                                required="true"
+                              />
+                              <input
+                                autocomplete="off"
+                                id="password"
+                                type="password"
+                                name="password"
+                                class="form-control mb-2"
+                                formControlName="password"
+                                placeholder="Mot de Passe..."
+                                required="true"
+                              />
+                              <div class="modal-footer justify-content-center">
+                                <button
+                                  [disabled]="form.invalid"
+                                  class="btn btn-primary btn-block"
+                                >
+                                  Connexion
+                                </button>
+                              </div>
+                              <hr />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-            </div>
-            <!-- END : End Main Content-->
+              </section>
+            </form>
+            <!--Login Page Ends-->
+          </div>
         </div>
+        <!-- END : End Main Content-->
+      </div>
     </div>
     <!-- ////////////////////////////////////////////////////////////////////////////-->
 
-    <ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-scale-multiple">
-        <p style="font-size: 20px; color: white">Loading...</p>
+    <ngx-spinner
+      bdColor="rgba(51,51,51,0.8)"
+      size="large"
+      color="#fff"
+      type="ball-scale-multiple"
+    >
+      <p style="font-size: 20px; color: white">Loading...</p>
     </ngx-spinner>
-</body>
-<!-- END : Body-->
-
+  </body>
+  <!-- END : Body-->
 </html>

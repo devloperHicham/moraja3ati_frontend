@@ -38,11 +38,11 @@ export class EditSchoolsComponent implements OnInit {
     this.form = this.fb.group({
       name: new FormControl('', [
         Validators.required,
-        Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9\\ ]{4,45})$'),
+        Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9 ]{4,45})$'),
       ]),
       abr_name: new FormControl('', [
         Validators.required,
-        Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{2,4})$'),
+        Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç ]{2,4})$'),
       ]),
       phone: new FormControl('', [
         Validators.required,
@@ -51,20 +51,18 @@ export class EditSchoolsComponent implements OnInit {
       email: new FormControl('', [
         Validators.required,
         Validators.pattern(
-          '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+\\.[a-z]{2,3}$',
+          '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9-_.]+.[a-z]{2,3}$',
         ),
       ]),
       address: new FormControl('', [
         Validators.required,
         Validators.pattern(
-          '^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9\\- ]{4,255})$',
+          '^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9- ]{4,255})$',
         ),
       ]),
       system: new FormControl('', [Validators.required]),
       website: new FormControl('', [
-        Validators.pattern(
-          '^[wW]+\\.[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_]+\\.[a-zA-Z]{2,3}$',
-        ),
+        Validators.pattern('^[wW]+.[a-zA-ZêéèëàöÉÈÊÀÖË0-9-_]+.[a-zA-Z]{2,3}$'),
       ]),
     });
   }
@@ -114,7 +112,7 @@ export class EditSchoolsComponent implements OnInit {
         this.spinner.hide();
         if (res.success) {
           this.configService.showSuccessAlert(res.message || 'Action réussie.');
-          this.router.navigateByUrl('cycles');
+          this.router.navigateByUrl('schools');
         } else {
           this.configService.showErrorAlert(
             res.message || 'Une erreur s’est produite.',

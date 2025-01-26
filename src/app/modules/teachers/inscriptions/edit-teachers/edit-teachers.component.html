@@ -1,8 +1,10 @@
 <!--**********************************
     Content body start
 ***********************************-->
-<div class="page-wrapper">
-  <div class="content container-fluid">
+<!-- BEGIN : Main Content-->
+<div class="main-content">
+  <div class="content-overlay"></div>
+  <div class="content-wrapper">
     <div class="row">
       <form [formGroup]="form" (ngSubmit)="submit()" class="col-md-12">
         <div class="col-xl-12">
@@ -66,9 +68,9 @@
                       formControlName="sexe"
                       required
                     >
-                      <option [value]="">--- Sélectionner ---</option>
-                      <option [value]="1">Masculin</option>
-                      <option [value]="2">Féminin</option>
+                      <option value="">--- Sélectionner ---</option>
+                      <option value="1">Masculin</option>
+                      <option value="2">Féminin</option>
                     </select>
                     <!-- error -->
                     <div
@@ -142,9 +144,9 @@
                       formControlName="active"
                       required
                     >
-                      <option [value]="">--- Sélectionner ---</option>
-                      <option [value]="1">Actif</option>
-                      <option [value]="0">Non actif</option>
+                      <option value="">--- Sélectionner ---</option>
+                      <option value="1" selected>Actif</option>
+                      <option value="0">Non actif</option>
                     </select>
 
                     <!-- error -->
@@ -177,17 +179,21 @@
                     </div>
                   </div>
                   <div class="col-md-6 form-group mb-3">
-                    <label for="photoo" class="form-label text-primary"
+                    <label for="file" class="form-label text-primary"
                       >Photo<span class="required"></span
                     ></label>
-                    <div id="photoo" class="avatar-upload">
-                      <div class="avatar-preview">
-                        <div
-                          id="imagePreview"
-                          [style.background-image]="
-                            imageData ? 'url(' + imageData + ')' : ''
+                    <div id="file" class="avatar-upload">
+                      <div *ngIf="imageData">
+                        <img
+                          [src]="imageData"
+                          style="
+                            width: 80px;
+                            height: 80px;
+                            object-fit: cover;
+                            border-radius: 50%;
                           "
-                        ></div>
+                          alt="Teacher Image"
+                        />
                       </div>
                       <div class="change-btn mt-1">
                         <input
@@ -232,10 +238,10 @@
                       (change)="onCheckboxChange($event)"
                       [value]="data.id"
                       id="matiere_id_{{ data.id }}"
+                      [checked]="form.value.matiere_id?.includes(data.id)"
                       name="matiere_id"
                       type="checkbox"
                       class="form-check-input"
-                      [checked]="data.checked"
                     />
                     <label
                       class="form-check-label"
@@ -245,7 +251,6 @@
                   </div>
                 </div>
               </div>
-
               <!-- Error -->
               <div
                 class="text-danger"

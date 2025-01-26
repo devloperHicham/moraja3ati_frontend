@@ -1,17 +1,14 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { HeaderComponent } from '../components/header/header.component';
 import { NavComponent } from '../components/nav/nav.component';
-import { AuthService } from '../auth/auth.service';
 import { DataTablesModule } from 'angular-datatables';
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
-
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @NgModule({
-
   imports: [
     ReactiveFormsModule,
     NgxSpinnerModule,
@@ -22,7 +19,7 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
     HeaderComponent,
     NavComponent,
     DataTablesModule,
-    CanvasJSAngularChartsModule
+    CanvasJSAngularChartsModule,
   ],
   exports: [
     ReactiveFormsModule,
@@ -32,11 +29,7 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
     RouterLink,
     RouterLinkActive,
     HeaderComponent,
-    NavComponent
-  ]
+    NavComponent,
+  ],
 })
-export class SharedModule {
-}
-export function initializerFactory(authService: AuthService) {
-  return () => authService.refreshToken();
-}
+export class SharedModule {}

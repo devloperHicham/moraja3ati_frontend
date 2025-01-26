@@ -55,7 +55,7 @@ export class EditTypeDeponsesComponent implements OnInit {
           return;
         }
         this.form.patchValue({
-          benefit: data.name,
+          name: data.name,
         });
       },
       error: () => {

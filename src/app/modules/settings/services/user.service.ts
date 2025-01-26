@@ -48,7 +48,9 @@ export class UserService {
 
   create(data: User): Observable<ApiResponse<void>> {
     return this.http
-      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .post<
+        ApiResponse<void>
+      >(this.endpoint, data, this.configService.httpOptions)
       .pipe(
         map((response) => {
           if (!response.success) {
@@ -56,10 +58,10 @@ export class UserService {
           }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'Error creating user',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -76,10 +78,10 @@ export class UserService {
           }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'Error updating user',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -96,10 +98,10 @@ export class UserService {
           }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'Error deleting user',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );

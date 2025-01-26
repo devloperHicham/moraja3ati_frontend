@@ -1,19 +1,19 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { Groupe } from '../models/groupe';
 import { Level } from '../models/level';
 import { ApiResponse } from '../../../model/api-response';
 import { catchError, map } from 'rxjs/operators';
-import { handleError } from '../../../services/config.service';  // Adjust the import path
+import { handleError } from '../../../services/config.service'; // Adjust the import path
 import { AffectTeacher } from '../../teachers/models/affect-teacher';
 
 @Injectable({
   providedIn: 'root',
 })
 export class GroupeService {
-  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.cycles}`;
+  private readonly url = `${this.configService.URL_API}${this.configService.ENDPOINTS.groupes}`;
 
   constructor(
     private http: HttpClient,
@@ -73,11 +73,16 @@ export class GroupeService {
       .pipe(
         map((response) => {
           if (!response.success) {
-            throw new Error('Failed to create group');
+            throw new Error('Failed to create groupe');
           }
           return response;
         }),
-        catchError(() => handleError('Failed to create group', { success: false, message: 'Une erreur est survenue. Veuillez réessayer.' })),
+        catchError((error) => {
+          return of({
+            success: false,
+            message: error.error.message,
+          } as ApiResponse<void>);
+        }),
       );
   }
 
@@ -94,11 +99,16 @@ export class GroupeService {
       .pipe(
         map((response) => {
           if (!response.success) {
-            throw new Error('Failed to update group');
+            throw new Error('Failed to update groupe');
           }
           return response;
         }),
-        catchError(() => handleError('Failed to update group', { success: false, message: 'Une erreur est survenue. Veuillez réessayer.' })),
+        catchError((error) => {
+          return of({
+            success: false,
+            message: error.error.message,
+          } as ApiResponse<void>);
+        }),
       );
   }
 
@@ -114,11 +124,16 @@ export class GroupeService {
       .pipe(
         map((response) => {
           if (!response.success) {
-            throw new Error('Failed to delete group');
+            throw new Error('Failed to delete groupe');
           }
           return response;
         }),
-        catchError(() => handleError('Failed to delete group', { success: false, message: 'Une erreur est survenue. Veuillez réessayer.' })),
+        catchError((error) => {
+          return of({
+            success: false,
+            message: error.error.message,
+          } as ApiResponse<void>);
+        }),
       );
   }
 
@@ -128,7 +143,7 @@ export class GroupeService {
    * @returns Observable<Level>
    */
   level(id: number): Observable<Level[] | null> {
-    const url = `${this.configService.URL_API}${id}${this.configService.ENDPOINTS.grpLevel}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.grpLevels}/${id}`;
     return this.http
       .get<ApiResponse<Level[]>>(url, this.configService.httpOptions)
       .pipe(
@@ -143,7 +158,7 @@ export class GroupeService {
    * @returns Observable<Teacher>
    */
   teacher(id: number): Observable<AffectTeacher[] | null> {
-    const url = `${this.configService.URL_API}${id}${this.configService.ENDPOINTS.grpTeachers}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.grpTeachers}/${id}`;
     return this.http
       .get<ApiResponse<AffectTeacher[]>>(url, this.configService.httpOptions)
       .pipe(

@@ -34,6 +34,7 @@ export class EditMatiersComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this. getData();
     this.form = this.fb.group({
       name: new FormControl('', [
         Validators.required,
@@ -45,17 +46,18 @@ export class EditMatiersComponent implements OnInit {
       ]),
     });
   }
+
   getData() {
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.matiereService.show(id).subscribe({
       next: (data: Matiere | null) => {
         if (!data) {
-          this.router.navigateByUrl('levels');
+          this.router.navigateByUrl('matiers');
           return;
         }
-        this.form.setValue({
+        this.form.patchValue({
           name: data.name,
-          cycle_id: data.abr_name,
+          abr_name: data.abr_name,
         });
       },
       error: () => {
@@ -65,6 +67,7 @@ export class EditMatiersComponent implements OnInit {
       },
     });
   }
+
   //@return response()
   get f() {
     return this.form.controls;

@@ -29,7 +29,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngFor="let data of paiement; let i = index">
+                                    <tr *ngFor="let data of paiement(); let i = index">
                                         <td style="text-align: center;color: black;">
                                             <strong>{{data.month_name}}</strong></td>
                                         <td style="text-align: center;color: black;">
@@ -54,15 +54,6 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="card" *ngIf="paiement.length == 0">
-                                <div class="card-body">
-                                    <div class="col-md-12" style="text-align: center;">
-                                        <p>
-                                            pas de données disponibles
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     <!--/column-->

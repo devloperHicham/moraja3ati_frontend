@@ -13,7 +13,7 @@ export class SchoolService {
 
   constructor(
     private http: HttpClient,
-    private configService: ConfigService
+    private configService: ConfigService,
   ) {}
 
   getAll(): Observable<School[]> {
@@ -24,7 +24,7 @@ export class SchoolService {
         catchError(() => {
           console.error('Error fetching schools.');
           return of([]); // Fallback with an empty array
-        })
+        }),
       );
   }
 
@@ -42,13 +42,15 @@ export class SchoolService {
         catchError(() => {
           console.error('Error fetching schools by ID.');
           return of(null); // Return null on error
-        })
+        }),
       );
   }
 
   create(data: School): Observable<ApiResponse<void>> {
     return this.http
-      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .post<
+        ApiResponse<void>
+      >(this.endpoint, data, this.configService.httpOptions)
       .pipe(
         map((response) => {
           if (!response.success) {
@@ -56,12 +58,12 @@ export class SchoolService {
           }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while creating the school. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
-        })
+        }),
       );
   }
 
@@ -76,12 +78,12 @@ export class SchoolService {
           }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while updating the school. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
-        })
+        }),
       );
   }
 
@@ -96,12 +98,12 @@ export class SchoolService {
           }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while deleting the school. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
-        })
+        }),
       );
   }
 }

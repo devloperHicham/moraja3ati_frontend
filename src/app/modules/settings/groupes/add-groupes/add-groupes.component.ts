@@ -5,21 +5,18 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
 import { SharedModule } from '../../../../share/shared.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CycleService } from '../../services/cycle.service';
 import { ConfigService } from '../../../../services/config.service';
 import { MatiereService } from '../../services/matiere.service';
 import { GroupeService } from '../../services/groupe.service';
-import { TeacherService } from '../../../teachers/services/teacher.service';
-import { LevelService } from '../../services/level.service';
 import { Cycle } from '../../models/cycle';
 import { Matiere } from '../../models/matiere';
 import { Level } from '../../models/level';
-import { Teacher } from '../../../teachers/models/teacher';
 import { ApiResponse } from '../../../../model/api-response';
 import { AffectTeacher } from '../../../teachers/models/affect-teacher';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-add-groupes',
@@ -34,18 +31,14 @@ export class AddGroupesComponent implements OnInit {
   cycles: Cycle[] = [];
   matiers: Matiere[] = [];
   levels: Level[] = [];
-  teachers: Teacher[] = [];
-  affectTeacher: AffectTeacher[] = [];
+  affectTeachers: AffectTeacher[] = [];
 
   constructor(
     private fb: FormBuilder,
-    private teacherService: TeacherService,
-    private levelSevice: LevelService,
     private configService: ConfigService,
     private matiereService: MatiereService,
     private cycleService: CycleService,
     private groupeService: GroupeService,
-    private actRoute: ActivatedRoute,
     private router: Router,
     private spinner: NgxSpinnerService,
   ) {}
@@ -140,7 +133,7 @@ export class AddGroupesComponent implements OnInit {
     const id = parseInt(target.value);
     this.groupeService.teacher(id).subscribe({
       next: (data: AffectTeacher[] | null) => {
-        this.affectTeacher = data || [];
+        this.affectTeachers = data || [];
       },
       error: () => {
         this.configService.showErrorAlert(

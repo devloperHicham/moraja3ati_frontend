@@ -64,11 +64,16 @@ export class LevelService {
     return this.http
       .post<ApiResponse<void>>(this.url, data, this.configService.httpOptions)
       .pipe(
-        map((response) => response),
-        catchError(() => {
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to update school');
+          }
+          return response;
+        }),
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while creating the level. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -89,7 +94,8 @@ export class LevelService {
         catchError(() => {
           return of({
             success: false,
-            message: 'An error occurred while updating the level. Please try again.',
+            message:
+              'An error occurred while updating the level. Please try again.',
           } as ApiResponse<void>);
         }),
       );
@@ -105,11 +111,16 @@ export class LevelService {
     return this.http
       .delete<ApiResponse<void>>(url, this.configService.httpOptions)
       .pipe(
-        map((response) => response),
-        catchError(() => {
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to delete level');
+          }
+          return response;
+        }),
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while deleting the level. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );

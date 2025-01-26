@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
-import { Observable, catchError, map, of } from 'rxjs';
+import { Observable, catchError, map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../../../model/api-response';
 import { Teacher } from '../models/teacher';
@@ -17,28 +17,16 @@ export class TeacherService {
     private configService: ConfigService,
   ) {}
 
-  /**
-   * Fetch all teachers.
-   * @returns Observable<Teacher[]> - List of teachers or empty array in case of error.
-   */
   getAll(): Observable<Teacher[]> {
     return this.http
       .get<ApiResponse<Teacher[]>>(this.url, this.configService.httpOptions)
       .pipe(
         map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching teachers.');
-          return of([]); // Fallback for errors
-        }),
+        catchError(this.configService.handleError<Teacher[]>('getAll')),
       );
   }
 
-  /**
-   * Fetch a specific teacher by ID.
-   * @param id - The ID of the teacher.
-   * @returns Observable<Teacher | null> - The teacher data or null if not found.
-   */
-  show(id: number): Observable<Teacher | null> {
+  show(id: number): Observable<Teacher> {
     const url = `${this.url}/${id}`;
     return this.http
       .get<ApiResponse<Teacher>>(url, this.configService.httpOptions)
@@ -49,86 +37,46 @@ export class TeacherService {
           }
           return response.data;
         }),
-        catchError(() => {
-          console.error('Error fetching teacher.');
-          return of(null); // Return null in case of error
-        }),
+        catchError(this.configService.handleError<Teacher>('show')),
       );
   }
 
-  /**
-   * Create a new teacher record with form data.
-   * @param data - The form data for creating a teacher.
-   * @returns Observable<ApiResponse<void>> - The result of the creation.
-   */
   create(data: FormData): Observable<ApiResponse<void>> {
     return this.http.post<ApiResponse<void>>(this.url, data).pipe(
       map((response) => response),
-      catchError(() => {
-        return of({
-          success: false,
-          message: 'An error occurred. Please try again.',
-        } as ApiResponse<void>);
-      }),
+      catchError(this.configService.handleError<ApiResponse<void>>('create')),
     );
   }
 
-  /**
-   * Update an existing teacher record with form data.
-   * @param id - The ID of the teacher to update.
-   * @param data - The form data for updating the teacher.
-   * @returns Observable<ApiResponse<void>> - The result of the update.
-   */
   update(id: number, data: FormData): Observable<ApiResponse<void>> {
     const url = `${this.url}/${id}?_method=PUT`;
     return this.http.post<ApiResponse<void>>(url, data).pipe(
       map((response) => response),
-      catchError(() => {
-        return of({
-          success: false,
-          message: 'An error occurred. Please try again.',
-        } as ApiResponse<void>);
-      }),
+      catchError(this.configService.handleError<ApiResponse<void>>('update')),
     );
   }
 
-  /**
-   * Delete a teacher by ID.
-   * @param id - The ID of the teacher to delete.
-   * @returns Observable<ApiResponse<void>> - The result of the deletion.
-   */
   delete(id: number): Observable<ApiResponse<void>> {
     const url = `${this.url}/${id}`;
     return this.http
       .delete<ApiResponse<void>>(url, this.configService.httpOptions)
       .pipe(
         map((response) => response),
-        catchError(() => {
-          return of({
-            success: false,
-            message: 'An error occurred. Please try again.',
-          } as ApiResponse<void>);
-        }),
+        catchError(this.configService.handleError<ApiResponse<void>>('delete')),
       );
   }
 
-  /**
-   * Affect teachers to a specific group or task.
-   * @param id - The ID of the group/task to affect teachers.
-   * @returns Observable<Teacher> - The result of affecting teachers.
-   */
   affectTeachers(id: number): Observable<AffectTeacher[]> {
-    const urlAffect = `${this.configService.URL_API}${this.configService.ENDPOINTS.affectTeachers}${id}`;
+    const urlAffect = `${this.configService.URL_API}${this.configService.ENDPOINTS.affectTeachers}/${id}`;
     return this.http
       .get<
         ApiResponse<AffectTeacher[]>
       >(urlAffect, this.configService.httpOptions)
       .pipe(
         map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching teachers.');
-          return of([]); // Fallback for errors
-        }),
+        catchError(
+          this.configService.handleError<AffectTeacher[]>('affectTeachers'),
+        ),
       );
   }
 }

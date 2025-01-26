@@ -12,8 +12,6 @@ import { CycleService } from '../../services/cycle.service';
 import { ConfigService } from '../../../../services/config.service';
 import { MatiereService } from '../../services/matiere.service';
 import { GroupeService } from '../../services/groupe.service';
-import { TeacherService } from '../../../teachers/services/teacher.service';
-import { LevelService } from '../../services/level.service';
 import { Cycle } from '../../models/cycle';
 import { Matiere } from '../../models/matiere';
 import { Level } from '../../models/level';
@@ -40,8 +38,6 @@ export class EditGroupesComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private teacherService: TeacherService,
-    private levelSevice: LevelService,
     private configService: ConfigService,
     private matiereService: MatiereService,
     private cycleService: CycleService,
@@ -98,10 +94,38 @@ export class EditGroupesComponent implements OnInit {
           teacher_id: data.teacher_id,
           paiement_type: data.paiement_type,
         });
+        this.fetchTeachers(data.matiere_id);
+        this.fetchLevels(data.cycle_id);
       },
       error: () => {
         this.configService.showErrorAlert(
           'Erreur lors de la récupération des données.',
+        );
+      },
+    });
+  }
+
+  private fetchLevels(cycleId: number): void {
+    this.groupeService.level(cycleId).subscribe({
+      next: (data: Level[] | null) => {
+        this.levels = data || [];
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des cycles.',
+        );
+      },
+    });
+  }
+
+  private fetchTeachers(matiereId: number): void {
+    this.groupeService.teacher(matiereId).subscribe({
+      next: (data: AffectTeacher[] | null) => {
+        this.affectTeacher = data || [];
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des matières.',
         );
       },
     });

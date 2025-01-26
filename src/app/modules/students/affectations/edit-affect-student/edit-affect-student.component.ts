@@ -1,15 +1,19 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { SharedModule } from '../../../../share/shared.model';
-import { Config } from 'datatables.net';
 import { ConfigService } from '../../../../services/config.service';
 import { AffectStudentService } from '../../services/affect-student.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { GroupeService } from '../../../settings/services/groupe.service';
 import { ApiResponse } from '../../../../model/api-response';
 import { Groupe } from '../../../settings/models/groupe';
 import { AffectStudent } from '../../models/affect-student';
-import { Subject, takeUntil } from 'rxjs';
 import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
@@ -19,15 +23,14 @@ import { NgxSpinnerService } from 'ngx-spinner';
   templateUrl: './edit-affect-student.component.html',
   styleUrl: './edit-affect-student.component.css',
 })
-export class EditAffectStudentComponent implements OnInit, OnDestroy {
+export class EditAffectStudentComponent implements OnInit {
   form!: FormGroup;
   submitted = false;
-  affectStudent: AffectStudent[] = [];
+  groupe = signal<Groupe | null>(null);
+  classes = signal<AffectStudent[]>([]);
+
   groupes: Groupe[] = [];
   isAllSelected = false;
-  dtOptions: Config = {};
-  loading = false;
-  private destroy$ = new Subject<void>();
 
   constructor(
     private affectStudentService: AffectStudentService,
@@ -40,70 +43,38 @@ export class EditAffectStudentComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.initializeDataTableOptions();
-    this.initializeForm();
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.fetchData();
     this.getGroupes();
-  }
-  //@return response()
-  initializeForm(): void {
-    const id = this.actRoute.snapshot.paramMap.get('id');
     this.form = this.fb.group({
-      new_groupe_id: ['', [Validators.required]],
+      groupe_new_id: ['', [Validators.required]],
       student_id: this.fb.array([], [Validators.required]), // Initialize as FormArray // Initialize as FormArray
-      old_groupe_id: [id],
+      groupe_old_id: [id],
     });
   }
 
-  private initializeDataTableOptions(): void {
-    this.dtOptions = {
-      pagingType: 'full_numbers',
-      pageLength: 15,
-      processing: true,
-      lengthMenu: [15, 30, 45],
-      order: [[1, 'desc']],
-      language: {
-        search: 'Rechercher:',
-        lengthMenu: 'Afficher _MENU_ entrées',
-        info: 'Affichage de _START_ à _END_ sur _TOTAL_ entrées',
-        paginate: {
-          first: 'Premier',
-          last: 'Dernier',
-          next: 'Suivant',
-          previous: 'Précédent',
-        },
-      },
-    };
-  }
-
-  private fetchData(): void {
-    const id = +this.actRoute.snapshot.paramMap.get('id')!;
-    this.loading = true;
-    this.affectStudentService
-      .show(id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: AffectStudent[]) => {
-          this.affectStudent = data || [];
-          this.loading = false;
-        },
-        error: () => {
-          this.loading = false;
-          this.configService.showErrorAlert(
-            "Une erreur s'est produite lors du chargement des écoles.",
-          );
-        },
-      });
-  }
   //@return response()
   get f() {
     return this.form.controls;
   }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+  fetchData() {
+    const id = +this.actRoute.snapshot.paramMap.get('id')!; // Get id from route
+    this.affectStudentService.show(id).subscribe({
+      next: (data) => {
+        if (data) {
+          this.groupe.set(data.groupe);
+          this.classes.set(data.classes);
+        }
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des données.',
+        );
+      },
+    });
   }
+
   //set data to insert in database
   submit(): void {
     this.submitted = true;
@@ -113,6 +84,7 @@ export class EditAffectStudentComponent implements OnInit, OnDestroy {
       );
       return;
     }
+    console.log(this.form.value);
     this.spinner.show();
     this.affectStudentService.create(this.form.value).subscribe({
       next: (res: ApiResponse<void>) => {
@@ -135,28 +107,27 @@ export class EditAffectStudentComponent implements OnInit, OnDestroy {
     });
   }
 
+  // In your component class
   onCheckboxChange(event: Event): void {
-    const checkbox = event.target as HTMLInputElement;
-    const isChecked = checkbox.checked;
-    const groupeId = checkbox.value;
-    const groupeIdArray = this.form.get('student_id') as FormArray;
+    const input = event.target as HTMLInputElement; // Ensure proper type casting
+    const isChecked = input.checked;
+    const studentId = input.value;
+    const studentIdArray = this.form.get('student_id') as FormArray;
 
     if (isChecked) {
-      if (
-        !groupeIdArray.controls.some((control) => control.value === groupeId)
-      ) {
-        groupeIdArray.push(this.fb.control(groupeId));
-      }
+      // Add student ID to the form array
+      studentIdArray.push(this.fb.control(studentId));
     } else {
-      // Remove the group ID from the array if it exists
-      const index = groupeIdArray.controls.findIndex(
-        (control) => control.value === groupeId,
+      // Remove student ID from the form array
+      const index = studentIdArray.controls.findIndex(
+        (control: AbstractControl) => control.value === studentId,
       );
       if (index !== -1) {
-        groupeIdArray.removeAt(index);
+        studentIdArray.removeAt(index);
       }
     }
   }
+
   selectAll(event: Event): void {
     const checkbox = event.target as HTMLInputElement;
     const isChecked = checkbox.checked;
@@ -177,7 +148,7 @@ export class EditAffectStudentComponent implements OnInit, OnDestroy {
       groupeIdArray.clear();
     }
   }
-  // Method to get all groupes
+
   private getGroupes(): void {
     this.groupeService.getAll().subscribe({
       next: (data: Groupe[]) => {
@@ -185,7 +156,7 @@ export class EditAffectStudentComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.configService.showErrorAlert(
-          "Une erreur s'est produite lors du chargement des écoles.",
+          'Une erreur est survenue lors de la récupération des donnes.',
         );
       },
     });

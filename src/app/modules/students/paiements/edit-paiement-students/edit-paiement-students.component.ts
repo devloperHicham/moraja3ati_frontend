@@ -38,8 +38,8 @@ export class EditPaiementStudentsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.EditPaiement();
-    const id = this.actRoute.snapshot.paramMap.get('id');
+    this.getData();
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.form = this.fb.group({
       date: new FormControl(this.configService.getTodayDate(), [
         Validators.required,
@@ -59,10 +59,12 @@ export class EditPaiementStudentsComponent implements OnInit {
       ],
     });
   }
+
   //@return response()
   get d() {
     return this.form.controls;
   }
+
   //set data to insert in database
   submit(): void {
     this.submitted = true;
@@ -72,8 +74,16 @@ export class EditPaiementStudentsComponent implements OnInit {
       );
       return;
     }
+
+    if (parseFloat(this.form.value.price_get) > this.priceReste) {
+      this.configService.showErrorAlert(
+        `Le montant saisi est supérieur au reste à payer . Veuillez le corriger.`,
+      );
+      return;
+    }
+
+    this.spinner.show(); /** spinner starts on init */
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
-    this.spinner.show();
     this.payStudentService.update(id, this.form.value).subscribe({
       next: (res: ApiResponse<void>) => {
         this.spinner.hide();
@@ -105,12 +115,11 @@ export class EditPaiementStudentsComponent implements OnInit {
     return this.configService.getTodayDate();
   }
 
-  EditPaiement() {
+  getData() {
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.payStudentService.showPaiement(id).subscribe({
       next: (data: PayStudent | null) => {
         if (!data) {
-          this.router.navigateByUrl('deponses');
           return;
         }
         this.priceTotal = data.price_total;
@@ -120,7 +129,7 @@ export class EditPaiementStudentsComponent implements OnInit {
       },
       error: () => {
         this.configService.showErrorAlert(
-          'Une erreur est survenue lors de la récupération des donnes.',
+          'Erreur lors de la récupération des données.',
         );
       },
     });

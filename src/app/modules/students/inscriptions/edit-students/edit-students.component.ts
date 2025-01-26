@@ -1,31 +1,35 @@
-import { Component, OnInit } from '@angular/core';
+// Import statements for Angular modules and services
+import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
 import { SharedModule } from '../../../../share/shared.model';
-import { NgxSpinnerService } from 'ngx-spinner';
 import { ConfigService } from '../../../../services/config.service';
 import { StudentService } from '../../services/student.service';
 import { GroupeService } from '../../../settings/services/groupe.service';
 import { CycleService } from '../../../settings/services/cycle.service';
-import { ClasseService } from '../../services/classe.service';
-import Swal from 'sweetalert2';
-import { ApiResponse } from '../../../../model/api-response';
-import { Student } from '../../models/student';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Cycle } from '../../../settings/models/cycle';
 import { Level } from '../../../settings/models/level';
 import { Groupe } from '../../../settings/models/groupe';
+import { ApiResponse } from '../../../../model/api-response';
+import { AffectTeacher } from '../../../teachers/models/affect-teacher';
 import { MatiereStudent } from '../../models/matiere-student';
 import { TeacherStudent } from '../../models/teacher-student';
-import { AffectTeacher } from '../../../teachers/models/affect-teacher';
+import { forkJoin } from 'rxjs';
 import { Classe } from '../../models/classe';
+import Swal from 'sweetalert2';
+import { ClasseService } from '../../services/classe.service';
 
+// Component decorator
 @Component({
   selector: 'app-edit-students',
   standalone: true,
-  imports: [SharedModule],
+  imports: [SharedModule], // Importing SharedModule
   templateUrl: './edit-students.component.html',
   styleUrl: './edit-students.component.css',
 })
+
+// Component class
 export class EditStudentsComponent implements OnInit {
   // Properties
   form!: FormGroup;
@@ -34,9 +38,9 @@ export class EditStudentsComponent implements OnInit {
   cycles: Cycle[] = [];
   levels: Level[] = [];
   groupes: Groupe[] = [];
-  matiers: MatiereStudent[] = [];
-  classes: Classe[] = [];
-  teachers: TeacherStudent[] = [];
+  classes = signal<Classe[]>([]);
+  matieres: MatiereStudent[][] = [];
+  teachers: TeacherStudent[][] = [];
   affectTeacher: AffectTeacher[] = [];
   selectedImage: File | null = null;
   imageName: string | null = null;
@@ -49,17 +53,18 @@ export class EditStudentsComponent implements OnInit {
     private groupeService: GroupeService,
     private configService: ConfigService,
     private studentService: StudentService,
-    private router: Router,
-    private spinner: NgxSpinnerService,
-    private actRoute: ActivatedRoute,
     private classeService: ClasseService,
+    private router: Router,
+    private actRoute: ActivatedRoute,
+    private spinner: NgxSpinnerService,
   ) {}
 
+  // Lifecycle hook: ngOnInit
   ngOnInit(): void {
+    this.getData();
     this.buildForm();
-    this.getData(); // Fetch data for editing student
-    this.getCycles(); // Fetch cycles data
-    this.getGroupes(); // Fetch groupes data
+    this.getCycles();
+    this.getGroupes();
   }
 
   // Method to build the form
@@ -70,28 +75,27 @@ export class EditStudentsComponent implements OnInit {
         '',
         [
           Validators.required,
-          Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{8,45})$'),
+          Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç ]{8,45})$'),
         ],
       ],
       phone: [
         '',
         [Validators.required, Validators.pattern('^(0{1}[5678]{1}[0-9]{8})$')],
       ],
-      price: ['', [Validators.pattern('^([0-9\\.]{1,8})$')]],
+      price: [0, [Validators.pattern('^([0-9]{1,8})$')]],
       email: [
         '',
         [
           Validators.pattern(
-            '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+\\.[a-z]{2,3}$',
+            '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9-_.]+\\.[a-z]{2,3}$',
           ),
         ],
       ],
       address: [
         '',
         [
-          Validators.required,
           Validators.pattern(
-            '^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9 ]{3,255})$',
+            "^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9.'°_:,()+; ]{3,255})$",
           ),
         ],
       ],
@@ -108,40 +112,49 @@ export class EditStudentsComponent implements OnInit {
     });
   }
 
-  // Getter for accessing form controls
-  get f() {
-    return this.form.controls;
-  }
-  getData() {
+  getData(): void {
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
-    this.studentService.show(id).subscribe({
-      next: (data: Student | null) => {
-        if (!data) {
-          this.router.navigateByUrl('deponses');
+    forkJoin({
+      studentData: this.studentService.show(id),
+      matieresData: this.studentService.classe(id),
+    }).subscribe({
+      next: ({ studentData, matieresData }) => {
+        // Extraire les data of teachers
+        if (!studentData) {
+          this.router.navigateByUrl('students');
           return;
         }
-        this.form.patchValue({
-          full_name: data.full_name,
-          phone: data.phone,
-          email: data.email,
-          sexe: data.sexe,
-          address: data.address,
-          active: data.active,
-          price: data.price,
-          cycle_id: data.cycle_id,
-          level_id: data.level_id,
-        });
-        this.imageData = data.image
-          ? this.configService.URL_FILE + `students/${data.image}`
+        this.imageData = studentData.image
+          ? this.configService.URL_FILE + `students/${studentData.image}`
           : '';
+        this.form.patchValue({
+          full_name: studentData.full_name,
+          phone: studentData.phone,
+          email: studentData.email,
+          sexe: studentData.sexe,
+          address: studentData.address,
+          active: studentData.active,
+          price: studentData.price,
+          cycle_id: studentData.cycle_id,
+          level_id: studentData.level_id,
+        });
+        this.fetchLevels(studentData.cycle_id);
+        // Extraire les data of matiers
+        this.classes.set(matieresData);
       },
       error: () => {
         this.configService.showErrorAlert(
-          'Une erreur est survenue lors de la récupération des donnes.',
+          'Une erreur est survenue lors de la récupération des données.',
         );
       },
     });
   }
+
+  // Getter for accessing form controls
+  get f() {
+    return this.form.controls;
+  }
+
   // Method to get today's date
   getTodayDate(): string {
     return this.configService.getTodayDate();
@@ -165,6 +178,7 @@ export class EditStudentsComponent implements OnInit {
   }
 
   submit(): void {
+    const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.submitted = true;
     if (this.form.invalid && this.subjectData.length === 0) {
       this.configService.showErrorAlert(
@@ -221,13 +235,12 @@ export class EditStudentsComponent implements OnInit {
       formData.append('price_classe[]', dataId.value.price_classe);
     });
 
-    const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.studentService.update(id, formData).subscribe({
       next: (res: ApiResponse<void>) => {
         this.spinner.hide();
         if (res.success) {
           this.configService.showSuccessAlert(res.message || 'Action réussie.');
-          this.router.navigateByUrl('cycles');
+          this.router.navigateByUrl('students');
         } else {
           this.configService.showErrorAlert(
             res.message || 'Une erreur s’est produite.',
@@ -251,9 +264,11 @@ export class EditStudentsComponent implements OnInit {
       this.selectedImage = input.files[0];
     }
   }
+
   getDataGroupes(event: Event, index: number): void {
     const val = event.target as HTMLInputElement;
     const id = parseInt(val.value);
+
     // Fetch data for the selected groupe including price and date
     this.groupeService.show(id).subscribe({
       next: (data: Groupe | null) => {
@@ -261,24 +276,30 @@ export class EditStudentsComponent implements OnInit {
           this.router.navigateByUrl('students');
           return;
         }
-        /* const matiere = {
+
+        const matiere = {
           id: data.matiere_id,
           name: data.matiere_name,
         };
+
         const teacher = {
           id: data.teacher_id,
           full_name: data.teacher_name,
         };
-        this.matiers[index] = [matiere]; // Assuming matiers is an array of arrays
-        this.teachers[index] = [teacher]; // Assuming teachers is an array of arrays
-*/
+
+        // Assuming you have matiers and teachers as 2D arrays
+        this.matieres[index] = [matiere];
+        this.teachers[index] = [teacher];
+
         // Update the form group for the specified row index
         const rowFormGroup = this.subjectData.at(index);
         if (rowFormGroup) {
-          rowFormGroup.get('groupe_id')?.setValue(id);
-          rowFormGroup.get('matiere_id')?.setValue(data.matiere_id);
-          rowFormGroup.get('teacher_id')?.setValue(data.teacher_id);
-          rowFormGroup.get('date')?.setValue(this.configService.getTodayDate());
+          rowFormGroup.patchValue({
+            groupe_id: data.id,
+            matiere_id: data.matiere_id,
+            teacher_id: data.teacher_id,
+            date: this.configService.getTodayDate(),
+          });
         }
       },
       error: () => {
@@ -288,9 +309,10 @@ export class EditStudentsComponent implements OnInit {
       },
     });
   }
+
   getDataDates(val: Event, rowIndex: number): void {
     const target = val.target as HTMLInputElement;
-    const id = parseInt(target.value);
+    const id = target.value;
     // Update the form group for the specified row index
     const rowFormDate = this.subjectData.at(rowIndex);
     if (rowFormDate) {
@@ -339,11 +361,24 @@ export class EditStudentsComponent implements OnInit {
   getGroupes(): void {
     this.groupeService.getAll().subscribe({
       next: (data: Groupe[] | null) => {
-        this.cycles = data || [];
+        this.groupes = data || [];
       },
       error: () => {
         this.configService.showErrorAlert(
           'Une erreur est survenue lors de la récupération des matières.',
+        );
+      },
+    });
+  }
+
+  private fetchLevels(cycleId: number): void {
+    this.groupeService.level(cycleId).subscribe({
+      next: (data: Level[] | null) => {
+        this.levels = data || [];
+      },
+      error: () => {
+        this.configService.showErrorAlert(
+          'Une erreur est survenue lors de la récupération des cycles.',
         );
       },
     });
@@ -363,7 +398,10 @@ export class EditStudentsComponent implements OnInit {
         this.classeService.delete(id).subscribe({
           next: (response) => {
             if (response.success) {
-              this.classes.splice(index, 1);
+              const updatedClasses = [...this.classes()];
+              updatedClasses.splice(index, 1); // Removes the student at index 1
+              this.classes.set(updatedClasses);
+
               this.configService.showSuccessAlert(
                 response.message || 'Action réussie.',
               );

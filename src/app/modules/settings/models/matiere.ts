@@ -1,6 +1,6 @@
 export interface Matiere {
     id: number;
     name: string;
-    abr_name: string | null;
+    abr_name: string;
     checked:boolean;
 }

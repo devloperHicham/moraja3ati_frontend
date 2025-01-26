@@ -11,7 +11,7 @@
               <div class="media pb-1">
                 <div class="media-body white text-left">
                   <h3 class="font-large-1 white mb-0">
-                    {{ dashboardData?.active }}
+                    {{ dashboardData()?.active }}
                   </h3>
                   <span>Total Étudiants existants</span>
                 </div>
@@ -30,7 +30,7 @@
               <div class="media pb-1">
                 <div class="media-body white text-left">
                   <h3 class="font-large-1 white mb-0">
-                    {{ dashboardData?.inactive }}
+                    {{ dashboardData()?.inactive }}
                   </h3>
                   <span>Total Étudiants quittés</span>
                 </div>
@@ -49,7 +49,7 @@
               <div class="media pb-1">
                 <div class="media-body white text-left">
                   <h3 class="font-large-1 white mb-0">
-                    {{ dashboardData?.caisse }} DH
+                    {{ dashboardData()?.caisse }} DH
                   </h3>
                   <span>La caisse</span>
                 </div>
@@ -68,7 +68,7 @@
               <div class="media pb-1">
                 <div class="media-body white text-left">
                   <h3 class="font-large-1 white mb-0">
-                    {{ dashboardData?.deponse }} DH
+                    {{ dashboardData()?.deponse }} DH
                   </h3>
                   <span>Déponse</span>
                 </div>
@@ -97,7 +97,7 @@
               <div class="card-body">
                 <div
                   *ngFor="
-                    let data of dashboardData?.cycleActives;
+                    let data of dashboardData()?.cycleActives;
                     let i = index
                   "
                 >
@@ -146,7 +146,7 @@
               <div class="card-body">
                 <div
                   *ngFor="
-                    let data of dashboardData?.cycleInactives;
+                    let data of dashboardData()?.cycleInactives;
                     let i = index
                   "
                 >

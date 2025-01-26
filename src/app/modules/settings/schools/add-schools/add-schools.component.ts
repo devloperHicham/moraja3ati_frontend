@@ -1,10 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SchoolService } from '../../services/school.service';
 import { SharedModule } from '../../../../share/shared.model';
@@ -33,38 +28,57 @@ export class AddSchoolsComponent implements OnInit {
 
   ngOnInit(): void {
     this.form = this.fb.group({
-      name: new FormControl('', [
-        Validators.required,
-        Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9\\ ]{4,45})$'),
-      ]),
-      abr_name: new FormControl('', [
-        Validators.required,
-        Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{2,4})$'),
-      ]),
-      phone: new FormControl('', [
-        Validators.required,
-        Validators.pattern('^(0{1}[5678]{1}[0-9]{8})$'),
-      ]),
-      email: new FormControl('', [
-        Validators.required,
-        Validators.pattern(
-          '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9-_.]+.[a-z]{2,3}$',
-        ),
-      ]),
-      address: new FormControl('', [
-        Validators.required,
-        Validators.pattern(
-          "^([a-zA-ZêéèëàöÉÈÊÀÖËç0-9]{1}[a-zA-ZêéèëàöÉÈÊÀÖËç0-9-.'°_:,()+; ]{4,255})$",
-        ),
-      ]),
-      system: new FormControl('', [Validators.required]),
-      website: new FormControl('', [
-        Validators.pattern(
-          '^[wW]+\\.[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_]+\\.[a-zA-Z]{2,3}$',
-        ),
-      ]),
+      name: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern('^[a-zA-ZéèêëàöÉÈÊÀÖËç0-9 ]{4,45}$'), // Adjusted regex for name
+        ],
+      ],
+      abr_name: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern('^[a-zA-ZéèêëàöÉÈÊÀÖËç]{2,4}$'), // Adjusted regex for abbreviation
+        ],
+      ],
+      phone: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern('^(0[5678][0-9]{8})$'), // Adjusted regex for phone numbers
+        ],
+      ],
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(
+            '^[a-zA-ZéèêëàöÉÈÊÀÖË0-9._%+-]+@[a-zA-ZéèêëàöÉÈÊÀÖË0-9.-]+.[a-zA-Z]{2,3}$',
+          ), // More robust email regex
+        ],
+      ],
+      address: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(
+            '^([a-zA-ZéèêëàöÉÈÊÀÖËç0-9][a-zA-ZéèêëàöÉÈÊÀÖËç0-9-.,;:()_ ]{4,255})$', // Improved regex for address
+          ),
+        ],
+      ],
+      system: ['', [Validators.required]],
+      website: [
+        '',
+        [
+          Validators.pattern(
+            '^(https?://)?(www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,3}(/.*)?$',
+          ), // Adjusted regex for URL
+        ],
+      ],
     });
   }
+
   //@return response()
   get f() {
     return this.form.controls;
@@ -72,19 +86,21 @@ export class AddSchoolsComponent implements OnInit {
   //set data to insert in database
   submit(): void {
     this.submitted = true;
+
     if (this.form.invalid) {
       this.configService.showErrorAlert(
         'Veuillez corriger les erreurs dans le formulaire.',
       );
       return;
     }
+
     this.spinner.show();
     this.schoolService.create(this.form.value).subscribe({
       next: (res: ApiResponse<void>) => {
         this.spinner.hide();
         if (res.success) {
           this.configService.showSuccessAlert(res.message || 'Action réussie.');
-          this.router.navigateByUrl('cycles');
+          this.router.navigateByUrl('schools');
         } else {
           this.configService.showErrorAlert(
             res.message || 'Une erreur s’est produite.',
@@ -99,6 +115,7 @@ export class AddSchoolsComponent implements OnInit {
       },
     });
   }
+
   system(val: Event): void {
     const target = val.target as HTMLInputElement;
     this.form.get('system')?.setValue(target.value);

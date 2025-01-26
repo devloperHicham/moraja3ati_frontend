@@ -47,16 +47,17 @@ export class EditCyclesComponent implements OnInit {
   get f() {
     return this.form.controls;
   }
+
   getData() {
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.cycleService.show(id).subscribe({
       next: (data: Cycle | null) => {
         if (!data) {
-          this.router.navigateByUrl('deponses');
+          this.router.navigateByUrl('cycles');
           return;
         }
         this.form.patchValue({
-          benefit: data.name,
+          name: data.name,
         });
       },
       error: () => {
@@ -66,7 +67,6 @@ export class EditCyclesComponent implements OnInit {
       },
     });
   }
-
 
   //set data to insert in database
   submit(): void {

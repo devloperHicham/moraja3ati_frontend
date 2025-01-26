@@ -22,7 +22,9 @@ export class MatiereService {
    */
   getAll(): Observable<Matiere[]> {
     return this.http
-      .get<ApiResponse<Matiere[]>>(this.endpoint, this.configService.httpOptions)
+      .get<
+        ApiResponse<Matiere[]>
+      >(this.endpoint, this.configService.httpOptions)
       .pipe(
         map((response) => response.data || []),
         catchError(() => {
@@ -42,9 +44,15 @@ export class MatiereService {
     return this.http
       .get<ApiResponse<Matiere>>(url, this.configService.httpOptions)
       .pipe(
-        map((response) => response.data || null),
+        map((response) => {
+          if (!response.data) {
+            throw new Error('School not found');
+          }
+          return response.data;
+        }),
         catchError(() => {
-          return of(null);
+          console.error('Error fetching schools by ID.');
+          return of(null); // Return null on error
         }),
       );
   }
@@ -56,13 +64,20 @@ export class MatiereService {
    */
   create(data: Matiere): Observable<ApiResponse<void>> {
     return this.http
-      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .post<
+        ApiResponse<void>
+      >(this.endpoint, data, this.configService.httpOptions)
       .pipe(
-        map((response) => response),
-        catchError(() => {
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to update school');
+          }
+          return response;
+        }),
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while creating the matiere. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -83,7 +98,8 @@ export class MatiereService {
         catchError(() => {
           return of({
             success: false,
-            message: 'An error occurred while updating the matiere. Please try again.',
+            message:
+              'An error occurred while updating the matiere. Please try again.',
           } as ApiResponse<void>);
         }),
       );
@@ -99,11 +115,16 @@ export class MatiereService {
     return this.http
       .delete<ApiResponse<void>>(url, this.configService.httpOptions)
       .pipe(
-        map((response) => response),
-        catchError(() => {
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to delete matiere');
+          }
+          return response;
+        }),
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while deleting the matiere. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );

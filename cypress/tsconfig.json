@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["es5", "dom"],
+    "types": ["cypress", "node"],
+    "baseUrl": "./", // Add this line
+    "paths": {
+      "@support/*": ["cypress/support/*"], // Example alias for Cypress support files
+      "@fixtures/*": ["cypress/fixtures/*"] // Example alias for fixtures
+    }
+  },
+  "include": ["**/*.ts"]
+}

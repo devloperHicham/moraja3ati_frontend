@@ -51,12 +51,15 @@ export class CycleService {
       .post<ApiResponse<void>>(this.url, data, this.configService.httpOptions)
       .pipe(
         map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to create cycle');
+          }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'Une erreur est survenue. Veuillez réessayer.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -68,12 +71,15 @@ export class CycleService {
       .put<ApiResponse<void>>(url, data, this.configService.httpOptions)
       .pipe(
         map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to update cycle');
+          }
           return response;
         }),
-        catchError(() => {
+        catchError((error) => {
           return of({
             success: false,
-            message: 'Une erreur est survenue. Veuillez réessayer.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -82,16 +88,21 @@ export class CycleService {
   delete(id: number): Observable<ApiResponse<void>> {
     const url = `${this.url}/${id}`;
 
-    return this.http.delete<ApiResponse<void>>(url, this.configService.httpOptions).pipe(
-      map((response) => {
-        return response;
-      }),
-      catchError(() => {
-        return of({
-          success: false,
-          message: 'Une erreur est survenue. Veuillez réessayer.',
-        } as ApiResponse<void>);
-      }),
-    );
+    return this.http
+      .delete<ApiResponse<void>>(url, this.configService.httpOptions)
+      .pipe(
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to delete cycle');
+          }
+          return response;
+        }),
+        catchError((error) => {
+          return of({
+            success: false,
+            message: error.error.message,
+          } as ApiResponse<void>);
+        }),
+      );
   }
 }

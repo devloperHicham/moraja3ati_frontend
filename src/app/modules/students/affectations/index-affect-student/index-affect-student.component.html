@@ -1,64 +1,55 @@
-<!--**********************************
-            Content body start
-        ***********************************-->
-<!-- Row -->
-<div class="page-wrapper">
-    <div class="content container-fluid">
-
-        <div class="row">
-            <div class="col-md-9">
-                <h3 class="card-title"><strong>Liste des groupes</strong></h3>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card ui-data-table">
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table  datatable class="datatable table table-stripped">
-                                <thead>
-                                    <tr class="table-info">
-                                        <th><strong>Désignation</strong></th>
-                                        <th><strong>Niveau scholaire</strong></th>
-                                        <th><strong>Matieres</strong></th>
-                                        <th><strong>Ensignant(e)</strong></th>
-                                        <th><strong>Action</strong></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let data of groupes; let i = index">
-                                        <td>{{data.name}}</td>
-                                        <td>{{data.level_name}}</td>
-                                        <td>{{data.matiere_name}}</td>
-                                        <td>{{data.teacher_name}}</td>
-                                        <td>
-                                            <div class="d-flex">
-                                                <a routerLink="/edit-affect-students/{{data.id}}"
-                                                    routerLinkActive="active"
-                                                    class="btn btn-dark shadow btn-sm sharp me-1">
-                                                    <i class="fa fa-eye"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <div class="card" *ngIf="groupes.length === 0">
-                                <div class="card-body">
-                                    <div class="col-md-12">
-                                        <p>
-                                            pas de données disponibles
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+<!-- BEGIN : Main Content-->
+<div class="main-content">
+  <div class="content-overlay"></div>
+  <div class="content-wrapper">
+    <!-- Media object starts -->
+    <div class="row">
+      <div class="col-12 col-sm-7">
+        <h4><u>Liste des groupes</u></h4>
+      </div>
+    </div>
+    <!-- Media object ends -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-content">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="datatables" class="table table-sm table-hover m-0">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Désignation</th>
+                      <th>Niveau scholaire</th>
+                      <th>Matieres</th>
+                      <th>Ensignant(e)</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of groupes; let i = index">
+                      <td>{{ data.name }}</td>
+                      <td>{{ data.level_name }}</td>
+                      <td>{{ data.matiere_name }}</td>
+                      <td>{{ data.teacher_name }}</td>
+                      <td>
+                        <div class="d-flex">
+                          <a
+                            routerLink="/edit-affect-students/{{ data.id }}"
+                            routerLinkActive="active"
+                            class="btn btn-dark shadow btn-sm sharp me-1"
+                          >
+                            <i class="fa fa-eye"></i>
+                          </a>
                         </div>
-                    </div>
-                    <!--/column-->
-                </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+          </div>
         </div>
-        <!--**********************************
-            Content body end
-        ***********************************-->
+      </div>
+    </div>
+  </div>
+</div>

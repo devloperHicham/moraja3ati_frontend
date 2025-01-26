@@ -225,7 +225,7 @@
 
                 <div class="col-md-6 form-group mb-3">
                   <label for="address"
-                    >Adresse <span style="color: red">*</span></label
+                    >Adresse</label
                   >
                   <textarea
                     placeholder="Entrez l'adresse"
@@ -305,7 +305,7 @@
                     <thead class="thead-light">
                       <tr>
                         <th>Groupe</th>
-                        <th>matière</th>
+                        <th>Matière</th>
                         <th>Enseignant(e)</th>
                         <th>Montant</th>
                         <th>Date</th>
@@ -340,7 +340,7 @@
                             required
                           >
                             <option
-                              *ngFor="let matiere of matiers"
+                              *ngFor="let matiere of matieres[i]"
                               [value]="matiere.id"
                             >
                               {{ matiere.name }}
@@ -355,7 +355,7 @@
                             required
                           >
                             <option
-                              *ngFor="let teacher of teachers"
+                              *ngFor="let teacher of teachers[i]"
                               [value]="teacher.id"
                             >
                               {{ teacher.full_name }}

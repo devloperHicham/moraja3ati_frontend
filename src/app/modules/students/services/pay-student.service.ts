@@ -5,6 +5,7 @@ import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { PayStudent } from '../models/pay-student';
 import { ApiResponse } from '../../../model/api-response';
+import { PayData } from '../models/pay-data';
 
 @Injectable({
   providedIn: 'root',
@@ -20,16 +21,13 @@ export class PayStudentService {
   /**
    * Fetch all paiement-students records.
    */
-  getAll(id: number): Observable<PayStudent[]> {
+  getAll(id: number): Observable<PayData | null> {
     const urls = `${this.url}/${id}`;
     return this.http
-      .get<ApiResponse<PayStudent[]>>(urls, this.configService.httpOptions)
+      .get<ApiResponse<PayData>>(urls, this.configService.httpOptions)
       .pipe(
-        map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching paiement-students.');
-          return of([]);
-        }),
+        map((response) => response.data || null),
+        catchError(this.configService.handleError<PayData>('getAll')),
       );
   }
 
@@ -59,7 +57,6 @@ export class PayStudentService {
       .post<ApiResponse<void>>(this.url, data, this.configService.httpOptions)
       .pipe(
         catchError(() => {
-          console.error('Error creating paiement-student.');
           return of({
             success: false,
             message: 'Failed to create paiement-student.',
@@ -148,7 +145,7 @@ export class PayStudentService {
    * @param id - The student ID for which to fetch paiement details.
    */
   showPaiement(id: number): Observable<PayStudent | null> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.showPaiementStudents}${id}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.showPaiementStudents}/${id}`;
     return this.http
       .get<ApiResponse<PayStudent>>(url, this.configService.httpOptions)
       .pipe(
@@ -169,16 +166,13 @@ export class PayStudentService {
    * Fetch non-active paiement details for a student by ID.
    * @param id - The student ID for which to fetch non-active paiement details.
    */
-  showNotActivePaiement(id: number): Observable<PayStudent[]> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.showNoactivepaiementStudents}${id}`;
+  showNotActivePaiement(id: number): Observable<PayData | null> {
+    const urls = `${this.configService.URL_API}${this.configService.ENDPOINTS.showNoactivepaiementStudents}/${id}`;
     return this.http
-      .get<ApiResponse<PayStudent[]>>(url, this.configService.httpOptions)
+      .get<ApiResponse<PayData>>(urls, this.configService.httpOptions)
       .pipe(
-        map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching non-active paiement.');
-          return of([]); // Return null in case of error
-        }),
+        map((response) => response.data || null),
+        catchError(this.configService.handleError<PayData>('paiement')),
       );
   }
 
@@ -186,16 +180,13 @@ export class PayStudentService {
    * Fetch the receipt for a student's paiement by ID.
    * @param id - The student ID for which to fetch the receipt.
    */
-  showRecuPaiement(id: number): Observable<PayStudent[]> {
-    const urls = `${this.configService.URL_API}${this.configService.ENDPOINTS.showRecupaiementStudents}${id}`;
+  showRecuPaiement(id: number): Observable<PayData | null> {
+    const urls = `${this.configService.URL_API}${this.configService.ENDPOINTS.showRecupaiementStudents}/${id}`;
     return this.http
-      .get<ApiResponse<PayStudent[]>>(urls, this.configService.httpOptions)
+      .get<ApiResponse<PayData>>(urls, this.configService.httpOptions)
       .pipe(
-        map((response) => response.data || []),
-        catchError(() => {
-          console.error('Error fetching paiement-students.');
-          return of([]);
-        }),
+        map((response) => response.data || null),
+        catchError(this.configService.handleError<PayData>('show')),
       );
   }
   /**
@@ -203,7 +194,7 @@ export class PayStudentService {
    * @param id - The student ID for which to fetch detailed paiement information.
    */
   showDetailPaiement(id: number): Observable<PayStudent | null> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.showDetailpaiementStudents}${id}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.showDetailpaiementStudents}/${id}`;
     return this.http
       .get<ApiResponse<PayStudent>>(url, this.configService.httpOptions)
       .pipe(
@@ -225,7 +216,7 @@ export class PayStudentService {
    * @param id - The student ID for which to delete detailed paiement.
    */
   deleteDetailPayments(id: number): Observable<PayStudent | null> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.deleteDetailpaiementStudents}${id}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.deleteDetailpaiementStudents}/${id}`;
     return this.http
       .delete<ApiResponse<PayStudent>>(url, this.configService.httpOptions)
       .pipe(
@@ -247,7 +238,7 @@ export class PayStudentService {
    * @param id - The student ID for which to fetch the receipt paiement.
    */
   receiptPayments(id: number): Observable<PayStudent | null> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.receiptPaiementStudents}${id}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.receiptPaiementStudents}/${id}`;
     return this.http
       .get<ApiResponse<PayStudent>>(url, this.configService.httpOptions)
       .pipe(
@@ -269,7 +260,7 @@ export class PayStudentService {
    * @param id - The student ID for which to download the receipt.
    */
   downloadReceiptPayments(id: number): Observable<Blob | null> {
-    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.downloadReceiptpaiementStudents}${id}`;
+    const url = `${this.configService.URL_API}${this.configService.ENDPOINTS.downloadReceiptpaiementStudents}/${id}`;
     return this.http
       .post<Blob>(
         url,

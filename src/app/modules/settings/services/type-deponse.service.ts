@@ -18,7 +18,9 @@ export class TypeDeponseService {
 
   getAll(): Observable<TypeDeponse[]> {
     return this.http
-      .get<ApiResponse<TypeDeponse[]>>(this.endpoint, this.configService.httpOptions)
+      .get<
+        ApiResponse<TypeDeponse[]>
+      >(this.endpoint, this.configService.httpOptions)
       .pipe(
         map((response) => response.data || []),
         catchError(() => {
@@ -48,13 +50,20 @@ export class TypeDeponseService {
 
   create(data: TypeDeponse): Observable<ApiResponse<void>> {
     return this.http
-      .post<ApiResponse<void>>(this.endpoint, data, this.configService.httpOptions)
+      .post<
+        ApiResponse<void>
+      >(this.endpoint, data, this.configService.httpOptions)
       .pipe(
-        map((response) => response),
-        catchError(() => {
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to update type de deponse');
+          }
+          return response;
+        }),
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while creating the type deponse. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );
@@ -69,7 +78,8 @@ export class TypeDeponseService {
         catchError(() => {
           return of({
             success: false,
-            message: 'An error occurred while updating the type deponse. Please try again.',
+            message:
+              'An error occurred while updating the type deponse. Please try again.',
           } as ApiResponse<void>);
         }),
       );
@@ -80,11 +90,16 @@ export class TypeDeponseService {
     return this.http
       .delete<ApiResponse<void>>(url, this.configService.httpOptions)
       .pipe(
-        map((response) => response),
-        catchError(() => {
+        map((response) => {
+          if (!response.success) {
+            throw new Error('Failed to delete type de deponse');
+          }
+          return response;
+        }),
+        catchError((error) => {
           return of({
             success: false,
-            message: 'An error occurred while deleting the type deponse. Please try again.',
+            message: error.error.message,
           } as ApiResponse<void>);
         }),
       );

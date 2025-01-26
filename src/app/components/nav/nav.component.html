@@ -1,133 +1,213 @@
 <!-- *********************************** main menu ***********************************-->
-<div class="app-sidebar menu-fixed" data-background-color="man-of-steel"
-	data-image="../app-assets/img/sidebar-bg/01.jpg" data-scroll-to-active="true">
-	<!-- Sidebar Header starts-->
-	<div class="sidebar-header">
-		<div class="logo clearfix"><a class="logo-text float-left" routerLink="/">
-				<div class="logo-img"><img src="assets/img/logo.png" /></div><span class="text">Moraja3ati</span>
-			</a></div>
-	</div>
-	<div class="sidebar-content main-menu-content">
-		<div class="nav-container">
-			<ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
-				<li class="nav-item"><a routerLink="/" routerLinkActive="active"><i class="ft-home"></i><span
-							class="menu-title" data-i18n="Tableau de bord">Tableau de bord</span></a></li>
+<div
+  class="app-sidebar menu-fixed"
+  data-background-color="man-of-steel"
+  data-image="../app-assets/img/sidebar-bg/01.jpg"
+  data-scroll-to-active="true"
+>
+  <!-- Sidebar Header starts-->
+  <div class="sidebar-header">
+    <div class="logo clearfix">
+      <a class="logo-text float-left" routerLink="/">
+        <div class="logo-img">
+          <img src="assets/img/logo.png" alt="Moraja3ati Logo" />
+        </div>
+        <span class="text">Moraja3ati</span>
+      </a>
+    </div>
+  </div>
+  <div class="sidebar-content main-menu-content">
+    <div class="nav-container">
+      <ul
+        class="navigation navigation-main"
+        id="main-menu-navigation"
+        data-menu="menu-navigation"
+      >
+        <li class="nav-item">
+          <a routerLink="/" routerLinkActive="active"
+            ><i class="ft-home"></i
+            ><span class="menu-title" data-i18n="Tableau de bord"
+              >Tableau de bord</span
+            ></a
+          >
+        </li>
 
-				<li class="has-sub nav-item"><a href="javascript:;"><i class="
-				icon-graduation"></i><span class="menu-title" data-i18n="Etudients">Etudients</span><span
-							class="tag badge badge-pill badge-success float-right mr-1 mt-1">4</span></a>
-					<ul class="menu-content">
-						<li class="nav-item">
-							<a routerLink="/students" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Inscription">Inscription</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/affect-students" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Affectation">Affectation</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/abs-students" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Absence">Absence</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/caisse-students" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Caisse">Caisse</span></a>
-						</li>
-					</ul>
-				</li>
-				<!-- ****** link ******-->
-				<li class="has-sub nav-item"><a href="javascript:;"><i class="ft-users"></i><span class="menu-title"
-							data-i18n="Enseignantes">Enseignantes</span><span
-							class="tag badge badge-pill badge-success float-right mr-1 mt-1">2</span></a>
-					<ul class="menu-content">
-						<li class="nav-item">
-							<a routerLink="/teachers" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Inscription">Inscription</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/abs-teachers" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Absence">Absence</span></a>
-						</li>
-					</ul>
-				</li>
-				<!-- ****** link ******-->
-				<li class="nav-item"><a routerLink="/rappels" routerLinkActive="active"><i
-							class="icon-notebook"></i><span class="menu-title" data-i18n="Rappels">Rappels</span></a>
-				</li>
-				<!-- ****** link ******-->
-				<li class="has-sub nav-item"><a href="javascript:;"><i class="ft-shopping-cart"></i><span
-							class="menu-title" data-i18n="Déponses">Déponses</span><span
-							class="tag badge badge-pill badge-success float-right mr-1 mt-1">2</span></a>
-					<ul class="menu-content">
-						<li class="nav-item">
-							<a routerLink="/deponses" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Déponse">Déponse</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/credits" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="credits">Crédit</span></a>
-						</li>
-					</ul>
-				</li>
-				<!-- ****** link ******-->
-				<li class="has-sub nav-item"><a href="javascript:;"><i class="icon-settings"></i><span
-							class="menu-title" data-i18n="Paramétrage">Paramétrage</span><span
-							class="tag badge badge-pill badge-success float-right mr-1 mt-1">6</span></a>
-					<ul class="menu-content">
-						<li class="nav-item">
-							<a routerLink="/schools" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Centre de formation">Centre de formation</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/cycles" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Cycle">Cycle</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/levels" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Niveau">Niveau</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/matiers" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="matiers">Matière</span></a>
-						</li>
-						<li class="nav-item">
-							<a routerLink="/groupes" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Groupe">Groupe</span></a>
-						</li>
-						<li>
-							<a routerLink="/type-deponses" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="type-deponses">Type de Dépense</span></a>
-						</li>
-					</ul>
-				</li>
-				<!-- ****** link ******-->
-				<li class="has-sub nav-item"><a href="javascript:;"><i class="icon-layers"></i><span class="menu-title"
-							data-i18n="Autre">Autre</span><span
-							class="tag badge badge-pill badge-success float-right mr-1 mt-1">1</span></a>
-					<ul class="menu-content">
-						<li class="nav-item">
-							<a routerLink="/users" routerLinkActive="active"><i
-									class="ft-arrow-right submenu-icon"></i><span class="menu-title"
-									data-i18n="Utilisateur">Utilisateur</span></a>
-						</li>
-					</ul>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<div class="sidebar-background"></div>
+        <li class="has-sub nav-item">
+          <a href="javascript:;"
+            ><i class="icon-graduation"></i
+            ><span class="menu-title" data-i18n="Etudients">Etudients</span
+            ><span
+              class="tag badge badge-pill badge-success float-right mr-1 mt-1"
+              >4</span
+            ></a
+          >
+          <ul class="menu-content">
+            <li class="nav-item">
+              <a routerLink="/students" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Inscription"
+                  >Inscription</span
+                ></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/affect-students" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Affectation"
+                  >Affectation</span
+                ></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/abs-students" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Absence">Absence</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/caisse-students" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Caisse">Caisse</span></a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- ****** link ******-->
+        <li class="has-sub nav-item">
+          <a href="javascript:;"
+            ><i class="ft-users"></i
+            ><span class="menu-title" data-i18n="Enseignantes"
+              >Enseignantes</span
+            ><span
+              class="tag badge badge-pill badge-success float-right mr-1 mt-1"
+              >2</span
+            ></a
+          >
+          <ul class="menu-content">
+            <li class="nav-item">
+              <a routerLink="/teachers" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Inscription"
+                  >Inscription</span
+                ></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/abs-teachers" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Absence">Absence</span></a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- ****** link ******-->
+        <li class="nav-item">
+          <a routerLink="/rappels" routerLinkActive="active"
+            ><i class="icon-notebook"></i
+            ><span class="menu-title" data-i18n="Rappels">Rappels</span></a
+          >
+        </li>
+        <!-- ****** link ******-->
+        <li class="has-sub nav-item">
+          <a href="javascript:;"
+            ><i class="ft-shopping-cart"></i
+            ><span class="menu-title" data-i18n="Déponses">Déponses</span
+            ><span
+              class="tag badge badge-pill badge-success float-right mr-1 mt-1"
+              >2</span
+            ></a
+          >
+          <ul class="menu-content">
+            <li class="nav-item">
+              <a routerLink="/deponses" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Déponse">Déponse</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/credits" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="credits">Crédit</span></a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- ****** link ******-->
+        <li class="has-sub nav-item">
+          <a href="javascript:;"
+            ><i class="icon-settings"></i
+            ><span class="menu-title" data-i18n="Paramétrage">Paramétrage</span
+            ><span
+              class="tag badge badge-pill badge-success float-right mr-1 mt-1"
+              >6</span
+            ></a
+          >
+          <ul class="menu-content">
+            <li class="nav-item">
+              <a routerLink="/schools" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Centre de formation"
+                  >Centre de formation</span
+                ></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/cycles" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Cycle">Cycle</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/levels" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Niveau">Niveau</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/matiers" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="matiers">Matière</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a routerLink="/groupes" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Groupe">Groupe</span></a
+              >
+            </li>
+            <li>
+              <a routerLink="/type-deponses" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="type-deponses"
+                  >Type de Dépense</span
+                ></a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- ****** link ******-->
+        <li class="has-sub nav-item">
+          <a href="javascript:;"
+            ><i class="icon-layers"></i
+            ><span class="menu-title" data-i18n="Autre">Autre</span
+            ><span
+              class="tag badge badge-pill badge-success float-right mr-1 mt-1"
+              >1</span
+            ></a
+          >
+          <ul class="menu-content">
+            <li class="nav-item">
+              <a routerLink="/users" routerLinkActive="active"
+                ><i class="ft-arrow-right submenu-icon"></i
+                ><span class="menu-title" data-i18n="Utilisateur"
+                  >Utilisateur</span
+                ></a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sidebar-background"></div>
 </div>

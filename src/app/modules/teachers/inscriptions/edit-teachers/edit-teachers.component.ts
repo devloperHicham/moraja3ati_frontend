@@ -13,9 +13,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AffectTeacher } from '../../models/affect-teacher';
-import { Teacher } from '../../models/teacher';
 import { ApiResponse } from '../../../../model/api-response';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-edit-teachers',
@@ -54,7 +53,7 @@ export class EditTeachersComponent implements OnInit {
         '',
         [
           Validators.required,
-          Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç\\ ]{8,45})$'),
+          Validators.pattern('^([a-zA-ZêéèëàöÉÈÊÀÖËç ]{8,45})$'),
         ],
       ],
       phone: [
@@ -65,7 +64,7 @@ export class EditTeachersComponent implements OnInit {
         '',
         [
           Validators.pattern(
-            '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+\\.[a-z]{2,3}$',
+            '^[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+@[a-zA-ZêéèëàöÉÈÊÀÖË0-9\\-_.]+.[a-z]{2,3}$',
           ),
         ],
       ],
@@ -92,60 +91,49 @@ export class EditTeachersComponent implements OnInit {
 
   getData(): void {
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
-    // Récupérer les matières affectées à l'enseignant
-    this.teacherService.affectTeachers(id).subscribe({
-      next: (response: AffectTeacher[]) => {
-        if (Array.isArray(response)) {
-          const matiereIdFormArray = this.form.get('matiere_id') as FormArray;
-
-          response.forEach((matiereId) => {
-            matiereIdFormArray.push(this.fb.control(matiereId));
-          });
-
-          // Récupérer toutes les matières
-          this.matiereService.getAll().subscribe({
-            next: (responseMatieres: Matiere[]) => {
-              if (Array.isArray(responseMatieres)) {
-                this.matiers = responseMatieres.map((matiere) => ({
-                  ...matiere,
-                  //checked: response.includes(matiere.id),
-                }));
-              }
-            },
-            error: () => {
-              console.error('Erreur lors de la récupération des matières.');
-            },
-          });
-        }
-      },
-      error: () => {
-        console.error('Erreur lors de la récupération des matières affectées.');
-      },
-    });
-
-    // Récupérer les informations de l'enseignant
-    this.teacherService.show(id).subscribe({
-      next: (data: Teacher | null) => {
-        if (!data) {
+    forkJoin({
+      affectedMatieres: this.teacherService.affectTeachers(id),
+      teacherData: this.teacherService.show(id),
+      allMatieres: this.matiereService.getAll(),
+    }).subscribe({
+      next: ({ affectedMatieres, teacherData, allMatieres }) => {
+        // Extraire les data of teachers
+        if (!teacherData) {
           this.router.navigateByUrl('teachers');
           return;
         }
-        this.imageData = data.image
-          ? this.configService.URL_FILE + `teachers/${data.image}`
+        this.imageData = teacherData.image
+          ? this.configService.URL_FILE + `teachers/${teacherData.image}`
           : '';
         this.form.patchValue({
-          full_name: data.full_name,
-          phone: data.phone,
-          email: data.email,
-          sexe: data.sexe,
-          address: data.address,
-          date_fonction: data.date_fonction,
-          active: data.active,
+          full_name: teacherData.full_name,
+          phone: teacherData.phone,
+          email: teacherData.email,
+          sexe: teacherData.sexe,
+          address: teacherData.address,
+          date_fonction: teacherData.date_fonction,
+          active: teacherData.active,
+        });
+        // Extraire les data of matiers
+        const affectedMatiereIds = affectedMatieres.map(
+          (item) => item.matiere_id,
+        );
+        const matiereIdFormArray = this.form.get('matiere_id') as FormArray;
+        affectedMatiereIds.forEach((matiereId) => {
+          matiereIdFormArray.push(this.fb.control(matiereId));
+        });
+        // Extraire les data of affectations
+        this.matiers = allMatieres.map((matiere) => {
+          const isChecked = affectedMatiereIds.includes(matiere.id);
+          return {
+            ...matiere,
+            checked: isChecked,
+          };
         });
       },
       error: () => {
         this.configService.showErrorAlert(
-          'Une erreur est survenue lors de la récupération des donnes.',
+          'Une erreur est survenue lors de la récupération des données.',
         );
       },
     });
@@ -171,11 +159,11 @@ export class EditTeachersComponent implements OnInit {
     if (this.selectedImage) {
       formData.append('image', this.selectedImage);
     }
-    // Append matiere_id values individually
-    this.form.value.matiere_id.forEach((matiereId: FormGroup) => {
-      formData.append('matiere_id[]', matiereId.value);
-    });
 
+    // Append matiere_id values individually
+    this.form.value.matiere_id.forEach((matiereId: string) => {
+      formData.append('matiere_id[]', matiereId);
+    });
     const id = +this.actRoute.snapshot.paramMap.get('id')!;
     this.teacherService.update(id, formData).subscribe({
       next: (res: ApiResponse<void>) => {
@@ -197,10 +185,6 @@ export class EditTeachersComponent implements OnInit {
       },
     });
   }
-  system(val: Event): void {
-    const target = val.target as HTMLSelectElement;
-    this.form.get('system')?.setValue(target.value);
-  }
 
   getMatiers(): void {
     this.matiereService.getAll().subscribe({
@@ -214,6 +198,7 @@ export class EditTeachersComponent implements OnInit {
       },
     });
   }
+
   // Function to handle image upload and set it to the form control
   onFileChange(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -224,23 +209,35 @@ export class EditTeachersComponent implements OnInit {
       console.warn('Aucun fichier sélectionné.');
     }
   }
-  // In your component class
-  onCheckboxChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const isChecked = input.checked;
-    const matiereId = input.value;
+  isChecked(matiereId: number): boolean {
     const matiereIdArray = this.form.get('matiere_id') as FormArray;
+    return matiereIdArray.value.includes(matiereId);
+  }
+  onCheckboxChange(event: Event): void {
+    const input = event.target as HTMLInputElement; // Ensure proper type casting
+    const isChecked = input.checked; // Check the current state of the checkbox
+    const matiereId = input.value; // Get the value of the checkbox (assuming it's a string)
+    const matiereIdArray = this.form.get('matiere_id') as FormArray; // Get the FormArray instance
+
+    const matiereIdValue = +matiereId; // Convert to a number if needed
 
     if (isChecked) {
-      // Ajouter l'ID de la matière dans le tableau
-      matiereIdArray.push(this.fb.control(matiereId));
-    } else {
-      // Supprimer l'ID de la matière du tableau
-      const index = matiereIdArray.controls.findIndex(
-        (control: AbstractControl) => control.value === matiereId,
+      // Add matiere ID to the form array if not already present
+      const isAlreadyInArray = matiereIdArray.controls.some(
+        (control: AbstractControl) => control.value === matiereIdValue,
       );
+
+      if (!isAlreadyInArray) {
+        matiereIdArray.push(this.fb.control(matiereIdValue)); // Add the new control to the array
+      }
+    } else {
+      // Remove matiere ID from the form array if it exists
+      const index = matiereIdArray.controls.findIndex(
+        (control: AbstractControl) => control.value === matiereIdValue,
+      );
+
       if (index !== -1) {
-        matiereIdArray.removeAt(index);
+        matiereIdArray.removeAt(index); // Remove the control at the found index
       }
     }
   }
